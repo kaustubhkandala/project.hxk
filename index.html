@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -328,14 +327,22 @@ body::after {
     box-shadow:0 0 60px rgba(255,105,180,.2);
     animation:appear 1s ease;
 }
+
+/* UPDATED PEE SCREEN FONTS */
 .pee-card h1 {
-    font-family:'Great Vibes',cursive;
+    font-family:'Playfair Display',serif;
+    font-weight:600;
     color:#ffb7d5;
-    font-size:55px;
+    font-size:clamp(30px,7vw,42px);
+    letter-spacing:1px;
     margin-bottom:15px;
 }
-.pee-emoji {font-size:65px;margin:20px 0;}
+.pee-emoji {
+    font-size:65px;
+    margin:20px 0;
+}
 .pee-card p {
+    font-family:'DM Sans',sans-serif;
     color:#ffe0ed;
     font-size:14px;
     line-height:2;
@@ -355,6 +362,7 @@ body::after {
     color:white;
     font-family:'DM Sans',sans-serif;
     font-size:14px;
+    font-weight:600;
     letter-spacing:1px;
     transition:.3s;
 }
@@ -364,15 +372,21 @@ body::after {
 }
 #countdownNumber {
     font-family:'Playfair Display',serif;
+    font-weight:600;
     font-size:100px;
     color:#ffacd0;
     text-shadow:0 0 30px #ff69b4;
     margin:20px 0;
 }
 #countdownMessage {
-    font-family:'Great Vibes',cursive;
-    font-size:32px;
+    font-family:'Playfair Display',serif;
+    font-weight:500;
+    font-size:clamp(21px,5vw,28px);
     color:#ffc1dc;
+    line-height:1.5;
+}
+#countdownText {
+    font-family:'DM Sans',sans-serif;
 }
 .pee-card.countdown-active {animation:heartbeat 2s infinite;}
 
@@ -956,7 +970,7 @@ footer p {font-size:12px;color:#f5cddd;}
 <div id="peeScreen">
     <div class="pee-card" id="peeCard">
         <div class="intro-small">IMPORTANT ANNOUNCEMENT 🚨</div>
-        <h1>WAITTT BABYYY!</h1>
+        <h1>WAIT BABY!</h1>
         <div class="pee-emoji">🚽😭</div>
         <p>
             Before entering our little world...
