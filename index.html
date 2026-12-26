@@ -93,6 +93,101 @@ body::after {
     100% {transform:translateY(-110vh) rotate(300deg);opacity:0;}
 }
 
+/* SECRET PIN LOCK */
+
+#pinScreen {
+    position:fixed;
+    inset:0;
+    z-index:2000;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:25px;
+    background:
+      linear-gradient(rgba(15,5,15,.55),rgba(15,5,15,.85)),
+      url("couple.webp") center 40% / cover;
+    transition:opacity 1s,visibility 1s;
+}
+
+#pinScreen.hide {
+    opacity:0;
+    visibility:hidden;
+    pointer-events:none;
+}
+
+.pin-box {
+    max-width:420px;
+    width:100%;
+    padding:45px 25px;
+    border:1px solid rgba(255,255,255,.25);
+    border-radius:28px;
+    background:rgba(255,255,255,.10);
+    backdrop-filter:blur(20px);
+    box-shadow:0 0 60px rgba(255,105,180,.15);
+    animation:appear 1.5s ease;
+}
+
+.pin-box h1 {
+    font-family:'Great Vibes',cursive;
+    color:#ffb7d5;
+    font-size:58px;
+    text-shadow:0 0 25px rgba(255,100,180,.5);
+    margin-bottom:15px;
+}
+
+.pin-box p {
+    color:#ffe0ed;
+    font-size:13px;
+    line-height:1.9;
+    margin-bottom:20px;
+}
+
+.pin-hint {
+    letter-spacing:3px;
+    font-size:10px !important;
+    color:#ffc4dd !important;
+}
+
+#pinInput {
+    width:190px;
+    padding:15px;
+    text-align:center;
+    font-size:26px;
+    letter-spacing:12px;
+    color:white;
+    background:rgba(255,255,255,.12);
+    border:1px solid #ffacd0;
+    border-radius:15px;
+    outline:none;
+    margin:5px 0 22px;
+}
+
+#pinInput:focus {
+    box-shadow:0 0 25px rgba(255,105,180,.3);
+}
+
+#pinError {
+    color:#ffacd0;
+    font-size:13px;
+    margin-top:18px;
+    min-height:22px;
+}
+
+.pin-box .enter-btn {
+    cursor:pointer;
+}
+
+@keyframes shake {
+    0%,100% {transform:translateX(0);}
+    25% {transform:translateX(-7px);}
+    75% {transform:translateX(7px);}
+}
+
+.pin-box.shake {
+    animation:shake .35s ease;
+}
+
 /* INTRO */
 
 #intro {
@@ -740,6 +835,8 @@ footer p {
     }
 
     .counter-grid {gap:5px;}
+
+    .pin-box {padding:35px 18px;}
 }
 
 @media(hover:none) {
@@ -762,6 +859,54 @@ footer p {
 
 <div id="cursor">♥</div>
 <div id="particles"></div>
+
+<!-- SECRET PIN SCREEN -->
+
+<div id="pinScreen">
+
+    <div class="pin-box" id="pinBox">
+
+        <div class="intro-heart">♡</div>
+
+        <div class="intro-small">A SECRET JUST FOR US</div>
+
+        <h1>Our little secret</h1>
+
+        <p>
+            Before entering our world...
+            prove that you know our special day. ❤️
+        </p>
+
+        <p class="pin-hint">
+            HINT: THE DAY OUR STORY BEGAN
+        </p>
+
+        <input
+            type="password"
+            id="pinInput"
+            maxlength="4"
+            inputmode="numeric"
+            pattern="[0-9]*"
+            placeholder="••••"
+            autocomplete="off"
+            aria-label="Enter four digit PIN"
+        >
+
+        <br>
+
+        <button class="enter-btn" onclick="checkPIN()">
+            UNLOCK OUR WORLD ♡
+        </button>
+
+        <div id="pinError"></div>
+
+        <p style="font-size:10px;margin-top:20px;opacity:.7">
+            Just you and me. Always. ❤️
+        </p>
+
+    </div>
+
+</div>
 
 <!-- OPENING SCREEN -->
 
@@ -891,8 +1036,6 @@ footer p {
 
         <div class="date">29 · 08 · 2026</div>
 
-        <!-- LIVE TOGETHER COUNTER -->
-
         <div class="together-counter">
 
             <div class="script">We've been together for...</div>
@@ -925,7 +1068,6 @@ footer p {
 
         <p style="color:#ffe0ed;line-height:2;margin-top:30px">
             The day our little story began.
-
             <br>
             One date. A million memories.
             And so many more waiting for us.
@@ -1088,20 +1230,14 @@ footer p {
 
         <p>
             More random conversations.
-
             <br>
             More silly fights and making up.
-
             <br>
             More smiles, more adventures.
-
             <br>
             More birthdays, more celebrations.
-
             <br><br>
-
             And through all of it...
-
             <br>
             More you and me.
         </p>
@@ -1153,6 +1289,58 @@ footer p {
 </button>
 
 <script>
+
+/* SECRET PIN UNLOCK */
+
+function checkPIN() {
+
+    const pinInput = document.getElementById("pinInput");
+    const error = document.getElementById("pinError");
+    const pinBox = document.getElementById("pinBox");
+
+    if(pinInput.value === "2908") {
+
+        error.textContent = "Correct! Welcome home, Bangarammm ❤️";
+
+        pinInput.disabled = true;
+
+        createBurst();
+
+        setTimeout(() => {
+
+            document.getElementById("pinScreen")
+                .classList.add("hide");
+
+        },1200);
+
+    } else {
+
+        error.textContent =
+            "9.08 cgpa but still cnt crack 😭❤️";
+
+        pinBox.classList.remove("shake");
+
+        void pinBox.offsetWidth;
+
+        pinBox.classList.add("shake");
+
+        pinInput.value = "";
+        pinInput.focus();
+
+    }
+
+}
+
+/* ALLOW ENTER KEY */
+
+document.getElementById("pinInput")
+.addEventListener("keydown",function(event) {
+
+    if(event.key === "Enter") {
+        checkPIN();
+    }
+
+});
 
 /* ENTER OUR WORLD */
 
@@ -1336,17 +1524,7 @@ function updateTogetherCounter() {
 updateTogetherCounter();
 setInterval(updateTogetherCounter,1000);
 
-
 /* OUR PHOTO ALBUM */
-
-/*
-  ADD YOUR PHOTOS HERE.
-
-  Upload the photos into the same GitHub folder
-  as index.html.
-
-  Then add their filenames and captions below.
-*/
 
 const albumPhotos = [
     {src:"memory1.jpg",caption:"Our beginning"},
