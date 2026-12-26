@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -1039,6 +1038,79 @@ section {
     margin-bottom:15px;
 }
 
+/* VOICE NOTE — ONLY VISIBLE AFTER LETTER OPENS */
+.voice-note-box {
+    margin:35px auto 0;
+    padding:25px 22px;
+    max-width:460px;
+    text-align:center;
+    border:1px solid rgba(179,93,131,.25);
+    border-radius:20px;
+    background:linear-gradient(145deg,rgba(255,220,235,.9),rgba(255,238,245,.95));
+    box-shadow:0 8px 25px rgba(113,67,88,.10);
+}
+.voice-note-heading {
+    font-family:'Great Vibes',cursive;
+    font-size:34px;
+    color:#a64776;
+    margin-bottom:5px;
+}
+.voice-note-subtitle {
+    font-family:'DM Sans',sans-serif !important;
+    font-size:11px !important;
+    color:#95647c;
+    line-height:1.7 !important;
+    margin:0 0 18px !important;
+}
+.voice-note-controls {
+    display:flex;
+    align-items:center;
+    gap:13px;
+}
+.voice-play-button {
+    width:52px;
+    height:52px;
+    flex-shrink:0;
+    border:0;
+    border-radius:50%;
+    background:linear-gradient(145deg,#e987b4,#bd5f91);
+    color:white;
+    font-size:20px;
+    box-shadow:0 5px 15px rgba(189,95,145,.3);
+    transition:.25s;
+}
+.voice-play-button:hover {
+    transform:scale(1.08);
+    box-shadow:0 7px 20px rgba(189,95,145,.4);
+}
+.voice-track-area {
+    flex:1;
+    min-width:0;
+    text-align:left;
+}
+#voiceProgress {
+    width:100%;
+    height:5px;
+    display:block;
+    accent-color:#bd5f91;
+    cursor:pointer;
+}
+.voice-time-row {
+    display:flex;
+    justify-content:space-between;
+    margin-top:8px;
+    color:#95647c;
+    font-family:'DM Sans',sans-serif;
+    font-size:10px;
+}
+#voiceStatus {
+    margin:15px 0 0 !important;
+    font-family:'DM Sans',sans-serif !important;
+    font-size:11px !important;
+    line-height:1.7 !important;
+    color:#a64776;
+}
+
 /* FUTURE */
 .future-box {
     max-width:750px;
@@ -1124,6 +1196,7 @@ footer p {font-size:12px;color:#f5cddd;}
     .place-card h3 {font-size:15px;}
     .place-card p {font-size:11px;}
     .place-actions a {font-size:9px;padding:9px 10px;}
+    .voice-note-box {padding:22px 15px;}
 }
 @media(max-width:390px) {
     .places-grid {grid-template-columns:1fr;}
@@ -1467,6 +1540,44 @@ footer p {font-size:12px;color:#f5cddd;}
                 <div class="final-line">I LOVE YOU NAA HARI ❤️</div>
                 -- yourman
             </div>
+
+            <!-- THIS PLAYER APPEARS ONLY WHEN THE LETTER IS OPENED -->
+            <div class="voice-note-box">
+                <div class="voice-note-heading">One more thing, Baby... ♡</div>
+                <p class="voice-note-subtitle">
+                    I wanted you to hear this from me.
+                    A little message, in my own voice. ❤️
+                </p>
+
+                <div class="voice-note-controls">
+                    <button
+                        type="button"
+                        class="voice-play-button"
+                        id="voicePlayButton"
+                        aria-label="Play my voice note"
+                        onclick="toggleVoiceNote()">
+                        ▶
+                    </button>
+
+                    <div class="voice-track-area">
+                        <input
+                            type="range"
+                            id="voiceProgress"
+                            min="0"
+                            max="100"
+                            value="0"
+                            step="0.1"
+                            aria-label="Voice note progress">
+
+                        <div class="voice-time-row">
+                            <span id="voiceCurrentTime">0:00</span>
+                            <span id="voiceDuration">0:00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <p id="voiceStatus">Made specially for you. Press play, my love. 💗</p>
+            </div>
         </div>
     </div>
 </section>
@@ -1502,9 +1613,14 @@ footer p {font-size:12px;color:#f5cddd;}
 
 </div>
 
-<!-- MUSIC PLAYER -->
+<!-- BACKGROUND MUSIC -->
 <audio id="music" loop preload="none">
     <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<!-- YOUR PERSONAL VOICE NOTE -->
+<audio id="voiceNoteAudio" preload="metadata">
+    <source src="voice-note.mp3" type="audio/mpeg">
 </audio>
 
 <button class="music-button" id="musicButton"
@@ -1702,6 +1818,83 @@ function openLetter() {
     },200);
 }
 
+/* VOICE NOTE PLAYER */
+const voiceNote = document.getElementById("voiceNoteAudio");
+const voicePlayButton = document.getElementById("voicePlayButton");
+const voiceProgress = document.getElementById("voiceProgress");
+const voiceCurrentTime = document.getElementById("voiceCurrentTime");
+const voiceDuration = document.getElementById("voiceDuration");
+const voiceStatus = document.getElementById("voiceStatus");
+
+function formatVoiceTime(seconds) {
+    if(!Number.isFinite(seconds)) return "0:00";
+
+    const mins = Math.floor(seconds / 60);
+    const secs = Math.floor(seconds % 60);
+
+    return mins + ":" + String(secs).padStart(2,"0");
+}
+
+async function toggleVoiceNote() {
+    if(voiceNote.paused) {
+        try {
+            await voiceNote.play();
+        } catch(error) {
+            voiceStatus.textContent =
+                "Couldn't play the voice note. Please check that voice-note.mp3 is uploaded correctly. ❤️";
+        }
+    } else {
+        voiceNote.pause();
+    }
+}
+
+voiceNote.addEventListener("loadedmetadata",() => {
+    voiceDuration.textContent = formatVoiceTime(voiceNote.duration);
+});
+
+voiceNote.addEventListener("timeupdate",() => {
+    if(!Number.isFinite(voiceNote.duration) || voiceNote.duration <= 0) return;
+
+    const progress = (voiceNote.currentTime / voiceNote.duration) * 100;
+
+    voiceProgress.value = progress;
+    voiceCurrentTime.textContent = formatVoiceTime(voiceNote.currentTime);
+});
+
+voiceNote.addEventListener("play",() => {
+    voicePlayButton.textContent = "Ⅱ";
+    voicePlayButton.setAttribute("aria-label","Pause voice note");
+    voiceStatus.textContent = "Playing a little message for you... ❤️";
+});
+
+voiceNote.addEventListener("pause",() => {
+    voicePlayButton.textContent = "▶";
+    voicePlayButton.setAttribute("aria-label","Play voice note");
+
+    if(voiceNote.currentTime > 0 && !voiceNote.ended) {
+        voiceStatus.textContent = "Paused, Baby. Press play whenever you want. 💗";
+    }
+});
+
+voiceNote.addEventListener("ended",() => {
+    voicePlayButton.textContent = "▶";
+    voicePlayButton.setAttribute("aria-label","Play voice note");
+    voiceProgress.value = 0;
+    voiceCurrentTime.textContent = "0:00";
+    voiceStatus.textContent = "I hope you smiled listening to that. I love you! ❤️";
+});
+
+voiceNote.addEventListener("error",() => {
+    voiceStatus.textContent =
+        "Your voice note isn't available yet. Check that voice-note.mp3 is in the website folder. ❤️";
+});
+
+voiceProgress.addEventListener("input",() => {
+    if(Number.isFinite(voiceNote.duration) && voiceNote.duration > 0) {
+        voiceNote.currentTime = (Number(voiceProgress.value) / 100) * voiceNote.duration;
+    }
+});
+
 /* MUSIC PLAYER */
 const music = document.getElementById("music");
 const musicButton = document.getElementById("musicButton");
@@ -1796,7 +1989,8 @@ document.addEventListener("click",(e) => {
        e.target.closest("#wrongPopup") ||
        e.target.closest("#peeScreen") ||
        e.target.closest(".bucket-container") ||
-       e.target.closest(".place-card")) return;
+       e.target.closest(".place-card") ||
+       e.target.closest(".voice-note-box")) return;
 
     const heart = document.createElement("span");
     heart.innerHTML = "♥";
