@@ -93,7 +93,7 @@ body::after {
     100% {transform:translateY(-110vh) rotate(300deg);opacity:0;}
 }
 
-/* SECRET PIN LOCK */
+/* MAGICAL PIN LOCK */
 
 #pinScreen {
     position:fixed;
@@ -104,10 +104,43 @@ body::after {
     justify-content:center;
     text-align:center;
     padding:25px;
+    overflow:hidden;
     background:
       linear-gradient(rgba(15,5,15,.55),rgba(15,5,15,.85)),
       url("couple.webp") center 40% / cover;
     transition:opacity 1s,visibility 1s;
+}
+
+/* THE TWO MAGICAL DOORS */
+
+.door-panel {
+    position:absolute;
+    top:0;
+    bottom:0;
+    width:50%;
+    z-index:2;
+    pointer-events:none;
+    background:linear-gradient(135deg,rgba(30,8,27,.97),rgba(83,26,59,.88));
+    transition:transform 1.25s cubic-bezier(.77,0,.18,1);
+    box-shadow:0 0 35px rgba(255,105,180,.25);
+}
+
+.door-left {
+    left:0;
+    border-right:1px solid rgba(255,172,208,.35);
+}
+
+.door-right {
+    right:0;
+    border-left:1px solid rgba(255,172,208,.35);
+}
+
+#pinScreen.unlocking .door-left {
+    transform:translateX(-105%);
+}
+
+#pinScreen.unlocking .door-right {
+    transform:translateX(105%);
 }
 
 #pinScreen.hide {
@@ -117,15 +150,23 @@ body::after {
 }
 
 .pin-box {
+    position:relative;
+    z-index:3;
     max-width:420px;
     width:100%;
-    padding:45px 25px;
+    padding:40px 25px;
     border:1px solid rgba(255,255,255,.25);
     border-radius:28px;
     background:rgba(255,255,255,.10);
     backdrop-filter:blur(20px);
-    box-shadow:0 0 60px rgba(255,105,180,.15);
+    box-shadow:0 0 60px rgba(255,105,180,.2);
     animation:appear 1.5s ease;
+    transition:opacity .5s,transform .5s;
+}
+
+#pinScreen.unlocking .pin-box {
+    opacity:0;
+    transform:scale(.8);
 }
 
 .pin-box h1 {
@@ -147,45 +188,102 @@ body::after {
     letter-spacing:3px;
     font-size:10px !important;
     color:#ffc4dd !important;
+    margin-bottom:24px !important;
 }
 
-#pinInput {
-    width:190px;
-    padding:15px;
-    text-align:center;
-    font-size:26px;
-    letter-spacing:12px;
-    color:white;
-    background:rgba(255,255,255,.12);
-    border:1px solid #ffacd0;
-    border-radius:15px;
-    outline:none;
-    margin:5px 0 22px;
+/* FOUR HEART DOTS */
+
+.heart-dots {
+    display:flex;
+    justify-content:center;
+    gap:22px;
+    margin:28px 0 32px;
 }
 
-#pinInput:focus {
-    box-shadow:0 0 25px rgba(255,105,180,.3);
+.heart-dot {
+    font-size:31px;
+    color:rgba(255,255,255,.25);
+    text-shadow:none;
+    transition:all .35s ease;
+    transform:scale(.9);
+}
+
+.heart-dot.filled {
+    color:#ff80b8;
+    transform:scale(1.2);
+    text-shadow:
+      0 0 8px #ff69b4,
+      0 0 20px #ff69b4,
+      0 0 35px #ff1493;
+}
+
+.heart-dot.wrong {
+    color:#ff416d;
+    text-shadow:0 0 20px #ff1744;
+    animation:dotShake .3s ease;
+}
+
+@keyframes dotShake {
+    25% {transform:translateX(-4px);}
+    75% {transform:translateX(4px);}
+}
+
+/* NUMERIC KEYPAD */
+
+.pin-keypad {
+    max-width:270px;
+    margin:auto;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:12px;
+}
+
+.pin-key {
+    height:57px;
+    border:1px solid rgba(255,255,255,.2);
+    border-radius:17px;
+    color:#fff0f7;
+    background:rgba(255,255,255,.09);
+    font-family:'Playfair Display',serif;
+    font-size:21px;
+    transition:.25s;
+    cursor:pointer;
+    backdrop-filter:blur(10px);
+}
+
+.pin-key:hover {
+    background:rgba(255,140,190,.3);
+    border-color:#ffacd0;
+    box-shadow:0 0 20px rgba(255,105,180,.25);
+    transform:scale(1.06);
+}
+
+.pin-key:active {
+    transform:scale(.9);
+}
+
+.pin-key.utility {
+    font-family:'DM Sans',sans-serif;
+    font-size:14px;
+    color:#ffc1dc;
 }
 
 #pinError {
     color:#ffacd0;
-    font-size:13px;
-    margin-top:18px;
+    font-size:12px;
+    margin-top:22px;
     min-height:22px;
+    letter-spacing:.4px;
 }
 
-.pin-box .enter-btn {
-    cursor:pointer;
+.pin-box.shake {
+    animation:shake .35s ease;
 }
 
 @keyframes shake {
     0%,100% {transform:translateX(0);}
     25% {transform:translateX(-7px);}
     75% {transform:translateX(7px);}
-}
-
-.pin-box.shake {
-    animation:shake .35s ease;
 }
 
 /* INTRO */
@@ -338,12 +436,6 @@ section {
     color:#ffadd1;
     font-family:'Great Vibes',cursive;
     font-size:1.5em;
-}
-
-.subtitle {
-    color:#f4d6e5;
-    line-height:1.9;
-    margin:20px auto 45px;
 }
 
 /* HERO */
@@ -836,7 +928,16 @@ footer p {
 
     .counter-grid {gap:5px;}
 
-    .pin-box {padding:35px 18px;}
+    .pin-box {padding:32px 18px;}
+
+    .pin-keypad {
+        max-width:245px;
+        gap:9px;
+    }
+
+    .pin-key {height:53px;}
+
+    .heart-dots {gap:19px;}
 }
 
 @media(hover:none) {
@@ -860,9 +961,12 @@ footer p {
 <div id="cursor">♥</div>
 <div id="particles"></div>
 
-<!-- SECRET PIN SCREEN -->
+<!-- MAGICAL PIN SCREEN -->
 
 <div id="pinScreen">
+
+    <div class="door-panel door-left"></div>
+    <div class="door-panel door-right"></div>
 
     <div class="pin-box" id="pinBox">
 
@@ -881,26 +985,40 @@ footer p {
             HINT: THE DAY OUR STORY BEGAN
         </p>
 
-        <input
-            type="password"
-            id="pinInput"
-            maxlength="4"
-            inputmode="numeric"
-            pattern="[0-9]*"
-            placeholder="••••"
-            autocomplete="off"
-            aria-label="Enter four digit PIN"
-        >
+        <!-- FOUR HEART DOTS -->
 
-        <br>
+        <div class="heart-dots" id="heartDots">
+            <span class="heart-dot">♥</span>
+            <span class="heart-dot">♥</span>
+            <span class="heart-dot">♥</span>
+            <span class="heart-dot">♥</span>
+        </div>
 
-        <button class="enter-btn" onclick="checkPIN()">
-            UNLOCK OUR WORLD ♡
-        </button>
+        <!-- NUMBER KEYPAD -->
+
+        <div class="pin-keypad">
+
+            <button class="pin-key" onclick="addDigit('1')">1</button>
+            <button class="pin-key" onclick="addDigit('2')">2</button>
+            <button class="pin-key" onclick="addDigit('3')">3</button>
+
+            <button class="pin-key" onclick="addDigit('4')">4</button>
+            <button class="pin-key" onclick="addDigit('5')">5</button>
+            <button class="pin-key" onclick="addDigit('6')">6</button>
+
+            <button class="pin-key" onclick="addDigit('7')">7</button>
+            <button class="pin-key" onclick="addDigit('8')">8</button>
+            <button class="pin-key" onclick="addDigit('9')">9</button>
+
+            <button class="pin-key utility" onclick="clearPIN()">CLEAR</button>
+            <button class="pin-key" onclick="addDigit('0')">0</button>
+            <button class="pin-key utility" onclick="removeDigit()">⌫</button>
+
+        </div>
 
         <div id="pinError"></div>
 
-        <p style="font-size:10px;margin-top:20px;opacity:.7">
+        <p style="font-size:10px;margin-top:15px;opacity:.7">
             Just you and me. Always. ❤️
         </p>
 
@@ -1290,54 +1408,117 @@ footer p {
 
 <script>
 
-/* SECRET PIN UNLOCK */
+/* MAGICAL PIN SYSTEM */
+
+let enteredPIN = "";
+const correctPIN = "2908";
+let pinLocked = false;
+
+const pinScreen = document.getElementById("pinScreen");
+const pinBox = document.getElementById("pinBox");
+const pinError = document.getElementById("pinError");
+const heartDots = document.querySelectorAll(".heart-dot");
+
+function updateHeartDots() {
+    heartDots.forEach((heart,index) => {
+        heart.classList.toggle("filled",index < enteredPIN.length);
+    });
+}
+
+function addDigit(digit) {
+
+    if(pinLocked || enteredPIN.length >= 4) return;
+
+    pinError.textContent = "";
+    enteredPIN += digit;
+
+    updateHeartDots();
+
+    if(enteredPIN.length === 4) {
+        setTimeout(checkPIN,250);
+    }
+}
+
+function removeDigit() {
+
+    if(pinLocked) return;
+
+    enteredPIN = enteredPIN.slice(0,-1);
+    pinError.textContent = "";
+    updateHeartDots();
+}
+
+function clearPIN() {
+
+    if(pinLocked) return;
+
+    enteredPIN = "";
+    pinError.textContent = "";
+    updateHeartDots();
+}
 
 function checkPIN() {
 
-    const pinInput = document.getElementById("pinInput");
-    const error = document.getElementById("pinError");
-    const pinBox = document.getElementById("pinBox");
+    if(pinLocked || enteredPIN.length !== 4) return;
 
-    if(pinInput.value === "2908") {
+    if(enteredPIN === correctPIN) {
 
-        error.textContent = "Correct! Welcome home, Bangarammm ❤️";
+        pinLocked = true;
 
-        pinInput.disabled = true;
+        pinError.textContent = "You found the key to our little world ❤️";
 
         createBurst();
 
         setTimeout(() => {
+            pinScreen.classList.add("unlocking");
+        },350);
 
-            document.getElementById("pinScreen")
-                .classList.add("hide");
-
-        },1200);
+        setTimeout(() => {
+            pinScreen.classList.add("hide");
+        },1450);
 
     } else {
 
-        error.textContent =
+        pinError.textContent =
             "9.08 cgpa but still cnt crack 😭❤️";
 
+        heartDots.forEach(heart => {
+            heart.classList.remove("filled");
+            heart.classList.add("wrong");
+        });
+
         pinBox.classList.remove("shake");
-
         void pinBox.offsetWidth;
-
         pinBox.classList.add("shake");
 
-        pinInput.value = "";
-        pinInput.focus();
+        setTimeout(() => {
+            enteredPIN = "";
+            updateHeartDots();
+
+            heartDots.forEach(heart => {
+                heart.classList.remove("wrong");
+            });
+        },650);
 
     }
-
 }
 
-/* ALLOW ENTER KEY */
+/* PHYSICAL KEYBOARD SUPPORT */
 
-document.getElementById("pinInput")
-.addEventListener("keydown",function(event) {
+document.addEventListener("keydown",function(event) {
 
-    if(event.key === "Enter") {
-        checkPIN();
+    if(pinScreen.classList.contains("hide")) return;
+
+    if(event.key >= "0" && event.key <= "9") {
+        addDigit(event.key);
+    }
+
+    if(event.key === "Backspace") {
+        removeDigit();
+    }
+
+    if(event.key === "Escape") {
+        clearPIN();
     }
 
 });
@@ -1500,7 +1681,6 @@ document.addEventListener("click",(e) => {
 
 function updateTogetherCounter() {
 
-    // 29 August 2026, midnight in India
     const startDate = new Date("2026-08-29T00:00:00+05:30");
     const now = new Date();
 
