@@ -516,6 +516,12 @@ section {
     font-family:'Great Vibes',cursive;
     font-size:1.5em;
 }
+.subtitle {
+    margin:18px auto 35px;
+    color:#f5dce8;
+    font-size:13px;
+    line-height:1.9;
+}
 
 /* HERO */
 .hero {
@@ -779,6 +785,141 @@ section {
 }
 #closeViewer {position:absolute;top:20px;right:20px;}
 
+/* OUR LITTLE BUCKET LIST */
+.bucket-list {
+    max-width:750px;
+    margin:45px auto 0;
+    padding:35px 25px;
+    background:rgba(255,255,255,.10);
+    border:1px solid var(--border);
+    border-radius:25px;
+    backdrop-filter:blur(16px);
+    text-align:left;
+}
+
+.bucket-heading {
+    text-align:center;
+    margin-bottom:25px;
+}
+
+.bucket-heading .script {
+    font-size:42px;
+}
+
+.bucket-heading p {
+    color:#f5dce8;
+    font-size:13px;
+    line-height:1.9;
+    margin-top:10px;
+}
+
+.bucket-input-area {
+    display:flex;
+    gap:10px;
+    margin-bottom:25px;
+}
+
+#bucketInput {
+    flex:1;
+    min-width:0;
+    padding:15px 17px;
+    border-radius:14px;
+    border:1px solid rgba(255,255,255,.25);
+    outline:none;
+    background:rgba(255,255,255,.10);
+    color:white;
+    font-family:'DM Sans',sans-serif;
+    font-size:13px;
+}
+
+#bucketInput::placeholder {
+    color:#e9bfd1;
+}
+
+#bucketAdd {
+    padding:13px 19px;
+    border:1px solid #ffc1dc;
+    border-radius:14px;
+    background:rgba(255,140,190,.25);
+    color:white;
+    font-family:'DM Sans',sans-serif;
+    font-size:12px;
+    transition:.3s;
+    white-space:nowrap;
+}
+
+#bucketAdd:hover {
+    background:rgba(255,140,190,.5);
+    transform:translateY(-2px);
+}
+
+#bucketItems {
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+}
+
+.bucket-item {
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:15px;
+    border:1px solid rgba(255,255,255,.15);
+    border-radius:15px;
+    background:rgba(255,255,255,.07);
+    transition:.3s;
+}
+
+.bucket-item:hover {
+    background:rgba(255,150,200,.13);
+}
+
+.bucket-item input {
+    width:18px;
+    height:18px;
+    accent-color:#ff8fbd;
+    flex-shrink:0;
+    cursor:pointer;
+}
+
+.bucket-item span {
+    flex:1;
+    color:#ffe5ef;
+    font-size:13px;
+    line-height:1.7;
+    overflow-wrap:anywhere;
+}
+
+.bucket-item.completed span {
+    text-decoration:line-through;
+    opacity:.55;
+}
+
+.bucket-delete {
+    border:none;
+    background:transparent;
+    color:#ffb7d5;
+    font-size:17px;
+    padding:5px;
+    cursor:pointer;
+}
+
+.bucket-empty {
+    text-align:center;
+    color:#f5cddd;
+    font-size:13px;
+    padding:25px 10px;
+    line-height:2;
+}
+
+.bucket-progress {
+    margin-top:25px;
+    text-align:center;
+    color:#ffc1dc;
+    font-size:12px;
+    letter-spacing:1px;
+}
+
 /* LOVE LETTER */
 .letter-area {max-width:760px;margin:auto;}
 .envelope {
@@ -923,6 +1064,19 @@ footer p {font-size:12px;color:#f5cddd;}
     #viewerCaption {font-size:28px;}
     #viewerDescription {font-size:11px;}
     .pee-card {padding:35px 20px;}
+
+    .bucket-list {
+        padding:25px 15px;
+    }
+
+    .bucket-input-area {
+        flex-direction:column;
+    }
+
+    #bucketAdd {
+        width:100%;
+        padding:14px;
+    }
 }
 
 @media(hover:none) {
@@ -1057,6 +1211,7 @@ footer p {font-size:12px;color:#f5cddd;}
         <a href="#us">US</a>
         <a href="#anniversary">OUR DAY</a>
         <a href="#memories">MEMORIES</a>
+        <a href="#bucketlist">BUCKET LIST</a>
         <a href="#letter">LETTER</a>
     </div>
 </nav>
@@ -1172,6 +1327,50 @@ footer p {font-size:12px;color:#f5cddd;}
         <br>Tap any picture to see it bigger.
     </p>
     <div class="gallery" id="photoAlbum"></div>
+</section>
+
+<!-- OUR LITTLE BUCKET LIST -->
+<section id="bucketlist">
+    <div class="eyebrow">ALL THE THINGS WE STILL HAVE TO DO</div>
+
+    <h2 class="section-title">Our <span>little dreams</span></h2>
+
+    <p class="subtitle">
+        A thousand little things to do, places to see
+        and memories to make together. ❤️
+    </p>
+
+    <div class="bucket-list">
+
+        <div class="bucket-heading">
+            <div class="script">Our bucket list ♡</div>
+            <p>
+                Add anything you want us to experience together.
+                One day, we'll tick them all off. 🥹
+            </p>
+        </div>
+
+        <div class="bucket-input-area">
+            <input
+                type="text"
+                id="bucketInput"
+                placeholder="Something we should do together..."
+                maxlength="150"
+                autocomplete="off"
+            >
+
+            <button id="bucketAdd" onclick="addBucketItem()">
+                ADD TO OUR LIST ♡
+            </button>
+        </div>
+
+        <div id="bucketItems"></div>
+
+        <div class="bucket-progress" id="bucketProgress">
+            0 LITTLE DREAMS COMPLETED ♡
+        </div>
+
+    </div>
 </section>
 
 <!-- PHOTO VIEWER -->
@@ -1399,7 +1598,6 @@ function checkPIN() {
         setTimeout(() => {
             pinScreen.classList.add("hide");
 
-            /* SHOW PEE BREAK SCREEN AFTER PIN */
             document.getElementById("peeScreen").classList.add("active");
         },1450);
 
@@ -1491,7 +1689,7 @@ function startPeeCountdown() {
             peeCountdownInterval = null;
 
             countdownNumber.textContent = "♡";
-            countdownMessage.textContent = "Welcome to our little world, Baby!";
+            countdownMessage.textContent = "Welcome to our little world!";
 
             setTimeout(() => {
                 document.getElementById("peeScreen").classList.remove("active");
@@ -1835,6 +2033,147 @@ document.addEventListener("keydown",(event) => {
     if(event.key === "ArrowRight") changePhoto(1);
     if(event.key === "ArrowLeft") changePhoto(-1);
 });
+
+/* OUR LITTLE BUCKET LIST */
+
+const bucketInput = document.getElementById("bucketInput");
+const bucketItems = document.getElementById("bucketItems");
+const bucketProgress = document.getElementById("bucketProgress");
+
+let bucketList = [];
+
+try {
+    const savedBucketList = localStorage.getItem("ourLittleBucketList");
+
+    bucketList = savedBucketList
+        ? JSON.parse(savedBucketList)
+        : [];
+
+    if(!Array.isArray(bucketList)) {
+        bucketList = [];
+    }
+
+    bucketList = bucketList.filter(item =>
+        item &&
+        typeof item.text === "string" &&
+        typeof item.completed === "boolean"
+    );
+
+} catch(error) {
+    bucketList = [];
+}
+
+/* SAVE BUCKET LIST */
+
+function saveBucketList() {
+    try {
+        localStorage.setItem(
+            "ourLittleBucketList",
+            JSON.stringify(bucketList)
+        );
+    } catch(error) {
+        alert("Your browser couldn't save the list. Please check your browser storage settings.");
+    }
+}
+
+/* DISPLAY BUCKET LIST */
+
+function renderBucketList() {
+    bucketItems.innerHTML = "";
+
+    if(bucketList.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "bucket-empty";
+        empty.textContent =
+            "No dreams added yet... Start making our little plans! ♡";
+
+        bucketItems.appendChild(empty);
+    }
+
+    let completedCount = 0;
+
+    bucketList.forEach((item,index) => {
+        if(item.completed) completedCount++;
+
+        const row = document.createElement("div");
+        row.className = "bucket-item";
+
+        if(item.completed) {
+            row.classList.add("completed");
+        }
+
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.checked = item.completed;
+        checkbox.setAttribute("aria-label","Mark dream as completed");
+
+        checkbox.addEventListener("change",() => {
+            bucketList[index].completed = checkbox.checked;
+            saveBucketList();
+            renderBucketList();
+        });
+
+        const text = document.createElement("span");
+        text.textContent = item.text;
+
+        const deleteButton = document.createElement("button");
+        deleteButton.className = "bucket-delete";
+        deleteButton.innerHTML = "✕";
+        deleteButton.title = "Remove this dream";
+        deleteButton.setAttribute("aria-label","Delete dream");
+
+        deleteButton.addEventListener("click",() => {
+            bucketList.splice(index,1);
+            saveBucketList();
+            renderBucketList();
+        });
+
+        row.appendChild(checkbox);
+        row.appendChild(text);
+        row.appendChild(deleteButton);
+
+        bucketItems.appendChild(row);
+    });
+
+    bucketProgress.textContent =
+        `${completedCount} / ${bucketList.length} LITTLE DREAMS COMPLETED ♡`;
+}
+
+/* ADD A NEW DREAM */
+
+function addBucketItem() {
+    const dream = bucketInput.value.trim();
+
+    if(!dream) {
+        bucketInput.focus();
+        return;
+    }
+
+    bucketList.push({
+        text:dream,
+        completed:false
+    });
+
+    saveBucketList();
+
+    bucketInput.value = "";
+    renderBucketList();
+
+    createBurst();
+    bucketInput.focus();
+}
+
+/* ENTER KEY ALSO ADDS A DREAM */
+
+bucketInput.addEventListener("keydown",(event) => {
+    if(event.key === "Enter") {
+        addBucketItem();
+    }
+});
+
+/* LOAD SAVED DREAMS */
+
+renderBucketList();
 
 </script>
 
