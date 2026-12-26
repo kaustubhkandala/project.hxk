@@ -16,36 +16,191 @@
 
 body {
   font-family: Georgia, serif;
-  background: #fff4f7;
+  background: #fff3f6;
   color: #754052;
   text-align: center;
   overflow-x: hidden;
-
-  /* Heart cursor */
-  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Ctext y='25' font-size='24'%3E%E2%9D%A4%3C/text%3E%3C/svg%3E") 12 12, auto;
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Ctext y='25' font-size='24'%3E%E2%9D%A4%3C/text%3E%3C/svg%3E") 12 12, auto;
 }
 
-button, a {
-  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Ctext y='25' font-size='24'%3E%E2%9D%A4%3C/text%3E%3C/svg%3E") 12 12, pointer;
+button {
+  cursor: pointer;
 }
 
-/* WELCOME SCREEN */
+/* ENVELOPE INTRO */
 
-.hero {
+#intro {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   padding: 25px;
-
-  background:
-    radial-gradient(circle at top left, #fff 0%, transparent 40%),
-    linear-gradient(135deg, #ffdce8, #fff0f4, #f9d5e3);
+  background: linear-gradient(135deg,#ffe0e9,#fff5f7,#f9d5e3);
+  transition: opacity 1s ease;
 }
 
-.heart {
-  font-size: 75px;
+.intro-title {
+  font-size: clamp(28px,6vw,43px);
+  margin-bottom: 15px;
+  color: #bd5679;
+}
+
+.intro-subtitle {
+  margin-bottom: 45px;
+  font-size: 17px;
+}
+
+.envelope {
+  position: relative;
+  width: 270px;
+  height: 180px;
+  background: #e98ba9;
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: 0 15px 35px #c46d8b55;
+  transition: transform .4s;
+}
+
+.envelope:hover {
+  transform: translateY(-7px);
+}
+
+.envelope-back {
+  position: absolute;
+  inset: 0;
+  background: #e98ba9;
+  border-radius: 8px;
+}
+
+.envelope-front {
+  position: absolute;
+  inset: 0;
+  background: #f3a7bd;
+  clip-path: polygon(0 100%, 50% 42%, 100% 100%);
+  z-index: 3;
+}
+
+.envelope-flap {
+  position: absolute;
+  inset: 0;
+  background: #d76d91;
+  clip-path: polygon(0 0, 100% 0, 50% 58%);
+  transform-origin: top;
+  transition: transform .8s ease;
+  z-index: 4;
+}
+
+.envelope-heart {
+  position: absolute;
+  z-index: 5;
+  top: 68px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 35px;
+  transition: opacity .3s;
+}
+
+.envelope.open .envelope-flap {
+  transform: rotateX(180deg);
+}
+
+.envelope.open .envelope-heart {
+  opacity: 0;
+}
+
+.letter-inside {
+  position: absolute;
+  background: #fffafa;
+  width: 88%;
+  height: 145px;
+  left: 6%;
+  bottom: 10px;
+  border-radius: 6px;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 15px;
+  line-height: 1.6;
+  transition: transform .9s ease;
+  font-size: 16px;
+}
+
+.envelope.open .letter-inside {
+  transform: translateY(-105px);
+  z-index: 5;
+}
+
+.open-hint {
+  margin-top: 35px;
+  color: #bd5679;
+  animation: blink 1.5s infinite;
+}
+
+@keyframes blink {
+  50% { opacity: .45; }
+}
+
+/* LETTER REVEAL */
+
+#letter-message {
+  display: none;
+  max-width: 480px;
+  margin-top: 35px;
+  padding: 25px;
+  background: #ffffffcc;
+  border-radius: 20px;
+  box-shadow: 0 8px 25px #d88ba544;
+  animation: appear 1s ease;
+}
+
+#letter-message h2 {
+  color: #c45d82;
+  margin-bottom: 15px;
+}
+
+.enter-btn, .surprise-btn {
+  border: none;
+  border-radius: 50px;
+  background: linear-gradient(135deg,#ed91ad,#cf5e83);
+  color: white;
+  padding: 17px 35px;
+  font-size: 17px;
+  margin-top: 22px;
+  box-shadow: 0 8px 25px #d65d8555;
+  transition: .3s;
+}
+
+.enter-btn:hover, .surprise-btn:hover {
+  transform: scale(1.08);
+}
+
+/* MAIN WEBSITE */
+
+#website {
+  display: none;
+  animation: appear 1.2s ease;
+}
+
+.hero {
+  min-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 30px;
+  background: linear-gradient(135deg,#ffdce8,#fff0f4,#f9d5e3);
+}
+
+.hero h1 {
+  font-size: clamp(42px,8vw,70px);
+  color: #bd5679;
+  margin: 20px 0;
+}
+
+.big-heart {
+  font-size: 70px;
   animation: beat 1.2s infinite;
 }
 
@@ -53,71 +208,33 @@ button, a {
   50% { transform: scale(1.2); }
 }
 
-.hero h1 {
-  font-size: clamp(40px, 8vw, 70px);
-  margin: 22px 0;
-  color: #bd5679;
-}
-
 .hero p {
   font-size: 18px;
-  line-height: 1.8;
+  line-height: 1.9;
 }
 
-/* ENTER BUTTON */
-
-.enter-btn {
-  margin-top: 35px;
-  padding: 19px 45px;
-  border: none;
-  border-radius: 50px;
-  color: white;
-  background: linear-gradient(135deg, #ed91ad, #cf5e83);
-  font-size: 19px;
-  font-weight: bold;
-  letter-spacing: 1px;
-  box-shadow: 0 8px 25px #d65d8555;
-  animation: pulse 2s infinite;
-  transition: 0.3s;
-}
-
-.enter-btn:hover {
-  transform: scale(1.1);
-}
-
-.enter-btn span {
-  display: block;
-  font-size: 11px;
-  margin-top: 6px;
-  font-weight: normal;
-}
-
-@keyframes pulse {
-  50% { box-shadow: 0 8px 30px #d65d8580; }
-}
-
-/* SECTIONS */
+/* GENERAL SECTIONS */
 
 section {
-  padding: 80px 20px;
+  padding: 75px 20px;
 }
 
 h2 {
-  font-size: clamp(28px, 5vw, 40px);
-  margin-bottom: 25px;
+  font-size: clamp(28px,5vw,40px);
   color: #bd5679;
+  margin-bottom: 25px;
 }
 
 p {
-  line-height: 1.8;
+  line-height: 1.9;
 }
 
 /* PHOTO GALLERY */
 
 .gallery {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 28px;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 25px;
   max-width: 950px;
   margin: 35px auto;
 }
@@ -128,7 +245,7 @@ p {
   border-radius: 10px;
   box-shadow: 0 8px 25px #d9a9b855;
   transform: rotate(-2deg);
-  transition: 0.3s;
+  transition: .3s;
 }
 
 .photo:nth-child(even) {
@@ -148,7 +265,6 @@ p {
 
 .caption {
   margin-top: 15px;
-  font-size: 16px;
 }
 
 /* REASONS */
@@ -164,11 +280,29 @@ p {
   padding: 20px;
   border-radius: 18px;
   box-shadow: 0 4px 15px #e9b6c555;
-  transition: 0.3s;
 }
 
-.reason:hover {
-  transform: translateY(-5px);
+/* MUSIC */
+
+.music-section {
+  background: #fff0f4;
+}
+
+.music-player {
+  max-width: 500px;
+  margin: 25px auto;
+  background: white;
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 0 8px 25px #d9a9b855;
+}
+
+.music-player iframe {
+  width: 100%;
+  max-width: 420px;
+  aspect-ratio: 16/9;
+  border: none;
+  border-radius: 12px;
 }
 
 /* LOVE LETTER */
@@ -205,15 +339,6 @@ p {
   }
 }
 
-.surprise-btn {
-  background: #d86b8c;
-  color: white;
-  padding: 16px 30px;
-  border: none;
-  border-radius: 30px;
-  font-size: 17px;
-}
-
 /* FLOATING HEARTS */
 
 .float {
@@ -239,11 +364,9 @@ footer {
   line-height: 2;
 }
 
-/* MOBILE */
-
-@media(max-width: 600px) {
+@media(max-width:600px) {
   section {
-    padding: 60px 16px;
+    padding: 55px 16px;
   }
 
   .photo img {
@@ -259,156 +382,271 @@ footer {
 
 <body>
 
-<!-- WELCOME -->
+<!-- OPENING ENVELOPE -->
 
-<div class="hero">
+<div id="intro">
 
-  <div class="heart">💗</div>
+  <h1 class="intro-title">Something for you, Bangaram 💗</h1>
 
-  <p>A little place made with love</p>
+  <p class="intro-subtitle">
+    A little letter from someone who loves you.
+  </p>
 
-  <h1>Hey, Bangaram!</h1>
+  <div class="envelope" id="envelope" onclick="openLetter()">
 
-  <p>A tiny world, made just for us.</p>
+    <div class="envelope-back"></div>
 
-  <p>Just you, me and our little memories. 🥹</p>
+    <div class="letter-inside">
+      Hey Bangaram! ❤️<br>
+      I've made a tiny world just for us.
+    </div>
 
-  <button class="enter-btn"
-    onclick="document.getElementById('memories').scrollIntoView({behavior:'smooth'})">
+    <div class="envelope-flap"></div>
 
-    ENTER OUR WORLD 💕
+    <div class="envelope-front"></div>
 
-    <span>Click here, my love!</span>
+    <div class="envelope-heart">💌</div>
 
-  </button>
+  </div>
+
+  <p class="open-hint">Tap the envelope to open it 💕</p>
+
+  <div id="letter-message">
+
+    <h2>For my Bangaram ❤️</h2>
+
+    <p>
+      If I could make a little world,
+      I would fill it with you,
+      your smile and all our memories.
+    </p>
+
+    <br>
+
+    <p>Ready to see our little world?</p>
+
+    <button class="enter-btn" onclick="enterWorld()">
+      ENTER OUR TINY WORLD 💗
+    </button>
+
+  </div>
 
 </div>
 
 
-<!-- MEMORIES -->
+<!-- MAIN WEBSITE -->
 
-<section id="memories">
+<div id="website">
 
-  <h2>Our Little Memories 📸</h2>
+  <!-- HOME -->
 
-  <p>Every picture has a story, and every story has you.</p>
+  <div class="hero">
 
-  <div class="gallery">
+    <div class="big-heart">💗</div>
 
-    <div class="photo">
-      <img src="photos/photo1.jpg" alt="Our memory">
-      <div class="caption">My favourite moment ❤️</div>
-    </div>
+    <p>A little place made with love</p>
 
-    <div class="photo">
-      <img src="photos/photo2.jpg" alt="Our memory">
-      <div class="caption">Us being us 🥹</div>
-    </div>
+    <h1>Hey, Bangaram!</h1>
 
-    <div class="photo">
-      <img src="photos/photo3.jpg" alt="Our memory">
-      <div class="caption">A memory I'll keep forever 💗</div>
-    </div>
+    <p>A tiny world, made just for us.</p>
+
+    <p>Just you, me and our little memories. 🥹</p>
 
   </div>
 
-</section>
+
+  <!-- MEMORIES -->
+
+  <section id="memories">
+
+    <h2>Our Little Memories 📸</h2>
+
+    <p>Every picture has a story, and every story has you.</p>
+
+    <div class="gallery">
+
+      <div class="photo">
+        <img src="photos/photo1.jpg" alt="Our memory">
+        <div class="caption">My favourite moment ❤️</div>
+      </div>
+
+      <div class="photo">
+        <img src="photos/photo2.jpg" alt="Our memory">
+        <div class="caption">Us being us 🥹</div>
+      </div>
+
+      <div class="photo">
+        <img src="photos/photo3.jpg" alt="Our memory">
+        <div class="caption">A memory I'll keep forever 💗</div>
+      </div>
+
+    </div>
+
+  </section>
 
 
-<!-- REASONS -->
+  <!-- MUSIC -->
 
-<section class="reasons">
+  <section class="music-section">
 
-  <h2>Why You're My Favourite 💕</h2>
-
-  <div class="reason">Your smile makes my day. ❤️</div>
-
-  <div class="reason">You make ordinary moments special.</div>
-
-  <div class="reason">I love being myself around you.</div>
-
-  <div class="reason">You're my favourite notification.</div>
-
-  <div class="reason">Because you're simply YOU. 🥹</div>
-
-</section>
-
-
-<!-- LETTER -->
-
-<section>
-
-  <h2>A Little Letter For You 💌</h2>
-
-  <div class="letter">
-
-    My dearest Bangaram,
-
-    <br><br>
-
-    I don't know how to put everything I feel into words,
-    but I hope this little website makes you smile.
-
-    You make my world a happier place, and I'm so lucky
-    to have you in my life.
-
-    <br><br>
-
-    Here's to us and all the memories yet to come.
-
-    <br><br>
-
-    Forever yours. ❤️
-
-  </div>
-
-</section>
-
-
-<!-- SURPRISE -->
-
-<section>
-
-  <h2>One Last Thing... 🥺</h2>
-
-  <p>I have one more little surprise for you.</p>
-
-  <button class="surprise-btn" onclick="reveal()">
-    Open your surprise 💝
-  </button>
-
-  <div id="secret">
-
-    <div class="heart">💗</div>
-
-    <h2>I LOVE YOU, BANGARAM!</h2>
+    <h2>Our Little Song 🎶</h2>
 
     <p>
-      Out of all the people in this world,
-      my heart keeps choosing you.
-
-      Today, tomorrow and always.
-
-      ❤️
+      Every time I hear this, I think of you.
     </p>
 
-  </div>
+    <div class="music-player">
 
-</section>
+      <h3 style="margin-bottom:15px;color:#bd5679">
+        Baitikochi Chuste ❤️
+      </h3>
+
+      <div id="song-player">
+        <p>Our song is waiting for you 💗</p>
+        <p style="font-size:13px;margin-top:10px">
+          Music starts when you enter our world.
+        </p>
+      </div>
+
+    </div>
+
+  </section>
 
 
-<footer>
+  <!-- REASONS -->
 
-  Made with all my love ❤️
+  <section class="reasons">
 
-  <br>
+    <h2>Why You're My Favourite 💕</h2>
 
-  Just for you, Bangaram.
+    <div class="reason">Your smile makes my day. ❤️</div>
 
-</footer>
+    <div class="reason">You make ordinary moments special.</div>
+
+    <div class="reason">I love being myself around you.</div>
+
+    <div class="reason">You're my favourite notification.</div>
+
+    <div class="reason">Because you're simply YOU. 🥹</div>
+
+  </section>
+
+
+  <!-- LOVE LETTER -->
+
+  <section>
+
+    <h2>A Little Letter For You 💌</h2>
+
+    <div class="letter">
+
+      My dearest Bangaram,
+
+      <br><br>
+
+      I don't know how to put everything I feel into words,
+      but I hope this little website makes you smile.
+
+      You make my world a happier place, and I'm so lucky
+      to have you in my life.
+
+      <br><br>
+
+      Here's to us and all the memories yet to come.
+
+      <br><br>
+
+      Forever yours. ❤️
+
+    </div>
+
+  </section>
+
+
+  <!-- FINAL SURPRISE -->
+
+  <section>
+
+    <h2>One Last Thing... 🥺</h2>
+
+    <p>I have one more little surprise for you.</p>
+
+    <button class="surprise-btn" onclick="reveal()">
+      Open your surprise 💝
+    </button>
+
+    <div id="secret">
+
+      <div class="big-heart">💗</div>
+
+      <h2>I LOVE YOU, BANGARAM!</h2>
+
+      <p>
+        Out of all the people in this world,
+        my heart keeps choosing you.
+
+        Today, tomorrow and always.
+
+        ❤️
+      </p>
+
+    </div>
+
+  </section>
+
+
+  <footer>
+    Made with all my love ❤️
+    <br>
+    Just for you, Bangaram.
+  </footer>
+
+</div>
 
 
 <script>
+
+/* OPEN ENVELOPE */
+
+function openLetter() {
+
+  const envelope = document.getElementById("envelope");
+
+  if (envelope.classList.contains("open")) return;
+
+  envelope.classList.add("open");
+
+  setTimeout(() => {
+    document.getElementById("letter-message").style.display = "block";
+  }, 900);
+
+}
+
+
+/* ENTER OUR WORLD AND START SONG */
+
+function enterWorld() {
+
+  document.getElementById("intro").style.display = "none";
+
+  document.getElementById("website").style.display = "block";
+
+  document.getElementById("song-player").innerHTML = `
+    <iframe
+      src="https://www.youtube.com/embed/UuiabjRSDs4?autoplay=1&rel=0"
+      title="Baitikochi Chuste - Aditya Music"
+      allow="autoplay; encrypted-media; picture-in-picture"
+      allowfullscreen>
+    </iframe>
+    <p style="margin-top:10px;font-size:13px">
+      Our song, Bangaram ❤️
+    </p>
+  `;
+
+  window.scrollTo({top:0,behavior:"smooth"});
+
+}
+
 
 /* FINAL SURPRISE */
 
@@ -417,13 +655,13 @@ function reveal() {
   document.getElementById("secret").style.display = "block";
 
   document.getElementById("secret").scrollIntoView({
-    behavior: "smooth"
+    behavior:"smooth"
   });
 
 }
 
 
-/* FLOATING HEART ANIMATION */
+/* FLOATING HEARTS */
 
 function makeHeart() {
 
@@ -431,20 +669,21 @@ function makeHeart() {
 
   heart.className = "float";
 
-  heart.innerHTML = "❤️";
+  heart.innerHTML = ["❤️","💕","💗","💖","💘"][
+    Math.floor(Math.random()*5)
+  ];
 
-  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.left = Math.random()*100+"vw";
 
-  heart.style.fontSize =
-    (15 + Math.random() * 20) + "px";
+  heart.style.fontSize = (15+Math.random()*20)+"px";
 
   document.body.appendChild(heart);
 
-  setTimeout(() => heart.remove(), 7000);
+  setTimeout(() => heart.remove(),7000);
 
 }
 
-setInterval(makeHeart, 800);
+setInterval(makeHeart,800);
 
 </script>
 
