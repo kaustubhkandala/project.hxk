@@ -7,7 +7,7 @@
 <title>Our Little World ❤️</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Great+Vibes&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Great+Vibes&family=Playfair+Display:wght@400;500;600;700&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
 :root {
@@ -292,6 +292,102 @@ body::after {
     color:white;
     background:rgba(255,120,180,.25);
     letter-spacing:2px;
+}
+
+/* PEE BREAK SCREEN */
+#peeScreen {
+    position:fixed;
+    inset:0;
+    z-index:3000;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:22px;
+    background:
+      linear-gradient(rgba(18,5,17,.72),rgba(18,5,17,.90)),
+      url("couple.webp") center 40% / cover;
+    opacity:0;
+    visibility:hidden;
+    pointer-events:none;
+    transition:opacity .7s,visibility .7s;
+}
+#peeScreen.active {
+    opacity:1;
+    visibility:visible;
+    pointer-events:auto;
+}
+.pee-card {
+    width:100%;
+    max-width:430px;
+    padding:42px 25px;
+    border:1px solid rgba(255,255,255,.25);
+    border-radius:28px;
+    background:rgba(255,255,255,.10);
+    backdrop-filter:blur(20px);
+    box-shadow:0 0 55px rgba(255,105,180,.22);
+    animation:appear 1s ease;
+    font-family:'Fredoka',sans-serif;
+}
+.pee-emoji {
+    font-size:58px;
+    margin-bottom:20px;
+    animation:heartbeat 1.6s infinite;
+}
+.pee-card h1 {
+    font-family:'Fredoka',sans-serif;
+    color:#ffb7d5;
+    font-size:clamp(30px,7vw,42px);
+    font-weight:600;
+    margin-bottom:16px;
+}
+.pee-card p {
+    font-family:'Fredoka',sans-serif;
+    font-size:15px;
+    line-height:1.9;
+    color:#ffe0ed;
+    margin-bottom:25px;
+}
+.pee-buttons {
+    display:flex;
+    justify-content:center;
+    gap:14px;
+    flex-wrap:wrap;
+}
+.pee-btn {
+    min-width:115px;
+    padding:14px 25px;
+    border:1px solid rgba(255,255,255,.45);
+    border-radius:35px;
+    background:rgba(255,130,185,.25);
+    color:white;
+    font-family:'Fredoka',sans-serif;
+    font-size:16px;
+    font-weight:600;
+    transition:.3s;
+}
+.pee-btn:hover {
+    transform:translateY(-4px);
+    background:rgba(255,130,185,.5);
+    box-shadow:0 0 25px rgba(255,105,180,.3);
+}
+#peeCountdown {
+    display:none;
+    margin-top:25px;
+}
+#countdownNumber {
+    display:block;
+    font-family:'Playfair Display',serif;
+    color:#ffb7d5;
+    font-size:65px;
+    text-shadow:0 0 25px #ff69b4;
+    margin:12px 0;
+}
+#countdownMessage {
+    font-family:'Fredoka',sans-serif;
+    color:#ffe0ed;
+    font-size:14px;
+    line-height:1.8;
 }
 
 /* INTRO */
@@ -826,7 +922,9 @@ footer p {font-size:12px;color:#f5cddd;}
     #viewerImage {max-height:58vh;}
     #viewerCaption {font-size:28px;}
     #viewerDescription {font-size:11px;}
+    .pee-card {padding:35px 20px;}
 }
+
 @media(hover:none) {
     * {cursor:auto;}
     #cursor {display:none;}
@@ -901,6 +999,35 @@ footer p {font-size:12px;color:#f5cddd;}
         <h2>Oops Bangaram!</h2>
         <p id="popupMessage">Wrong PIN, madam topper!</p>
         <button onclick="closeWrongPopup()">OKAYYY 😭❤️</button>
+    </div>
+</div>
+
+<!-- PEE BREAK SCREEN -->
+<div id="peeScreen">
+    <div class="pee-card">
+        <div class="pee-emoji">🚽💕</div>
+
+        <h1>Wait Baby!</h1>
+
+        <p>
+            Before you enter our little world...
+            do you need a little pee break? 😭❤️
+            <br><br>
+            Take your time, my love. I'll wait for you!
+        </p>
+
+        <div class="pee-buttons" id="peeButtons">
+            <button class="pee-btn" onclick="startPeeCountdown()">YES 😭</button>
+            <button class="pee-btn" onclick="startPeeCountdown()">NO, LET'S GO ❤️</button>
+        </div>
+
+        <div id="peeCountdown">
+            <div id="countdownMessage">Okay Baby, getting your world ready...</div>
+            <strong id="countdownNumber">10</strong>
+            <div style="font-size:12px;color:#ffc1dc">
+                A little patience, my love ♡
+            </div>
+        </div>
     </div>
 </div>
 
@@ -1271,6 +1398,9 @@ function checkPIN() {
 
         setTimeout(() => {
             pinScreen.classList.add("hide");
+
+            /* SHOW PEE BREAK SCREEN AFTER PIN */
+            document.getElementById("peeScreen").classList.add("active");
         },1450);
 
     } else {
@@ -1320,6 +1450,55 @@ document.addEventListener("keydown",function(event) {
         clearPIN();
     }
 });
+
+/* PEE BREAK COUNTDOWN */
+
+let peeCountdownInterval = null;
+
+function startPeeCountdown() {
+    if(peeCountdownInterval !== null) return;
+
+    document.getElementById("peeButtons").style.display = "none";
+    document.getElementById("peeCountdown").style.display = "block";
+
+    let count = 10;
+
+    const countdownNumber = document.getElementById("countdownNumber");
+    const countdownMessage = document.getElementById("countdownMessage");
+
+    countdownNumber.textContent = count;
+    countdownMessage.textContent = "Okay Baby, getting your world ready... ❤️";
+
+    peeCountdownInterval = setInterval(() => {
+        count--;
+
+        countdownNumber.textContent = count;
+
+        if(count === 7) {
+            countdownMessage.textContent = "Just a little more, my love! 🥹";
+        }
+
+        if(count === 5) {
+            countdownMessage.textContent = "Almost there, Baby! 💗";
+        }
+
+        if(count === 3) {
+            countdownMessage.textContent = "Our little world is waiting for you! ❤️";
+        }
+
+        if(count === 0) {
+            clearInterval(peeCountdownInterval);
+            peeCountdownInterval = null;
+
+            countdownNumber.textContent = "♡";
+            countdownMessage.textContent = "Welcome to our little world, Baby!";
+
+            setTimeout(() => {
+                document.getElementById("peeScreen").classList.remove("active");
+            },1000);
+        }
+    },1000);
+}
 
 /* ENTER OUR WORLD */
 
@@ -1452,7 +1631,8 @@ document.addEventListener("click",(e) => {
        e.target.closest("a") ||
        e.target.closest("#photoViewer") ||
        e.target.closest(".polaroid") ||
-       e.target.closest("#wrongPopup")) return;
+       e.target.closest("#wrongPopup") ||
+       e.target.closest("#peeScreen")) return;
 
     const heart = document.createElement("span");
 
