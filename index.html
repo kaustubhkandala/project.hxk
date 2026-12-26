@@ -95,8 +95,6 @@ body::after {
       url("couple.webp") center 40% / cover;
     transition:opacity 1s,visibility 1s;
 }
-
-/* MAGICAL DOORS */
 .door-panel {
     position:absolute;
     top:0;
@@ -123,7 +121,6 @@ body::after {
     visibility:hidden;
     pointer-events:none;
 }
-
 .pin-box {
     position:relative;
     z-index:3;
@@ -161,8 +158,6 @@ body::after {
     color:#ffc4dd !important;
     margin-bottom:24px !important;
 }
-
-/* FOUR HEART DOTS */
 .heart-dots {
     display:flex;
     justify-content:center;
@@ -190,8 +185,6 @@ body::after {
     25% {transform:translateX(-4px);}
     75% {transform:translateX(4px);}
 }
-
-/* NUMERIC KEYPAD */
 .pin-keypad {
     max-width:270px;
     margin:auto;
@@ -237,7 +230,7 @@ body::after {
     75% {transform:translateX(7px);}
 }
 
-/* FUNNY WRONG PIN POPUP */
+/* WRONG PIN POPUP */
 #wrongPopup {
     position:fixed;
     inset:0;
@@ -778,6 +771,133 @@ section {
 }
 #closeViewer {position:absolute;top:20px;right:20px;}
 
+/* OUR LITTLE BUCKET LIST */
+.bucket-container {
+    max-width:760px;
+    margin:35px auto 0;
+    padding:35px 25px;
+    border:1px solid var(--border);
+    border-radius:25px;
+    background:rgba(255,255,255,.10);
+    backdrop-filter:blur(16px);
+    box-shadow:0 15px 45px rgba(0,0,0,.15);
+}
+.bucket-intro {
+    color:#ffe0ed;
+    font-size:13px;
+    line-height:1.9;
+    margin:15px auto 25px;
+}
+.bucket-input-area {
+    display:flex;
+    gap:10px;
+    max-width:600px;
+    margin:0 auto 25px;
+}
+#bucketInput {
+    flex:1;
+    min-width:0;
+    padding:15px 18px;
+    border-radius:30px;
+    border:1px solid rgba(255,255,255,.3);
+    background:rgba(255,255,255,.10);
+    color:white;
+    font-family:'DM Sans',sans-serif;
+    font-size:13px;
+    outline:none;
+}
+#bucketInput::placeholder {color:#e8bfd2;}
+#bucketInput:focus {border-color:#ffacd0;}
+#addBucketButton {
+    padding:13px 22px;
+    border-radius:30px;
+    border:1px solid #ffc3dc;
+    background:rgba(255,130,185,.3);
+    color:white;
+    font-family:'DM Sans',sans-serif;
+    font-size:12px;
+    transition:.3s;
+}
+#addBucketButton:hover {
+    background:rgba(255,130,185,.55);
+    transform:translateY(-2px);
+}
+.bucket-stats {
+    display:flex;
+    justify-content:center;
+    gap:25px;
+    flex-wrap:wrap;
+    margin:20px 0 25px;
+    color:#ffd4e5;
+    font-size:11px;
+    letter-spacing:1px;
+}
+.bucket-stats strong {color:#ffacd0;}
+#bucketList {
+    list-style:none;
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+    max-width:600px;
+    margin:auto;
+    text-align:left;
+}
+.bucket-item {
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:15px 16px;
+    border:1px solid rgba(255,255,255,.17);
+    border-radius:16px;
+    background:rgba(255,255,255,.07);
+    transition:.3s;
+}
+.bucket-item:hover {background:rgba(255,150,200,.13);}
+.bucket-check {
+    width:21px;
+    height:21px;
+    flex-shrink:0;
+    accent-color:#ff80b8;
+    cursor:pointer;
+}
+.bucket-text {
+    flex:1;
+    min-width:0;
+    color:#fff0f7;
+    font-size:13px;
+    line-height:1.6;
+    overflow-wrap:anywhere;
+}
+.bucket-item.completed .bucket-text {
+    text-decoration:line-through;
+    opacity:.55;
+}
+.bucket-delete {
+    border:0;
+    background:transparent;
+    color:#ffb5d2;
+    font-size:19px;
+    padding:4px 7px;
+    cursor:pointer;
+    transition:.2s;
+}
+.bucket-delete:hover {
+    color:#ff557f;
+    transform:scale(1.2);
+}
+#bucketEmpty {
+    color:#f6cfe0;
+    font-family:'Great Vibes',cursive;
+    font-size:27px;
+    padding:25px 10px;
+}
+.bucket-note {
+    margin-top:25px;
+    color:#ffc1dc;
+    font-family:'Great Vibes',cursive;
+    font-size:27px;
+}
+
 /* LOVE LETTER */
 .letter-area {max-width:760px;margin:auto;}
 .envelope {
@@ -861,38 +981,6 @@ section {
 .future-box .script {font-size:53px;margin-bottom:15px;}
 .future-box p {line-height:2;color:#f5dce8;}
 
-/* INSTAGRAM CORNER */
-.insta-corner {
-    text-align:center;
-    padding:35px 15px 45px;
-    opacity:.9;
-}
-.insta-corner p {
-    font-size:11px;
-    color:#e8a5b8;
-    letter-spacing:3px;
-    margin-bottom:17px;
-    text-transform:uppercase;
-}
-.insta-links {
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    flex-wrap:wrap;
-    gap:12px;
-    font-size:12px;
-}
-.insta-links a {
-    color:#f5c5d3;
-    text-decoration:none;
-    transition:all .3s ease;
-}
-.insta-links a:hover {
-    color:#fff;
-    text-shadow:0 0 12px #ff8fab;
-}
-.insta-links span {color:#ff8fab;}
-
 /* MUSIC */
 .music-button {
     position:fixed;
@@ -954,10 +1042,14 @@ footer p {font-size:12px;color:#f5cddd;}
     #viewerCaption {font-size:28px;}
     #viewerDescription {font-size:11px;}
     .pee-card {padding:35px 20px;}
-    .insta-links {gap:9px;font-size:11px;}
-}
 
-/* ACCESSIBILITY */
+    .bucket-container {padding:28px 16px;}
+    .bucket-input-area {gap:7px;}
+    #bucketInput {padding:13px 14px;font-size:12px;}
+    #addBucketButton {padding:12px 15px;font-size:11px;}
+    .bucket-item {padding:13px 11px;}
+    .bucket-text {font-size:12px;}
+}
 @media(hover:none) {
     * {cursor:auto;}
     #cursor {display:none;}
@@ -1025,7 +1117,7 @@ footer p {font-size:12px;color:#f5cddd;}
     </div>
 </div>
 
-<!-- FUNNY WRONG PIN POPUP -->
+<!-- WRONG PIN POPUP -->
 <div id="wrongPopup">
     <div class="popup-card">
         <div class="popup-emoji" id="popupEmoji">😭</div>
@@ -1039,21 +1131,17 @@ footer p {font-size:12px;color:#f5cddd;}
 <div id="peeScreen">
     <div class="pee-card">
         <div class="pee-emoji">🚽💕</div>
-
         <h1>Wait Baby!</h1>
-
         <p>
             Before you enter our little world...
             do you need a little pee break? 😭❤️
             <br><br>
             Take your time, my love. I'll wait for you!
         </p>
-
         <div class="pee-buttons" id="peeButtons">
             <button class="pee-btn" onclick="startPeeCountdown()">YES 😭</button>
             <button class="pee-btn" onclick="startPeeCountdown()">NO, LET'S GO ❤️</button>
         </div>
-
         <div id="peeCountdown">
             <div id="countdownMessage">Okay Baby, getting your world ready...</div>
             <strong id="countdownNumber">10</strong>
@@ -1090,6 +1178,7 @@ footer p {font-size:12px;color:#f5cddd;}
         <a href="#us">US</a>
         <a href="#anniversary">OUR DAY</a>
         <a href="#memories">MEMORIES</a>
+        <a href="#bucket">BUCKET LIST</a>
         <a href="#letter">LETTER</a>
     </div>
 </nav>
@@ -1220,6 +1309,51 @@ footer p {font-size:12px;color:#f5cddd;}
     <button id="nextPhoto" onclick="changePhoto(1)">❯</button>
 </div>
 
+<!-- OUR LITTLE BUCKET LIST -->
+<section id="bucket">
+    <div class="eyebrow">A LITTLE LIST OF OUR BIG DREAMS</div>
+    <h2 class="section-title">Our <span>bucket list</span> ♡</h2>
+
+    <div class="bucket-container">
+        <div style="font-size:38px">🌷</div>
+
+        <p class="bucket-intro">
+            A place for all the things we want to do together.
+            From the tiniest plans to the biggest dreams.
+            Let's slowly make every little wish a memory. ❤️
+        </p>
+
+        <div class="bucket-input-area">
+            <input
+                type="text"
+                id="bucketInput"
+                maxlength="120"
+                placeholder="Add something we should do together..."
+                autocomplete="off"
+            >
+            <button id="addBucketButton" onclick="addBucketItem()">
+                ADD ♡
+            </button>
+        </div>
+
+        <div class="bucket-stats">
+            <span>Total dreams: <strong id="bucketTotal">0</strong></span>
+            <span>Completed: <strong id="bucketCompleted">0</strong></span>
+            <span>Remaining: <strong id="bucketRemaining">0</strong></span>
+        </div>
+
+        <ul id="bucketList"></ul>
+
+        <div id="bucketEmpty">
+            Our list is waiting for its first little dream... ♡
+        </div>
+
+        <div class="bucket-note">
+            One day, we'll look back and say... we did it. ❤️
+        </div>
+    </div>
+</section>
+
 <!-- LOVE LETTER -->
 <section id="letter">
     <div class="eyebrow">SOMETHING FROM MY HEART</div>
@@ -1293,32 +1427,6 @@ footer p {font-size:12px;color:#f5cddd;}
     </div>
 </section>
 
-<!-- INSTAGRAM CORNER -->
-<section class="insta-corner" id="instagram">
-    <p>little pieces of us ♡</p>
-
-    <div class="insta-links">
-        <a href="https://www.instagram.com/k4ustubh.kandala/"
-           target="_blank" rel="noopener noreferrer">
-            @k4ustubh.kandala
-        </a>
-
-        <span>♡</span>
-
-        <a href="https://www.instagram.com/hae.riniii/"
-           target="_blank" rel="noopener noreferrer">
-            @hae.riniii
-        </a>
-
-        <span>♡</span>
-
-        <a href="https://www.instagram.com/project.hxk/"
-           target="_blank" rel="noopener noreferrer">
-            @project.hxk
-        </a>
-    </div>
-</section>
-
 <!-- FOOTER -->
 <footer>
     <div class="script">Bangarammm ♡</div>
@@ -1363,8 +1471,6 @@ function updateHeartDots() {
         heart.classList.toggle("filled",index < enteredPIN.length);
     });
 }
-
-/* RANDOM FUNNY WRONG PIN MESSAGES */
 
 const funnyMessages = [
     {emoji:"😭",text:"9.08 CGPA but still can't crack?"},
@@ -1457,8 +1563,6 @@ function checkPIN() {
 
         setTimeout(() => {
             pinScreen.classList.add("hide");
-
-            /* SHOW PEE BREAK SCREEN AFTER PIN */
             document.getElementById("peeScreen").classList.add("active");
         },1450);
 
@@ -1530,17 +1634,14 @@ function startPeeCountdown() {
 
     peeCountdownInterval = setInterval(() => {
         count--;
-
         countdownNumber.textContent = count;
 
         if(count === 7) {
             countdownMessage.textContent = "Just a little more, my love! 🥹";
         }
-
         if(count === 5) {
             countdownMessage.textContent = "Almost there, Baby! 💗";
         }
-
         if(count === 3) {
             countdownMessage.textContent = "Our little world is waiting for you! ❤️";
         }
@@ -1658,7 +1759,6 @@ function createBurst() {
         requestAnimationFrame(() => {
             heart.style.transform =
               `translate(${Math.random()*300-150}px,${-100-Math.random()*250}px) rotate(${Math.random()*90}deg)`;
-
             heart.style.opacity = "0";
         });
 
@@ -1691,7 +1791,8 @@ document.addEventListener("click",(e) => {
        e.target.closest("#photoViewer") ||
        e.target.closest(".polaroid") ||
        e.target.closest("#wrongPopup") ||
-       e.target.closest("#peeScreen")) return;
+       e.target.closest("#peeScreen") ||
+       e.target.closest(".bucket-container")) return;
 
     const heart = document.createElement("span");
 
@@ -1794,17 +1895,10 @@ const albumPhotos = [
         caption:"To many more",
         description:"Ten pictures could never hold all the memories I want to make with you. This is only one little chapter. Here's to all the beautiful ones still waiting for us. ❤️"
     }
-
-    // ADD MORE PHOTOS HERE:
-    // {src:"album11.jpg",caption:"Our special day",description:"A little memory I'll always treasure."},
-    // {src:"album12.jpg",caption:"My favourite smile",description:"Your smile makes everything better."},
-    // {src:"album13.jpg",caption:"A memory to keep",description:"One more moment I wish I could relive."}
 ];
 
 const photoAlbum = document.getElementById("photoAlbum");
 let currentPhoto = 0;
-
-/* CREATE ALBUM CARDS */
 
 albumPhotos.forEach((photo,index) => {
     const card = document.createElement("div");
@@ -1877,15 +1971,11 @@ function changePhoto(direction) {
     showCurrentPhoto();
 }
 
-/* CLOSE VIEWER BY CLICKING OUTSIDE */
-
 document.getElementById("photoViewer").addEventListener("click",(event) => {
     if(event.target.id === "photoViewer") {
         closePhoto();
     }
 });
-
-/* KEYBOARD PHOTO NAVIGATION */
 
 document.addEventListener("keydown",(event) => {
     if(!document.getElementById("photoViewer").classList.contains("active")) return;
@@ -1894,6 +1984,116 @@ document.addEventListener("keydown",(event) => {
     if(event.key === "ArrowRight") changePhoto(1);
     if(event.key === "ArrowLeft") changePhoto(-1);
 });
+
+/* OUR BUCKET LIST FUNCTIONALITY */
+
+const bucketInput = document.getElementById("bucketInput");
+const bucketList = document.getElementById("bucketList");
+const bucketEmpty = document.getElementById("bucketEmpty");
+
+let bucketItems = [];
+
+try {
+    bucketItems = JSON.parse(localStorage.getItem("ourLittleBucketList")) || [];
+    if(!Array.isArray(bucketItems)) bucketItems = [];
+} catch(error) {
+    bucketItems = [];
+}
+
+function saveBucketList() {
+    localStorage.setItem("ourLittleBucketList",JSON.stringify(bucketItems));
+}
+
+function renderBucketList() {
+    bucketList.innerHTML = "";
+
+    const completedCount = bucketItems.filter(item => item.completed).length;
+    const remainingCount = bucketItems.length - completedCount;
+
+    document.getElementById("bucketTotal").textContent = bucketItems.length;
+    document.getElementById("bucketCompleted").textContent = completedCount;
+    document.getElementById("bucketRemaining").textContent = remainingCount;
+
+    bucketEmpty.style.display = bucketItems.length === 0 ? "block" : "none";
+
+    bucketItems.forEach((item,index) => {
+        const li = document.createElement("li");
+        li.className = "bucket-item";
+
+        if(item.completed) {
+            li.classList.add("completed");
+        }
+
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.className = "bucket-check";
+        checkbox.checked = item.completed;
+
+        checkbox.setAttribute("aria-label","Mark dream as completed");
+
+        checkbox.addEventListener("change",() => {
+            bucketItems[index].completed = checkbox.checked;
+            saveBucketList();
+            renderBucketList();
+
+            if(checkbox.checked) createBurst();
+        });
+
+        const text = document.createElement("span");
+        text.className = "bucket-text";
+        text.textContent = item.text;
+
+        const deleteButton = document.createElement("button");
+        deleteButton.className = "bucket-delete";
+        deleteButton.innerHTML = "×";
+        deleteButton.title = "Delete this dream";
+        deleteButton.setAttribute("aria-label","Delete this dream");
+
+        deleteButton.addEventListener("click",() => {
+            bucketItems.splice(index,1);
+            saveBucketList();
+            renderBucketList();
+        });
+
+        li.appendChild(checkbox);
+        li.appendChild(text);
+        li.appendChild(deleteButton);
+
+        bucketList.appendChild(li);
+    });
+}
+
+function addBucketItem() {
+    const dream = bucketInput.value.trim();
+
+    if(!dream) {
+        bucketInput.focus();
+        return;
+    }
+
+    bucketItems.push({
+        text:dream,
+        completed:false
+    });
+
+    saveBucketList();
+    renderBucketList();
+
+    bucketInput.value = "";
+    bucketInput.focus();
+
+    createBurst();
+}
+
+document.getElementById("addBucketButton").addEventListener("click",addBucketItem);
+
+bucketInput.addEventListener("keydown",(event) => {
+    if(event.key === "Enter") {
+        addBucketItem();
+    }
+});
+
+renderBucketList();
 
 </script>
 
