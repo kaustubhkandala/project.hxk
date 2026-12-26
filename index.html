@@ -4,7 +4,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>projectHxK ❤️</title>
+
+<title>Our Tiny World ❤️</title>
 
 <style>
 * {
@@ -15,11 +16,20 @@
 
 body {
   font-family: Georgia, serif;
-  background: #fff4f6;
-  color: #633d4b;
+  background: #fff4f7;
+  color: #754052;
   text-align: center;
   overflow-x: hidden;
+
+  /* Heart cursor */
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Ctext y='25' font-size='24'%3E%E2%9D%A4%3C/text%3E%3C/svg%3E") 12 12, auto;
 }
+
+button, a {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Ctext y='25' font-size='24'%3E%E2%9D%A4%3C/text%3E%3C/svg%3E") 12 12, pointer;
+}
+
+/* WELCOME SCREEN */
 
 .hero {
   min-height: 100vh;
@@ -27,12 +37,15 @@ body {
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  padding: 30px;
-  background: linear-gradient(135deg,#ffe0e9,#fff5f5,#fce4ec);
+  padding: 25px;
+
+  background:
+    radial-gradient(circle at top left, #fff 0%, transparent 40%),
+    linear-gradient(135deg, #ffdce8, #fff0f4, #f9d5e3);
 }
 
 .heart {
-  font-size: 65px;
+  font-size: 75px;
   animation: beat 1.2s infinite;
 }
 
@@ -40,118 +53,174 @@ body {
   50% { transform: scale(1.2); }
 }
 
-h1 {
-  font-size: clamp(35px,7vw,65px);
-  margin: 20px 0;
+.hero h1 {
+  font-size: clamp(40px, 8vw, 70px);
+  margin: 22px 0;
+  color: #bd5679;
 }
 
-p {
+.hero p {
   font-size: 18px;
   line-height: 1.8;
 }
 
-button {
+/* ENTER BUTTON */
+
+.enter-btn {
+  margin-top: 35px;
+  padding: 19px 45px;
   border: none;
-  background: #d86b8c;
+  border-radius: 50px;
   color: white;
-  padding: 15px 28px;
-  border-radius: 30px;
-  font-size: 16px;
-  cursor: pointer;
-  margin: 20px;
+  background: linear-gradient(135deg, #ed91ad, #cf5e83);
+  font-size: 19px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  box-shadow: 0 8px 25px #d65d8555;
+  animation: pulse 2s infinite;
+  transition: 0.3s;
 }
 
-button:hover {
-  background: #b84d70;
-  transform: scale(1.05);
+.enter-btn:hover {
+  transform: scale(1.1);
 }
+
+.enter-btn span {
+  display: block;
+  font-size: 11px;
+  margin-top: 6px;
+  font-weight: normal;
+}
+
+@keyframes pulse {
+  50% { box-shadow: 0 8px 30px #d65d8580; }
+}
+
+/* SECTIONS */
 
 section {
-  padding: 75px 20px;
+  padding: 80px 20px;
 }
 
 h2 {
-  font-size: 34px;
+  font-size: clamp(28px, 5vw, 40px);
   margin-bottom: 25px;
+  color: #bd5679;
 }
+
+p {
+  line-height: 1.8;
+}
+
+/* PHOTO GALLERY */
 
 .gallery {
   display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
-  gap: 20px;
-  max-width: 900px;
-  margin: auto;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 28px;
+  max-width: 950px;
+  margin: 35px auto;
 }
 
 .photo {
   background: white;
   padding: 12px 12px 25px;
   border-radius: 10px;
-  box-shadow: 0 5px 20px #d9a9b855;
+  box-shadow: 0 8px 25px #d9a9b855;
   transform: rotate(-2deg);
+  transition: 0.3s;
 }
 
 .photo:nth-child(even) {
   transform: rotate(2deg);
 }
 
+.photo:hover {
+  transform: rotate(0deg) scale(1.04);
+}
+
 .photo img {
   width: 100%;
-  height: 240px;
+  height: 260px;
   object-fit: cover;
   border-radius: 5px;
 }
 
 .caption {
-  margin-top: 12px;
+  margin-top: 15px;
   font-size: 16px;
 }
 
+/* REASONS */
+
 .reasons {
-  background: #ffe8ee;
+  background: #ffe7ee;
 }
 
 .reason {
   background: white;
-  max-width: 500px;
-  margin: 12px auto;
-  padding: 18px;
-  border-radius: 15px;
+  max-width: 520px;
+  margin: 15px auto;
+  padding: 20px;
+  border-radius: 18px;
+  box-shadow: 0 4px 15px #e9b6c555;
+  transition: 0.3s;
 }
 
+.reason:hover {
+  transform: translateY(-5px);
+}
+
+/* LOVE LETTER */
+
 .letter {
-  max-width: 600px;
+  max-width: 650px;
   margin: auto;
   background: white;
-  padding: 30px;
+  padding: 35px;
   border-radius: 20px;
-  line-height: 2;
-  box-shadow: 0 5px 25px #d9a9b844;
+  line-height: 2.1;
+  box-shadow: 0 8px 30px #d9a9b844;
 }
+
+/* FINAL SURPRISE */
 
 #secret {
   display: none;
-  margin: 20px auto;
-  max-width: 500px;
+  max-width: 550px;
+  margin: 30px auto;
+  padding: 25px;
   line-height: 2;
   animation: appear 1s ease;
 }
 
 @keyframes appear {
-  from {opacity: 0; transform: translateY(20px);}
-  to {opacity: 1; transform: translateY(0);}
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-footer {
-  padding: 35px;
-  background: #f9dce5;
+.surprise-btn {
+  background: #d86b8c;
+  color: white;
+  padding: 16px 30px;
+  border: none;
+  border-radius: 30px;
+  font-size: 17px;
 }
+
+/* FLOATING HEARTS */
 
 .float {
   position: fixed;
-  bottom: -30px;
+  bottom: -35px;
   pointer-events: none;
-  animation: floatUp 6s linear forwards;
+  animation: floatUp 7s linear forwards;
   z-index: 10;
 }
 
@@ -161,104 +230,222 @@ footer {
     opacity: 0;
   }
 }
+
+/* FOOTER */
+
+footer {
+  padding: 35px;
+  background: #f9dce5;
+  line-height: 2;
+}
+
+/* MOBILE */
+
+@media(max-width: 600px) {
+  section {
+    padding: 60px 16px;
+  }
+
+  .photo img {
+    height: 230px;
+  }
+
+  .letter {
+    padding: 23px;
+  }
+}
 </style>
 </head>
 
 <body>
 
+<!-- WELCOME -->
+
 <div class="hero">
-  <div class="heart">❤️</div>
-  <p>A little something for my favourite person</p>
-  <h1>Hey, Beautiful!</h1>
-  <p>I made a tiny world just for you.</p>
-  <button onclick="document.getElementById('memories').scrollIntoView({behavior:'smooth'})">
-    Enter our world 💗
+
+  <div class="heart">💗</div>
+
+  <p>A little place made with love</p>
+
+  <h1>Hey, Bangaram!</h1>
+
+  <p>A tiny world, made just for us.</p>
+
+  <p>Just you, me and our little memories. 🥹</p>
+
+  <button class="enter-btn"
+    onclick="document.getElementById('memories').scrollIntoView({behavior:'smooth'})">
+
+    ENTER OUR WORLD 💕
+
+    <span>Click here, my love!</span>
+
   </button>
+
 </div>
 
+
+<!-- MEMORIES -->
+
 <section id="memories">
+
   <h2>Our Little Memories 📸</h2>
+
   <p>Every picture has a story, and every story has you.</p>
-  <br>
 
   <div class="gallery">
+
     <div class="photo">
-      <img src="photos/photo1.jpg" alt="Our memory 1">
+      <img src="photos/photo1.jpg" alt="Our memory">
       <div class="caption">My favourite moment ❤️</div>
     </div>
 
     <div class="photo">
-      <img src="photos/photo2.jpg" alt="Our memory 2">
+      <img src="photos/photo2.jpg" alt="Our memory">
       <div class="caption">Us being us 🥹</div>
     </div>
 
     <div class="photo">
-      <img src="photos/photo3.jpg" alt="Our memory 3">
+      <img src="photos/photo3.jpg" alt="Our memory">
       <div class="caption">A memory I'll keep forever 💗</div>
     </div>
+
   </div>
+
 </section>
+
+
+<!-- REASONS -->
 
 <section class="reasons">
-  <h2>Why You're Special 💕</h2>
-  <div class="reason">Your smile makes my day.</div>
+
+  <h2>Why You're My Favourite 💕</h2>
+
+  <div class="reason">Your smile makes my day. ❤️</div>
+
   <div class="reason">You make ordinary moments special.</div>
+
   <div class="reason">I love being myself around you.</div>
+
   <div class="reason">You're my favourite notification.</div>
-  <div class="reason">Because you're simply YOU. ❤️</div>
+
+  <div class="reason">Because you're simply YOU. 🥹</div>
+
 </section>
 
+
+<!-- LETTER -->
+
 <section>
+
   <h2>A Little Letter For You 💌</h2>
+
   <div class="letter">
-    My dearest love,<br><br>
+
+    My dearest Bangaram,
+
+    <br><br>
+
     I don't know how to put everything I feel into words,
     but I hope this little website makes you smile.
+
     You make my world a happier place, and I'm so lucky
-    to have you in my life.<br><br>
-    Here's to us and all the memories yet to come. ❤️<br><br>
-    Forever yours.
+    to have you in my life.
+
+    <br><br>
+
+    Here's to us and all the memories yet to come.
+
+    <br><br>
+
+    Forever yours. ❤️
+
   </div>
+
 </section>
 
+
+<!-- SURPRISE -->
+
 <section>
+
   <h2>One Last Thing... 🥺</h2>
+
   <p>I have one more little surprise for you.</p>
-  <button onclick="reveal()">Open your surprise 💝</button>
+
+  <button class="surprise-btn" onclick="reveal()">
+    Open your surprise 💝
+  </button>
 
   <div id="secret">
+
     <div class="heart">💗</div>
-    <h2>I LOVE YOU!</h2>
+
+    <h2>I LOVE YOU, BANGARAM!</h2>
+
     <p>
       Out of all the people in this world,
       my heart keeps choosing you.
-      Today, tomorrow and always. ❤️
+
+      Today, tomorrow and always.
+
+      ❤️
     </p>
+
   </div>
+
 </section>
 
+
 <footer>
-  Made with all my love ❤️<br>
-  Just for you.
+
+  Made with all my love ❤️
+
+  <br>
+
+  Just for you, Bangaram.
+
 </footer>
 
+
 <script>
+
+/* FINAL SURPRISE */
+
 function reveal() {
+
   document.getElementById("secret").style.display = "block";
-  document.getElementById("secret").scrollIntoView({behavior:"smooth"});
+
+  document.getElementById("secret").scrollIntoView({
+    behavior: "smooth"
+  });
+
 }
 
+
+/* FLOATING HEART ANIMATION */
+
 function makeHeart() {
+
   const heart = document.createElement("div");
+
   heart.className = "float";
+
   heart.innerHTML = "❤️";
+
   heart.style.left = Math.random() * 100 + "vw";
-  heart.style.fontSize = (15 + Math.random() * 20) + "px";
+
+  heart.style.fontSize =
+    (15 + Math.random() * 20) + "px";
+
   document.body.appendChild(heart);
-  setTimeout(() => heart.remove(), 6000);
+
+  setTimeout(() => heart.remove(), 7000);
+
 }
 
 setInterval(makeHeart, 800);
+
 </script>
 
 </body>
