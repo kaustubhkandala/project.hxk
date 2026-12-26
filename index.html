@@ -8,6 +8,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Great+Vibes&family=Playfair+Display:wght@400;500;600;700&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
 
+<!-- MAP LIBRARY -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
 <style>
 :root {
     --pink:#ffacd0;
@@ -771,6 +774,155 @@ section {
 }
 #closeViewer {position:absolute;top:20px;right:20px;}
 
+/* OUR PLACES */
+.places-intro {
+    max-width:650px;
+    margin:18px auto 30px;
+    color:#f5dce8;
+    font-size:13px;
+    line-height:1.9;
+}
+.places-map-wrap {
+    max-width:1100px;
+    margin:30px auto;
+    padding:12px;
+    background:rgba(255,255,255,.10);
+    border:1px solid var(--border);
+    border-radius:25px;
+    backdrop-filter:blur(15px);
+    box-shadow:0 15px 45px rgba(0,0,0,.2);
+}
+#placesMap {
+    width:100%;
+    height:430px;
+    border-radius:17px;
+    z-index:1;
+    overflow:hidden;
+}
+.places-grid {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:18px;
+    max-width:1100px;
+    margin:35px auto 0;
+}
+.place-card {
+    padding:25px 20px;
+    border:1px solid var(--border);
+    border-radius:20px;
+    background:rgba(255,255,255,.09);
+    backdrop-filter:blur(14px);
+    text-align:center;
+    transition:.35s;
+}
+.place-card:hover {
+    transform:translateY(-7px);
+    background:rgba(255,150,200,.17);
+    box-shadow:0 12px 35px rgba(0,0,0,.2);
+}
+.place-emoji {
+    font-size:35px;
+    margin-bottom:12px;
+}
+.place-card h3 {
+    font-family:'Playfair Display',serif;
+    color:#ffc5dd;
+    font-size:18px;
+    margin-bottom:9px;
+}
+.place-card p {
+    color:#f5dce8;
+    font-size:12px;
+    line-height:1.8;
+    min-height:42px;
+}
+.place-card .place-note {
+    color:#ffc1dc;
+    font-size:10px;
+    margin-top:8px;
+}
+.place-actions {
+    display:flex;
+    justify-content:center;
+    gap:8px;
+    flex-wrap:wrap;
+    margin-top:17px;
+}
+.place-actions button,
+.place-actions a {
+    display:inline-block;
+    padding:10px 13px;
+    border:1px solid rgba(255,195,220,.6);
+    border-radius:25px;
+    color:white;
+    background:rgba(255,130,185,.22);
+    text-decoration:none;
+    font-family:'DM Sans',sans-serif;
+    font-size:10px;
+    letter-spacing:.5px;
+    transition:.25s;
+}
+.place-actions button:hover,
+.place-actions a:hover {
+    background:rgba(255,130,185,.5);
+    transform:translateY(-2px);
+}
+#placesStatus {
+    color:#ffd4e5;
+    font-size:11px;
+    line-height:1.8;
+    margin:15px auto 0;
+    max-width:700px;
+}
+.home-privacy {
+    max-width:700px;
+    margin:20px auto 0;
+    padding:15px 18px;
+    border:1px solid rgba(255,195,220,.25);
+    border-radius:15px;
+    background:rgba(255,255,255,.07);
+    color:#ffe0ed;
+    font-size:11px;
+    line-height:1.8;
+}
+.custom-place-marker {
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    width:38px;
+    height:38px;
+    border-radius:50% 50% 50% 5px;
+    transform:rotate(-45deg);
+    background:#e982b1;
+    border:2px solid white;
+    box-shadow:0 3px 12px rgba(0,0,0,.4);
+}
+.custom-place-marker span {
+    transform:rotate(45deg);
+    font-size:19px;
+}
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+    background:#32182f;
+    color:#fff0f7;
+}
+.leaflet-popup-content {
+    font-family:'DM Sans',sans-serif;
+    font-size:12px;
+    line-height:1.7;
+}
+.leaflet-popup-content strong {
+    color:#ffacd0;
+    font-family:'Playfair Display',serif;
+    font-size:14px;
+}
+.leaflet-container a.leaflet-popup-close-button {
+    color:#ffc1dc;
+}
+.leaflet-control-attribution {
+    font-size:9px !important;
+}
+
 /* OUR LITTLE BUCKET LIST */
 .bucket-container {
     max-width:760px;
@@ -1042,13 +1194,22 @@ footer p {font-size:12px;color:#f5cddd;}
     #viewerCaption {font-size:28px;}
     #viewerDescription {font-size:11px;}
     .pee-card {padding:35px 20px;}
-
     .bucket-container {padding:28px 16px;}
     .bucket-input-area {gap:7px;}
     #bucketInput {padding:13px 14px;font-size:12px;}
     #addBucketButton {padding:12px 15px;font-size:11px;}
     .bucket-item {padding:13px 11px;}
     .bucket-text {font-size:12px;}
+    #placesMap {height:350px;}
+    .places-grid {grid-template-columns:1fr 1fr;gap:12px;}
+    .place-card {padding:20px 12px;}
+    .place-card h3 {font-size:15px;}
+    .place-card p {font-size:11px;}
+    .place-actions {gap:5px;}
+    .place-actions button,.place-actions a {font-size:9px;padding:9px 10px;}
+}
+@media(max-width:390px) {
+    .places-grid {grid-template-columns:1fr;}
 }
 @media(hover:none) {
     * {cursor:auto;}
@@ -1079,12 +1240,7 @@ footer p {font-size:12px;color:#f5cddd;}
         <div class="intro-heart">♡</div>
         <div class="intro-small">A SECRET JUST FOR US</div>
         <h1>Our little secret</h1>
-
-        <p>
-            Before entering our world...
-            prove that you know our special day. ❤️
-        </p>
-
+        <p>Before entering our world... prove that you know our special day. ❤️</p>
         <p class="pin-hint">HINT: THE DAY OUR STORY BEGAN</p>
 
         <div class="heart-dots" id="heartDots">
@@ -1110,10 +1266,7 @@ footer p {font-size:12px;color:#f5cddd;}
         </div>
 
         <div id="pinError"></div>
-
-        <p style="font-size:10px;margin-top:15px;opacity:.7">
-            Just you and me. Always. ❤️
-        </p>
+        <p style="font-size:10px;margin-top:15px;opacity:.7">Just you and me. Always. ❤️</p>
     </div>
 </div>
 
@@ -1145,9 +1298,7 @@ footer p {font-size:12px;color:#f5cddd;}
         <div id="peeCountdown">
             <div id="countdownMessage">Okay Baby, getting your world ready...</div>
             <strong id="countdownNumber">10</strong>
-            <div style="font-size:12px;color:#ffc1dc">
-                A little patience, my love ♡
-            </div>
+            <div style="font-size:12px;color:#ffc1dc">A little patience, my love ♡</div>
         </div>
     </div>
 </div>
@@ -1159,12 +1310,8 @@ footer p {font-size:12px;color:#f5cddd;}
         <div class="intro-small">A LITTLE PLACE MADE WITH LOVE</div>
         <h1 class="script intro-title">Bangarammm</h1>
         <p>For my Kanna, my Baby, my Hari, my Princess.</p>
-        <button class="enter-btn" onclick="enterWorld()">
-            ENTER OUR WORLD ♡
-        </button>
-        <p style="font-size:10px;opacity:.7;margin-top:25px">
-            Just you, me and our little universe.
-        </p>
+        <button class="enter-btn" onclick="enterWorld()">ENTER OUR WORLD ♡</button>
+        <p style="font-size:10px;opacity:.7;margin-top:25px">Just you, me and our little universe.</p>
     </div>
 </div>
 
@@ -1178,6 +1325,7 @@ footer p {font-size:12px;color:#f5cddd;}
         <a href="#us">US</a>
         <a href="#anniversary">OUR DAY</a>
         <a href="#memories">MEMORIES</a>
+        <a href="#places">PLACES</a>
         <a href="#bucket">BUCKET LIST</a>
         <a href="#letter">LETTER</a>
     </div>
@@ -1309,6 +1457,30 @@ footer p {font-size:12px;color:#f5cddd;}
     <button id="nextPhoto" onclick="changePhoto(1)">❯</button>
 </div>
 
+<!-- OUR PLACES -->
+<section id="places">
+    <div class="eyebrow">THE PLACES THAT HOLD OUR LITTLE MEMORIES</div>
+    <h2 class="section-title">Our <span>little map</span> 📍</h2>
+
+    <p class="places-intro">
+        A few places around Bengaluru that became part of our story.
+        From our first date to our favourite food stops...
+        every pin has a little memory attached to it. ❤️
+    </p>
+
+    <div class="places-map-wrap">
+        <div id="placesMap"></div>
+    </div>
+
+    <p id="placesStatus">Getting our little map ready... ♡</p>
+
+    <div class="places-grid" id="placesGrid"></div>
+
+    <div class="home-privacy">
+        🏡 <strong>Puttina Illu:</strong> This pin is placed around the Ramamurthy Nagar Zudio area only. It is an approximate area marker, not an exact home location. ❤️
+    </div>
+</section>
+
 <!-- OUR LITTLE BUCKET LIST -->
 <section id="bucket">
     <div class="eyebrow">A LITTLE LIST OF OUR BIG DREAMS</div>
@@ -1316,7 +1488,6 @@ footer p {font-size:12px;color:#f5cddd;}
 
     <div class="bucket-container">
         <div style="font-size:38px">🌷</div>
-
         <p class="bucket-intro">
             A place for all the things we want to do together.
             From the tiniest plans to the biggest dreams.
@@ -1324,16 +1495,10 @@ footer p {font-size:12px;color:#f5cddd;}
         </p>
 
         <div class="bucket-input-area">
-            <input
-                type="text"
-                id="bucketInput"
-                maxlength="120"
-                placeholder="Add something we should do together..."
-                autocomplete="off"
-            >
-            <button id="addBucketButton" onclick="addBucketItem()">
-                ADD ♡
-            </button>
+            <input type="text" id="bucketInput" maxlength="120"
+                   placeholder="Add something we should do together..."
+                   autocomplete="off">
+            <button id="addBucketButton" onclick="addBucketItem()">ADD ♡</button>
         </div>
 
         <div class="bucket-stats">
@@ -1343,14 +1508,8 @@ footer p {font-size:12px;color:#f5cddd;}
         </div>
 
         <ul id="bucketList"></ul>
-
-        <div id="bucketEmpty">
-            Our list is waiting for its first little dream... ♡
-        </div>
-
-        <div class="bucket-note">
-            One day, we'll look back and say... we did it. ❤️
-        </div>
+        <div id="bucketEmpty">Our list is waiting for its first little dream... ♡</div>
+        <div class="bucket-note">One day, we'll look back and say... we did it. ❤️</div>
     </div>
 </section>
 
@@ -1377,28 +1536,23 @@ footer p {font-size:12px;color:#f5cddd;}
                 I just love you. ❤️
 
                 <br><br>
-
                 This should be the first few words coming from me.
 
                 <br><br>
-
                 I just wanna thank you so much for the year
                 you've given me. You literally turned my 2026
                 into something else. And boom, already we're
                 4 months together! Time passes like nothing.
 
                 <br><br>
-
                 And this is just a small thing I can do from
                 my side. This is a little ride through all
                 our memories, and I hope you'll like it.
 
                 <br><br>
-
                 UMMAAAAA, WIFEYYYY! 🥹❤️
 
                 <br><br>
-
                 I am so proud and happy that you're my wifey.
             </p>
 
@@ -1434,9 +1588,7 @@ footer p {font-size:12px;color:#f5cddd;}
         Made with a little HTML, a little magic,<br>
         and a whole lot of love.
     </p>
-    <p style="margin-top:20px">
-        IN THIS WORLD AND EVERY LITTLE WORLD AFTER. ❤️
-    </p>
+    <p style="margin-top:20px">IN THIS WORLD AND EVERY LITTLE WORLD AFTER. ❤️</p>
     <p style="margin-top:25px;opacity:.7">Just us. Always.</p>
     <div style="font-size:25px;margin-top:15px">♡ ♥ ♡</div>
 </footer>
@@ -1449,12 +1601,12 @@ footer p {font-size:12px;color:#f5cddd;}
 </audio>
 
 <button class="music-button" id="musicButton"
-        onclick="toggleMusic()" title="Play our song">
-    ♫
-</button>
+        onclick="toggleMusic()" title="Play our song">♫</button>
+
+<!-- MAP LIBRARY -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
 <script>
-
 /* MAGICAL PIN SYSTEM */
 
 let enteredPIN = "";
@@ -1494,21 +1646,15 @@ let lastMessage = -1;
 
 function showWrongPopup() {
     let randomIndex;
-
     do {
         randomIndex = Math.floor(Math.random() * funnyMessages.length);
-    } while (
-        randomIndex === lastMessage &&
-        funnyMessages.length > 1
-    );
+    } while (randomIndex === lastMessage && funnyMessages.length > 1);
 
     lastMessage = randomIndex;
-
     const message = funnyMessages[randomIndex];
 
     document.getElementById("popupEmoji").textContent = message.emoji;
     document.getElementById("popupMessage").textContent = message.text;
-
     document.getElementById("wrongPopup").classList.add("active");
 }
 
@@ -1518,22 +1664,17 @@ function closeWrongPopup() {
 
 function addDigit(digit) {
     if(pinLocked || enteredPIN.length >= 4) return;
-
     if(document.getElementById("wrongPopup").classList.contains("active")) return;
 
     pinError.textContent = "";
     enteredPIN += digit;
-
     updateHeartDots();
 
-    if(enteredPIN.length === 4) {
-        setTimeout(checkPIN,250);
-    }
+    if(enteredPIN.length === 4) setTimeout(checkPIN,250);
 }
 
 function removeDigit() {
     if(pinLocked || document.getElementById("wrongPopup").classList.contains("active")) return;
-
     enteredPIN = enteredPIN.slice(0,-1);
     pinError.textContent = "";
     updateHeartDots();
@@ -1541,7 +1682,6 @@ function removeDigit() {
 
 function clearPIN() {
     if(pinLocked || document.getElementById("wrongPopup").classList.contains("active")) return;
-
     enteredPIN = "";
     pinError.textContent = "";
     updateHeartDots();
@@ -1552,20 +1692,15 @@ function checkPIN() {
 
     if(enteredPIN === correctPIN) {
         pinLocked = true;
-
         pinError.textContent = "You found the key to our little world ❤️";
-
         createBurst();
 
-        setTimeout(() => {
-            pinScreen.classList.add("unlocking");
-        },350);
+        setTimeout(() => pinScreen.classList.add("unlocking"),350);
 
         setTimeout(() => {
             pinScreen.classList.add("hide");
             document.getElementById("peeScreen").classList.add("active");
         },1450);
-
     } else {
         showWrongPopup();
 
@@ -1582,40 +1717,26 @@ function checkPIN() {
         updateHeartDots();
 
         setTimeout(() => {
-            heartDots.forEach(heart => {
-                heart.classList.remove("wrong");
-            });
+            heartDots.forEach(heart => heart.classList.remove("wrong"));
         },650);
     }
 }
 
 /* PHYSICAL KEYBOARD SUPPORT */
-
 document.addEventListener("keydown",function(event) {
     if(pinScreen.classList.contains("hide")) return;
 
     if(document.getElementById("wrongPopup").classList.contains("active")) {
-        if(event.key === "Enter" || event.key === "Escape") {
-            closeWrongPopup();
-        }
+        if(event.key === "Enter" || event.key === "Escape") closeWrongPopup();
         return;
     }
 
-    if(event.key >= "0" && event.key <= "9") {
-        addDigit(event.key);
-    }
-
-    if(event.key === "Backspace") {
-        removeDigit();
-    }
-
-    if(event.key === "Escape") {
-        clearPIN();
-    }
+    if(event.key >= "0" && event.key <= "9") addDigit(event.key);
+    if(event.key === "Backspace") removeDigit();
+    if(event.key === "Escape") clearPIN();
 });
 
 /* PEE BREAK COUNTDOWN */
-
 let peeCountdownInterval = null;
 
 function startPeeCountdown() {
@@ -1625,7 +1746,6 @@ function startPeeCountdown() {
     document.getElementById("peeCountdown").style.display = "block";
 
     let count = 10;
-
     const countdownNumber = document.getElementById("countdownNumber");
     const countdownMessage = document.getElementById("countdownMessage");
 
@@ -1636,15 +1756,9 @@ function startPeeCountdown() {
         count--;
         countdownNumber.textContent = count;
 
-        if(count === 7) {
-            countdownMessage.textContent = "Just a little more, my love! 🥹";
-        }
-        if(count === 5) {
-            countdownMessage.textContent = "Almost there, Baby! 💗";
-        }
-        if(count === 3) {
-            countdownMessage.textContent = "Our little world is waiting for you! ❤️";
-        }
+        if(count === 7) countdownMessage.textContent = "Just a little more, my love! 🥹";
+        if(count === 5) countdownMessage.textContent = "Almost there, Baby! 💗";
+        if(count === 3) countdownMessage.textContent = "Our little world is waiting for you! ❤️";
 
         if(count === 0) {
             clearInterval(peeCountdownInterval);
@@ -1661,16 +1775,18 @@ function startPeeCountdown() {
 }
 
 /* ENTER OUR WORLD */
-
 function enterWorld() {
     document.getElementById("intro").classList.add("hide");
     document.getElementById("main").classList.add("show");
     window.scrollTo(0,0);
     createBurst();
+
+    setTimeout(() => {
+        if(placesMap) placesMap.invalidateSize();
+    },500);
 }
 
 /* LOVE LETTER */
-
 function openLetter() {
     const letter = document.getElementById("letterContent");
     const button = document.getElementById("letterButton");
@@ -1682,18 +1798,13 @@ function openLetter() {
     createBurst();
 
     setTimeout(() => {
-        letter.scrollIntoView({
-            behavior:"smooth",
-            block:"center"
-        });
+        letter.scrollIntoView({behavior:"smooth",block:"center"});
     },200);
 }
 
 /* MUSIC PLAYER */
-
 const music = document.getElementById("music");
 const musicButton = document.getElementById("musicButton");
-
 let playing = false;
 
 async function toggleMusic() {
@@ -1715,7 +1826,6 @@ async function toggleMusic() {
 }
 
 /* FLOATING PARTICLES */
-
 const particles = document.getElementById("particles");
 
 function createParticle() {
@@ -1724,13 +1834,11 @@ function createParticle() {
 
     const symbols = ["♡","♥","✧","⋆","💕","✨"];
     p.innerText = symbols[Math.floor(Math.random()*symbols.length)];
-
     p.style.left = Math.random()*100 + "%";
     p.style.fontSize = (12+Math.random()*18) + "px";
 
     const duration = 9+Math.random()*10;
     p.style.animationDuration = duration+"s";
-
     particles.appendChild(p);
 
     setTimeout(() => p.remove(),duration*1000+500);
@@ -1739,11 +1847,9 @@ function createParticle() {
 setInterval(createParticle,750);
 
 /* HEART BURST */
-
 function createBurst() {
     for(let i=0;i<25;i++) {
         const heart = document.createElement("div");
-
         heart.innerHTML = "♥";
         heart.style.position = "fixed";
         heart.style.left = (30+Math.random()*40)+"vw";
@@ -1753,7 +1859,6 @@ function createBurst() {
         heart.style.pointerEvents = "none";
         heart.style.zIndex = "9999";
         heart.style.transition = "all 1.5s ease";
-
         document.body.appendChild(heart);
 
         requestAnimationFrame(() => {
@@ -1767,7 +1872,6 @@ function createBurst() {
 }
 
 /* HEART CURSOR */
-
 const cursor = document.getElementById("cursor");
 
 document.addEventListener("mousemove",(e) => {
@@ -1784,7 +1888,6 @@ document.addEventListener("mouseup",() => {
 });
 
 /* CLICK HEART EFFECT */
-
 document.addEventListener("click",(e) => {
     if(e.target.closest("button") ||
        e.target.closest("a") ||
@@ -1792,10 +1895,11 @@ document.addEventListener("click",(e) => {
        e.target.closest(".polaroid") ||
        e.target.closest("#wrongPopup") ||
        e.target.closest("#peeScreen") ||
-       e.target.closest(".bucket-container")) return;
+       e.target.closest(".bucket-container") ||
+       e.target.closest("#placesMap") ||
+       e.target.closest(".place-card")) return;
 
     const heart = document.createElement("span");
-
     heart.innerHTML = "♥";
     heart.style.position = "fixed";
     heart.style.left = e.clientX+"px";
@@ -1817,7 +1921,6 @@ document.addEventListener("click",(e) => {
 });
 
 /* REAL-TIME TOGETHER COUNTER */
-
 function updateTogetherCounter() {
     const startDate = new Date("2026-08-29T00:00:00+05:30");
     const now = new Date();
@@ -1843,7 +1946,6 @@ updateTogetherCounter();
 setInterval(updateTogetherCounter,1000);
 
 /* OUR PHOTO ALBUM */
-
 const albumPhotos = [
     {
         src:"memory1.jpg",
@@ -1915,13 +2017,8 @@ albumPhotos.forEach((photo,index) => {
     img.src = photo.src;
     img.alt = photo.caption;
 
-    img.onerror = () => {
-        img.style.display = "none";
-    };
-
-    img.onload = () => {
-        placeholder.style.display = "none";
-    };
+    img.onerror = () => {img.style.display = "none";};
+    img.onload = () => {placeholder.style.display = "none";};
 
     imageBox.appendChild(placeholder);
     imageBox.appendChild(img);
@@ -1931,18 +2028,14 @@ albumPhotos.forEach((photo,index) => {
 
     card.appendChild(imageBox);
     card.appendChild(caption);
-
     card.addEventListener("click",() => openPhoto(index));
-
     photoAlbum.appendChild(card);
 });
 
 /* PHOTO VIEWER */
-
 function openPhoto(index) {
     currentPhoto = index;
     showCurrentPhoto();
-
     document.getElementById("photoViewer").classList.add("active");
     document.body.style.overflow = "hidden";
 }
@@ -1952,9 +2045,7 @@ function showCurrentPhoto() {
 
     document.getElementById("viewerImage").src = photo.src;
     document.getElementById("viewerCaption").textContent = photo.caption;
-    document.getElementById("viewerDescription").textContent =
-        photo.description || "";
-
+    document.getElementById("viewerDescription").textContent = photo.description || "";
     document.getElementById("viewerCount").textContent =
         `${currentPhoto+1} / ${albumPhotos.length}`;
 }
@@ -1965,28 +2056,290 @@ function closePhoto() {
 }
 
 function changePhoto(direction) {
-    currentPhoto =
-        (currentPhoto+direction+albumPhotos.length)%albumPhotos.length;
-
+    currentPhoto = (currentPhoto+direction+albumPhotos.length)%albumPhotos.length;
     showCurrentPhoto();
 }
 
 document.getElementById("photoViewer").addEventListener("click",(event) => {
-    if(event.target.id === "photoViewer") {
-        closePhoto();
-    }
+    if(event.target.id === "photoViewer") closePhoto();
 });
 
 document.addEventListener("keydown",(event) => {
     if(!document.getElementById("photoViewer").classList.contains("active")) return;
-
     if(event.key === "Escape") closePhoto();
     if(event.key === "ArrowRight") changePhoto(1);
     if(event.key === "ArrowLeft") changePhoto(-1);
 });
 
-/* OUR BUCKET LIST FUNCTIONALITY */
+/* OUR PLACES MAP */
 
+const ourPlaces = [
+    {
+        name:"Kasavanahalli Lake",
+        emoji:"🌅",
+        story:"Our first date. The beginning of one of my favourite memories.",
+        search:"Kasavanahalli Lake, Bengaluru, Karnataka, India"
+    },
+    {
+        name:"Pizza Hut",
+        emoji:"🍕",
+        story:"Kasavanahalli — our first kiss. ❤️",
+        search:"Pizza Hut, Main Road, Kasavanahalli, Bengaluru, Karnataka, India"
+    },
+    {
+        name:"Burger King",
+        emoji:"🍔",
+        story:"Doddakannalli — that day felt like being married already. 😭❤️",
+        search:"Burger King, Doddakannalli, Bengaluru, Karnataka, India"
+    },
+    {
+        name:"California Burrito",
+        emoji:"🌯",
+        story:"Sarjapur Main Road, Kaikondrahalli.",
+        search:"California Burrito, Sruthi Complex, Sarjapur Main Road, Kaikondrahalli, Bengaluru, Karnataka, India"
+    },
+    {
+        name:"Polar Bear",
+        emoji:"🍨",
+        story:"Our ice-cream place near Sarjapur Road. Sweet memories, literally. ❤️",
+        search:"Polar Bear Ice Cream, Sarjapur Road, Bengaluru, Karnataka, India"
+    },
+    {
+        name:"Amrita Vishwa Vidyapeetham",
+        emoji:"🏫",
+        story:"Our college. A place that's part of our story.",
+        search:"Amrita Vishwa Vidyapeetham, Kasavanahalli, Bengaluru, Karnataka, India"
+    },
+    {
+        name:"Phoenix Marketcity",
+        emoji:"🛍️",
+        story:"Our mall. Another little place in our world.",
+        search:"Phoenix Marketcity, Whitefield, Mahadevapura, Bengaluru, Karnataka, India"
+    },
+    {
+        name:"Puttina Illu",
+        emoji:"🏡",
+        story:"Her home area. A special place in our little world. ❤️",
+        search:"Zudio, Ramamurthi Nagar Main Road, Ramamurthy Nagar, Bengaluru, Karnataka, India",
+        privacy:"Approximate Ramamurthy Nagar area only"
+    }
+];
+
+let placesMap = null;
+let placesInitialized = false;
+let placeMarkers = [];
+
+function makePlaceCard(place,index) {
+    const card = document.createElement("div");
+    card.className = "place-card";
+
+    const emoji = document.createElement("div");
+    emoji.className = "place-emoji";
+    emoji.textContent = place.emoji;
+
+    const title = document.createElement("h3");
+    title.textContent = place.name;
+
+    const story = document.createElement("p");
+    story.textContent = place.story;
+
+    card.appendChild(emoji);
+    card.appendChild(title);
+    card.appendChild(story);
+
+    if(place.privacy) {
+        const note = document.createElement("div");
+        note.className = "place-note";
+        note.textContent = place.privacy;
+        card.appendChild(note);
+    }
+
+    const actions = document.createElement("div");
+    actions.className = "place-actions";
+
+    const mapButton = document.createElement("button");
+    mapButton.textContent = "VIEW ON MAP";
+    mapButton.type = "button";
+    mapButton.addEventListener("click",() => focusPlace(index));
+
+    const directions = document.createElement("a");
+    directions.textContent = "DIRECTIONS ↗";
+    directions.href = "https://www.google.com/maps/search/?api=1&query=" +
+        encodeURIComponent(place.search);
+    directions.target = "_blank";
+    directions.rel = "noopener noreferrer";
+
+    actions.appendChild(mapButton);
+    actions.appendChild(directions);
+    card.appendChild(actions);
+
+    return card;
+}
+
+function buildPlaceCards() {
+    const grid = document.getElementById("placesGrid");
+    grid.innerHTML = "";
+
+    ourPlaces.forEach((place,index) => {
+        grid.appendChild(makePlaceCard(place,index));
+    });
+}
+
+function focusPlace(index) {
+    const place = ourPlaces[index];
+
+    if(!placesMap) {
+        document.getElementById("placesStatus").textContent =
+            "The map is still loading. You can use the directions links below. ❤️";
+        return;
+    }
+
+    if(place.marker) {
+        placesMap.setView(place.marker.getLatLng(),16,{animate:true});
+        place.marker.openPopup();
+    } else {
+        const directionsUrl = "https://www.google.com/maps/search/?api=1&query=" +
+            encodeURIComponent(place.search);
+        window.open(directionsUrl,"_blank","noopener");
+    }
+}
+
+function initializePlacesMap() {
+    if(placesInitialized) return;
+    placesInitialized = true;
+
+    if(typeof L === "undefined") {
+        document.getElementById("placesStatus").textContent =
+            "The map couldn't load right now. Use the directions links on each place card instead. ❤️";
+        return;
+    }
+
+    placesMap = L.map("placesMap").setView([12.9352,77.6245],12);
+
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{
+        maxZoom:19,
+        attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+    }).addTo(placesMap);
+
+    setTimeout(() => placesMap.invalidateSize(),300);
+
+    loadPlaceMarkers();
+}
+
+/* GEOCODE ONE PLACE AT A TIME */
+async function loadPlaceMarkers() {
+    const status = document.getElementById("placesStatus");
+    const bounds = [];
+
+    let loaded = 0;
+    let failed = 0;
+
+    for(let i=0;i<ourPlaces.length;i++) {
+        const place = ourPlaces[i];
+
+        try {
+            const url =
+                "https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=in&q=" +
+                encodeURIComponent(place.search);
+
+            const response = await fetch(url,{
+                headers:{"Accept":"application/json"}
+            });
+
+            if(!response.ok) throw new Error("Location lookup failed");
+
+            const results = await response.json();
+
+            if(results.length) {
+                const lat = Number(results[0].lat);
+                const lon = Number(results[0].lon);
+
+                if(Number.isFinite(lat) && Number.isFinite(lon)) {
+                    const icon = L.divIcon({
+                        className:"",
+                        html:`<div class="custom-place-marker"><span>${place.emoji}</span></div>`,
+                        iconSize:[38,38],
+                        iconAnchor:[19,38],
+                        popupAnchor:[0,-35]
+                    });
+
+                    const marker = L.marker([lat,lon],{icon}).addTo(placesMap);
+
+                    const popup = document.createElement("div");
+                    const heading = document.createElement("strong");
+                    heading.textContent = place.emoji + " " + place.name;
+
+                    const description = document.createElement("div");
+                    description.textContent = place.story;
+
+                    popup.appendChild(heading);
+                    popup.appendChild(description);
+
+                    if(place.privacy) {
+                        const privacyText = document.createElement("small");
+                        privacyText.textContent = "Approximate area only";
+                        popup.appendChild(privacyText);
+                    }
+
+                    marker.bindPopup(popup);
+                    place.marker = marker;
+                    placeMarkers.push(marker);
+                    bounds.push([lat,lon]);
+                    loaded++;
+                } else {
+                    failed++;
+                }
+            } else {
+                failed++;
+            }
+        } catch(error) {
+            failed++;
+        }
+
+        status.textContent =
+            `Finding our places... ${i+1} of ${ourPlaces.length}`;
+
+        /* Respect the public geocoding service's rate limit */
+        if(i < ourPlaces.length-1) {
+            await new Promise(resolve => setTimeout(resolve,1100));
+        }
+    }
+
+    if(bounds.length > 1) {
+        placesMap.fitBounds(bounds,{padding:[35,35],maxZoom:13});
+    } else if(bounds.length === 1) {
+        placesMap.setView(bounds[0],14);
+    }
+
+    if(failed === 0) {
+        status.textContent =
+            "All our little places are on the map. Tap a card or a pin to explore. ❤️";
+    } else {
+        status.textContent =
+            `${loaded} places loaded on the map. Some pins couldn't be found automatically, but their Google Maps directions links are still available below. ❤️`;
+    }
+
+    setTimeout(() => placesMap.invalidateSize(),200);
+}
+
+buildPlaceCards();
+
+/* Start map after the page has loaded */
+window.addEventListener("load",() => {
+    initializePlacesMap();
+});
+
+/* Refresh map sizing when Places navigation is clicked */
+document.querySelectorAll('a[href="#places"]').forEach(link => {
+    link.addEventListener("click",() => {
+        if(!placesInitialized) initializePlacesMap();
+        setTimeout(() => {
+            if(placesMap) placesMap.invalidateSize();
+        },350);
+    });
+});
+
+/* OUR BUCKET LIST FUNCTIONALITY */
 const bucketInput = document.getElementById("bucketInput");
 const bucketList = document.getElementById("bucketList");
 const bucketEmpty = document.getElementById("bucketEmpty");
@@ -2020,22 +2373,18 @@ function renderBucketList() {
         const li = document.createElement("li");
         li.className = "bucket-item";
 
-        if(item.completed) {
-            li.classList.add("completed");
-        }
+        if(item.completed) li.classList.add("completed");
 
         const checkbox = document.createElement("input");
         checkbox.type = "checkbox";
         checkbox.className = "bucket-check";
         checkbox.checked = item.completed;
-
         checkbox.setAttribute("aria-label","Mark dream as completed");
 
         checkbox.addEventListener("change",() => {
             bucketItems[index].completed = checkbox.checked;
             saveBucketList();
             renderBucketList();
-
             if(checkbox.checked) createBurst();
         });
 
@@ -2058,7 +2407,6 @@ function renderBucketList() {
         li.appendChild(checkbox);
         li.appendChild(text);
         li.appendChild(deleteButton);
-
         bucketList.appendChild(li);
     });
 }
@@ -2081,16 +2429,13 @@ function addBucketItem() {
 
     bucketInput.value = "";
     bucketInput.focus();
-
     createBurst();
 }
 
 document.getElementById("addBucketButton").addEventListener("click",addBucketItem);
 
 bucketInput.addEventListener("keydown",(event) => {
-    if(event.key === "Enter") {
-        addBucketItem();
-    }
+    if(event.key === "Enter") addBucketItem();
 });
 
 renderBucketList();
