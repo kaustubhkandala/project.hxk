@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -292,6 +293,88 @@ body::after {
     background:rgba(255,120,180,.25);
     letter-spacing:2px;
 }
+
+/* PEE BREAK SCREEN */
+#peeScreen {
+    position:fixed;
+    inset:0;
+    z-index:1500;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:25px;
+    background:
+      linear-gradient(rgba(15,5,15,.65),rgba(15,5,15,.88)),
+      url("couple.webp") center 40% / cover;
+    opacity:0;
+    visibility:hidden;
+    pointer-events:none;
+    transition:opacity .8s,visibility .8s;
+}
+#peeScreen.show {
+    opacity:1;
+    visibility:visible;
+    pointer-events:auto;
+}
+.pee-card {
+    width:100%;
+    max-width:430px;
+    padding:40px 25px;
+    border:1px solid rgba(255,255,255,.25);
+    border-radius:28px;
+    background:rgba(255,255,255,.10);
+    backdrop-filter:blur(20px);
+    box-shadow:0 0 60px rgba(255,105,180,.2);
+    animation:appear 1s ease;
+}
+.pee-card h1 {
+    font-family:'Great Vibes',cursive;
+    color:#ffb7d5;
+    font-size:55px;
+    margin-bottom:15px;
+}
+.pee-emoji {font-size:65px;margin:20px 0;}
+.pee-card p {
+    color:#ffe0ed;
+    font-size:14px;
+    line-height:2;
+    margin-bottom:20px;
+}
+.pee-buttons {
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+    margin-top:25px;
+}
+.pee-btn {
+    padding:16px;
+    border-radius:35px;
+    border:1px solid #ffacd0;
+    background:rgba(255,120,180,.25);
+    color:white;
+    font-family:'DM Sans',sans-serif;
+    font-size:14px;
+    letter-spacing:1px;
+    transition:.3s;
+}
+.pee-btn:hover {
+    background:rgba(255,120,180,.55);
+    transform:scale(1.04);
+}
+#countdownNumber {
+    font-family:'Playfair Display',serif;
+    font-size:100px;
+    color:#ffacd0;
+    text-shadow:0 0 30px #ff69b4;
+    margin:20px 0;
+}
+#countdownMessage {
+    font-family:'Great Vibes',cursive;
+    font-size:32px;
+    color:#ffc1dc;
+}
+.pee-card.countdown-active {animation:heartbeat 2s infinite;}
 
 /* INTRO */
 #intro {
@@ -869,6 +952,46 @@ footer p {font-size:12px;color:#f5cddd;}
     </div>
 </div>
 
+<!-- PEE BREAK SCREEN -->
+<div id="peeScreen">
+    <div class="pee-card" id="peeCard">
+        <div class="intro-small">IMPORTANT ANNOUNCEMENT 🚨</div>
+        <h1>WAITTT BABYYY!</h1>
+        <div class="pee-emoji">🚽😭</div>
+        <p>
+            Before entering our little world...
+            <br>
+            Do you need to pee, madam? 😭
+        </p>
+        <p style="color:#ffacd0;font-size:12px">
+            I KNOW YOU. BETTER GO FIRST. 💀
+        </p>
+
+        <div class="pee-buttons" id="peeButtons">
+            <button class="pee-btn" onclick="startPeeCountdown()">
+                YESSS 😭🚽
+            </button>
+            <button class="pee-btn" onclick="startPeeCountdown()">
+                NOOO, LET'S GO ❤️
+            </button>
+        </div>
+
+        <div id="countdownArea" style="display:none">
+            <div id="countdownMessage">
+                Okay Baby, hurry uppp!
+            </div>
+            <div id="countdownNumber">10</div>
+            <p id="countdownText">
+                Your boyfriend is waitinggg 😭❤️
+            </p>
+        </div>
+
+        <p style="font-size:11px;margin-top:20px;opacity:.7">
+            Made specially for my little potti princess. ❤️
+        </p>
+    </div>
+</div>
+
 <!-- FUNNY WRONG PIN POPUP -->
 <div id="wrongPopup">
     <div class="popup-card">
@@ -1229,13 +1352,16 @@ function clearPIN() {
     updateHeartDots();
 }
 
+/* UPDATED PIN CHECK */
+
 function checkPIN() {
     if(pinLocked || enteredPIN.length !== 4) return;
 
     if(enteredPIN === correctPIN) {
         pinLocked = true;
 
-        pinError.textContent = "You found the key to our little world ❤️";
+        pinError.textContent =
+            "You found the key to our little world ❤️";
 
         createBurst();
 
@@ -1246,6 +1372,12 @@ function checkPIN() {
         setTimeout(() => {
             pinScreen.classList.add("hide");
         },1450);
+
+        /* SHOW PEE BREAK SCREEN AFTER PIN */
+        setTimeout(() => {
+            document.getElementById("peeScreen")
+                .classList.add("show");
+        },1550);
 
     } else {
         showWrongPopup();
@@ -1268,6 +1400,74 @@ function checkPIN() {
             });
         },650);
     }
+}
+
+/* PEE BREAK COUNTDOWN */
+
+let peeCountdownInterval = null;
+
+function startPeeCountdown() {
+    if(peeCountdownInterval !== null) return;
+
+    const buttons = document.getElementById("peeButtons");
+    const countdownArea = document.getElementById("countdownArea");
+    const countdownNumber = document.getElementById("countdownNumber");
+    const countdownMessage = document.getElementById("countdownMessage");
+    const countdownText = document.getElementById("countdownText");
+    const peeCard = document.getElementById("peeCard");
+
+    buttons.style.display = "none";
+    countdownArea.style.display = "block";
+
+    peeCard.classList.add("countdown-active");
+
+    let remaining = 10;
+
+    countdownNumber.textContent = remaining;
+    countdownMessage.textContent = "Okay Baby, hurry uppp!";
+    countdownText.textContent = "Your boyfriend is waitinggg 😭❤️";
+
+    peeCountdownInterval = setInterval(() => {
+        remaining--;
+        countdownNumber.textContent = remaining;
+
+        if(remaining === 7) {
+            countdownMessage.textContent = "Hurry uppp Baby! 😭";
+        }
+
+        if(remaining === 5) {
+            countdownMessage.textContent = "HALFWAY THERE! 💀";
+            countdownText.textContent = "Almost ready to enter our world ❤️";
+        }
+
+        if(remaining === 3) {
+            countdownMessage.textContent = "3 MORE SECONDS!!!";
+        }
+
+        if(remaining === 1) {
+            countdownMessage.textContent = "LAST SECOND BABYYYY!";
+        }
+
+        if(remaining <= 0) {
+            clearInterval(peeCountdownInterval);
+            peeCountdownInterval = null;
+
+            countdownNumber.textContent = "❤️";
+            countdownMessage.textContent = "LET'S GOOOO!";
+            countdownText.textContent = "Welcome to our little world, Baby!";
+
+            setTimeout(() => {
+                document.getElementById("peeScreen")
+                    .classList.remove("show");
+
+                document.getElementById("intro")
+                    .classList.remove("hide");
+
+                window.scrollTo(0,0);
+                createBurst();
+            },1000);
+        }
+    },1000);
 }
 
 /* PHYSICAL KEYBOARD SUPPORT */
