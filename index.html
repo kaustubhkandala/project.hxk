@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,7 +7,7 @@
 <title>Our Little World ❤️</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Great+Vibes&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Great+Vibes&family=Playfair+Display:wght@400;500;600;700&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
 :root {
@@ -291,6 +292,102 @@ body::after {
     color:white;
     background:rgba(255,120,180,.25);
     letter-spacing:2px;
+}
+
+/* PEE BREAK SCREEN */
+#peeScreen {
+    position:fixed;
+    inset:0;
+    z-index:3000;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:22px;
+    background:
+      linear-gradient(rgba(18,5,17,.72),rgba(18,5,17,.90)),
+      url("couple.webp") center 40% / cover;
+    opacity:0;
+    visibility:hidden;
+    pointer-events:none;
+    transition:opacity .7s,visibility .7s;
+}
+#peeScreen.active {
+    opacity:1;
+    visibility:visible;
+    pointer-events:auto;
+}
+.pee-card {
+    width:100%;
+    max-width:430px;
+    padding:42px 25px;
+    border:1px solid rgba(255,255,255,.25);
+    border-radius:28px;
+    background:rgba(255,255,255,.10);
+    backdrop-filter:blur(20px);
+    box-shadow:0 0 55px rgba(255,105,180,.22);
+    animation:appear 1s ease;
+    font-family:'Fredoka',sans-serif;
+}
+.pee-emoji {
+    font-size:58px;
+    margin-bottom:20px;
+    animation:heartbeat 1.6s infinite;
+}
+.pee-card h1 {
+    font-family:'Fredoka',sans-serif;
+    color:#ffb7d5;
+    font-size:clamp(30px,7vw,42px);
+    font-weight:600;
+    margin-bottom:16px;
+}
+.pee-card p {
+    font-family:'Fredoka',sans-serif;
+    font-size:15px;
+    line-height:1.9;
+    color:#ffe0ed;
+    margin-bottom:25px;
+}
+.pee-buttons {
+    display:flex;
+    justify-content:center;
+    gap:14px;
+    flex-wrap:wrap;
+}
+.pee-btn {
+    min-width:115px;
+    padding:14px 25px;
+    border:1px solid rgba(255,255,255,.45);
+    border-radius:35px;
+    background:rgba(255,130,185,.25);
+    color:white;
+    font-family:'Fredoka',sans-serif;
+    font-size:16px;
+    font-weight:600;
+    transition:.3s;
+}
+.pee-btn:hover {
+    transform:translateY(-4px);
+    background:rgba(255,130,185,.5);
+    box-shadow:0 0 25px rgba(255,105,180,.3);
+}
+#peeCountdown {
+    display:none;
+    margin-top:25px;
+}
+#countdownNumber {
+    display:block;
+    font-family:'Playfair Display',serif;
+    color:#ffb7d5;
+    font-size:65px;
+    text-shadow:0 0 25px #ff69b4;
+    margin:12px 0;
+}
+#countdownMessage {
+    font-family:'Fredoka',sans-serif;
+    color:#ffe0ed;
+    font-size:14px;
+    line-height:1.8;
 }
 
 /* INTRO */
@@ -634,10 +731,15 @@ section {
     backdrop-filter:blur(20px);
 }
 #photoViewer.active {display:flex;}
-.viewer-content {text-align:center;max-width:75vw;}
+.viewer-content {
+    text-align:center;
+    max-width:75vw;
+    max-height:90vh;
+    overflow-y:auto;
+}
 #viewerImage {
     max-width:100%;
-    max-height:75vh;
+    max-height:65vh;
     object-fit:contain;
     border-radius:12px;
     box-shadow:0 0 45px rgba(255,120,180,.2);
@@ -648,7 +750,22 @@ section {
     font-size:32px;
     margin-top:15px;
 }
-#viewerCount {font-size:11px;color:#ffe0ed;}
+#viewerDescription {
+    max-width:450px;
+    margin:10px auto 15px;
+    color:#ffe0ed;
+    font-family:'DM Sans',sans-serif;
+    font-size:12px;
+    line-height:1.8;
+    opacity:.9;
+    padding:0 10px;
+}
+#viewerCount {
+    font-size:11px;
+    color:#ffe0ed;
+    display:block;
+    margin-top:8px;
+}
 #closeViewer,#prevPhoto,#nextPhoto {
     border:1px solid rgba(255,255,255,.3);
     background:rgba(255,140,190,.2);
@@ -658,6 +775,7 @@ section {
     height:45px;
     font-size:20px;
     cursor:pointer;
+    flex-shrink:0;
 }
 #closeViewer {position:absolute;top:20px;right:20px;}
 
@@ -801,7 +919,12 @@ footer p {font-size:12px;color:#f5cddd;}
     .pin-keypad {max-width:245px;gap:9px;}
     .pin-key {height:53px;}
     .heart-dots {gap:19px;}
+    #viewerImage {max-height:58vh;}
+    #viewerCaption {font-size:28px;}
+    #viewerDescription {font-size:11px;}
+    .pee-card {padding:35px 20px;}
 }
+
 @media(hover:none) {
     * {cursor:auto;}
     #cursor {display:none;}
@@ -876,6 +999,35 @@ footer p {font-size:12px;color:#f5cddd;}
         <h2>Oops Bangaram!</h2>
         <p id="popupMessage">Wrong PIN, madam topper!</p>
         <button onclick="closeWrongPopup()">OKAYYY 😭❤️</button>
+    </div>
+</div>
+
+<!-- PEE BREAK SCREEN -->
+<div id="peeScreen">
+    <div class="pee-card">
+        <div class="pee-emoji">🚽💕</div>
+
+        <h1>Wait Baby!</h1>
+
+        <p>
+            Before you enter our little world...
+            do you need a little pee break? 😭❤️
+            <br><br>
+            Take your time, my love. I'll wait for you!
+        </p>
+
+        <div class="pee-buttons" id="peeButtons">
+            <button class="pee-btn" onclick="startPeeCountdown()">YES 😭</button>
+            <button class="pee-btn" onclick="startPeeCountdown()">NO, LET'S GO ❤️</button>
+        </div>
+
+        <div id="peeCountdown">
+            <div id="countdownMessage">Okay Baby, getting your world ready...</div>
+            <strong id="countdownNumber">10</strong>
+            <div style="font-size:12px;color:#ffc1dc">
+                A little patience, my love ♡
+            </div>
+        </div>
     </div>
 </div>
 
@@ -1029,6 +1181,7 @@ footer p {font-size:12px;color:#f5cddd;}
     <div class="viewer-content">
         <img id="viewerImage" src="" alt="Our memory">
         <p id="viewerCaption"></p>
+        <p id="viewerDescription"></p>
         <span id="viewerCount"></span>
     </div>
     <button id="nextPhoto" onclick="changePhoto(1)">❯</button>
@@ -1245,6 +1398,9 @@ function checkPIN() {
 
         setTimeout(() => {
             pinScreen.classList.add("hide");
+
+            /* SHOW PEE BREAK SCREEN AFTER PIN */
+            document.getElementById("peeScreen").classList.add("active");
         },1450);
 
     } else {
@@ -1294,6 +1450,55 @@ document.addEventListener("keydown",function(event) {
         clearPIN();
     }
 });
+
+/* PEE BREAK COUNTDOWN */
+
+let peeCountdownInterval = null;
+
+function startPeeCountdown() {
+    if(peeCountdownInterval !== null) return;
+
+    document.getElementById("peeButtons").style.display = "none";
+    document.getElementById("peeCountdown").style.display = "block";
+
+    let count = 10;
+
+    const countdownNumber = document.getElementById("countdownNumber");
+    const countdownMessage = document.getElementById("countdownMessage");
+
+    countdownNumber.textContent = count;
+    countdownMessage.textContent = "Okay Baby, getting your world ready... ❤️";
+
+    peeCountdownInterval = setInterval(() => {
+        count--;
+
+        countdownNumber.textContent = count;
+
+        if(count === 7) {
+            countdownMessage.textContent = "Just a little more, my love! 🥹";
+        }
+
+        if(count === 5) {
+            countdownMessage.textContent = "Almost there, Baby! 💗";
+        }
+
+        if(count === 3) {
+            countdownMessage.textContent = "Our little world is waiting for you! ❤️";
+        }
+
+        if(count === 0) {
+            clearInterval(peeCountdownInterval);
+            peeCountdownInterval = null;
+
+            countdownNumber.textContent = "♡";
+            countdownMessage.textContent = "Welcome to our little world, Baby!";
+
+            setTimeout(() => {
+                document.getElementById("peeScreen").classList.remove("active");
+            },1000);
+        }
+    },1000);
+}
 
 /* ENTER OUR WORLD */
 
@@ -1426,7 +1631,8 @@ document.addEventListener("click",(e) => {
        e.target.closest("a") ||
        e.target.closest("#photoViewer") ||
        e.target.closest(".polaroid") ||
-       e.target.closest("#wrongPopup")) return;
+       e.target.closest("#wrongPopup") ||
+       e.target.closest("#peeScreen")) return;
 
     const heart = document.createElement("span");
 
@@ -1479,21 +1685,61 @@ setInterval(updateTogetherCounter,1000);
 /* OUR PHOTO ALBUM */
 
 const albumPhotos = [
-    {src:"memory1.jpg",caption:"Our beginning"},
-    {src:"memory2.jpg",caption:"My favourite"},
-    {src:"memory3.jpg",caption:"Little moments"},
-    {src:"memory4.jpg",caption:"My happiness"},
-    {src:"memory5.jpg",caption:"My Bangaram"},
-    {src:"memory6.jpg",caption:"Just us"},
-    {src:"memory7.jpg",caption:"My favourite day"},
-    {src:"memory8.jpg",caption:"Forever vibes"},
-    {src:"memory9.jpg",caption:"My Kanna"},
-    {src:"memory10.jpg",caption:"To many more"}
+    {
+        src:"memory1.jpg",
+        caption:"Our beginning",
+        description:"Every beautiful story has a beginning, and somehow mine became my favourite when it started with you. If I could go back, I'd choose you all over again. ❤️"
+    },
+    {
+        src:"memory2.jpg",
+        caption:"My favourite",
+        description:"Out of all the people in this world, you're still the one my eyes search for. My favourite face, my favourite smile and my favourite human. 🥹"
+    },
+    {
+        src:"memory3.jpg",
+        caption:"Little moments",
+        description:"It's never just about the big things. It's the random laughs, silly conversations and tiny moments with you that I wish I could keep forever."
+    },
+    {
+        src:"memory4.jpg",
+        caption:"My happiness",
+        description:"A little reminder that my happiest moments don't need to be perfect. They just need to have you in them. You make ordinary days feel special. 💗"
+    },
+    {
+        src:"memory5.jpg",
+        caption:"My Bangaram",
+        description:"My precious girl, my favourite headache and the person I'll never get tired of annoying. I hope you always know how special you are to me. 🎀"
+    },
+    {
+        src:"memory6.jpg",
+        caption:"Just us",
+        description:"No fancy plans, no perfect moments. Just you and me, being ourselves. Honestly, that's one of my favourite places to be. ♡"
+    },
+    {
+        src:"memory7.jpg",
+        caption:"My favourite day",
+        description:"Some days stay in your heart a little longer. This is one of those memories I'd happily relive a thousand times, especially because I got to share it with you."
+    },
+    {
+        src:"memory8.jpg",
+        caption:"Forever vibes",
+        description:"If forever means making more memories, laughing at our own jokes and choosing each other through everything, then that's the forever I want with you. ✨"
+    },
+    {
+        src:"memory9.jpg",
+        caption:"My Kanna",
+        description:"My little comfort person. I hope life gives you a million reasons to smile, and I hope I get to be there for as many of them as possible. 🧸"
+    },
+    {
+        src:"memory10.jpg",
+        caption:"To many more",
+        description:"Ten pictures could never hold all the memories I want to make with you. This is only one little chapter. Here's to all the beautiful ones still waiting for us. ❤️"
+    }
 
     // ADD MORE PHOTOS HERE:
-    // {src:"album11.jpg",caption:"Our special day"},
-    // {src:"album12.jpg",caption:"My favourite smile"},
-    // {src:"album13.jpg",caption:"A memory to keep"}
+    // {src:"album11.jpg",caption:"Our special day",description:"A little memory I'll always treasure."},
+    // {src:"album12.jpg",caption:"My favourite smile",description:"Your smile makes everything better."},
+    // {src:"album13.jpg",caption:"A memory to keep",description:"One more moment I wish I could relive."}
 ];
 
 const photoAlbum = document.getElementById("photoAlbum");
@@ -1518,6 +1764,10 @@ albumPhotos.forEach((photo,index) => {
 
     img.onerror = () => {
         img.style.display = "none";
+    };
+
+    img.onload = () => {
+        placeholder.style.display = "none";
     };
 
     imageBox.appendChild(placeholder);
@@ -1549,6 +1799,9 @@ function showCurrentPhoto() {
 
     document.getElementById("viewerImage").src = photo.src;
     document.getElementById("viewerCaption").textContent = photo.caption;
+    document.getElementById("viewerDescription").textContent =
+        photo.description || "";
+
     document.getElementById("viewerCount").textContent =
         `${currentPhoto+1} / ${albumPhotos.length}`;
 }
