@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,9 +8,6 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Great+Vibes&family=Playfair+Display:wght@400;500;600;700&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-<!-- MAP LIBRARY -->
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 
 <style>
 :root {
@@ -782,23 +780,6 @@ section {
     font-size:13px;
     line-height:1.9;
 }
-.places-map-wrap {
-    max-width:1100px;
-    margin:30px auto;
-    padding:12px;
-    background:rgba(255,255,255,.10);
-    border:1px solid var(--border);
-    border-radius:25px;
-    backdrop-filter:blur(15px);
-    box-shadow:0 15px 45px rgba(0,0,0,.2);
-}
-#placesMap {
-    width:100%;
-    height:430px;
-    border-radius:17px;
-    z-index:1;
-    overflow:hidden;
-}
 .places-grid {
     display:grid;
     grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
@@ -836,11 +817,6 @@ section {
     line-height:1.8;
     min-height:42px;
 }
-.place-card .place-note {
-    color:#ffc1dc;
-    font-size:10px;
-    margin-top:8px;
-}
 .place-actions {
     display:flex;
     justify-content:center;
@@ -848,7 +824,6 @@ section {
     flex-wrap:wrap;
     margin-top:17px;
 }
-.place-actions button,
 .place-actions a {
     display:inline-block;
     padding:10px 13px;
@@ -862,65 +837,9 @@ section {
     letter-spacing:.5px;
     transition:.25s;
 }
-.place-actions button:hover,
 .place-actions a:hover {
     background:rgba(255,130,185,.5);
     transform:translateY(-2px);
-}
-#placesStatus {
-    color:#ffd4e5;
-    font-size:11px;
-    line-height:1.8;
-    margin:15px auto 0;
-    max-width:700px;
-}
-.home-privacy {
-    max-width:700px;
-    margin:20px auto 0;
-    padding:15px 18px;
-    border:1px solid rgba(255,195,220,.25);
-    border-radius:15px;
-    background:rgba(255,255,255,.07);
-    color:#ffe0ed;
-    font-size:11px;
-    line-height:1.8;
-}
-.custom-place-marker {
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    width:38px;
-    height:38px;
-    border-radius:50% 50% 50% 5px;
-    transform:rotate(-45deg);
-    background:#e982b1;
-    border:2px solid white;
-    box-shadow:0 3px 12px rgba(0,0,0,.4);
-}
-.custom-place-marker span {
-    transform:rotate(45deg);
-    font-size:19px;
-}
-.leaflet-popup-content-wrapper,
-.leaflet-popup-tip {
-    background:#32182f;
-    color:#fff0f7;
-}
-.leaflet-popup-content {
-    font-family:'DM Sans',sans-serif;
-    font-size:12px;
-    line-height:1.7;
-}
-.leaflet-popup-content strong {
-    color:#ffacd0;
-    font-family:'Playfair Display',serif;
-    font-size:14px;
-}
-.leaflet-container a.leaflet-popup-close-button {
-    color:#ffc1dc;
-}
-.leaflet-control-attribution {
-    font-size:9px !important;
 }
 
 /* OUR LITTLE BUCKET LIST */
@@ -1200,13 +1119,11 @@ footer p {font-size:12px;color:#f5cddd;}
     #addBucketButton {padding:12px 15px;font-size:11px;}
     .bucket-item {padding:13px 11px;}
     .bucket-text {font-size:12px;}
-    #placesMap {height:350px;}
     .places-grid {grid-template-columns:1fr 1fr;gap:12px;}
     .place-card {padding:20px 12px;}
     .place-card h3 {font-size:15px;}
     .place-card p {font-size:11px;}
-    .place-actions {gap:5px;}
-    .place-actions button,.place-actions a {font-size:9px;padding:9px 10px;}
+    .place-actions a {font-size:9px;padding:9px 10px;}
 }
 @media(max-width:390px) {
     .places-grid {grid-template-columns:1fr;}
@@ -1460,25 +1377,15 @@ footer p {font-size:12px;color:#f5cddd;}
 <!-- OUR PLACES -->
 <section id="places">
     <div class="eyebrow">THE PLACES THAT HOLD OUR LITTLE MEMORIES</div>
-    <h2 class="section-title">Our <span>little map</span> 📍</h2>
+    <h2 class="section-title">Our <span>little places</span> ♡</h2>
 
     <p class="places-intro">
         A few places around Bengaluru that became part of our story.
         From our first date to our favourite food stops...
-        every pin has a little memory attached to it. ❤️
+        every place has a little memory attached to it. ❤️
     </p>
 
-    <div class="places-map-wrap">
-        <div id="placesMap"></div>
-    </div>
-
-    <p id="placesStatus">Getting our little map ready... ♡</p>
-
     <div class="places-grid" id="placesGrid"></div>
-
-    <div class="home-privacy">
-        🏡 <strong>Puttina Illu:</strong> This pin is placed around the Ramamurthy Nagar Zudio area only. It is an approximate area marker, not an exact home location. ❤️
-    </div>
 </section>
 
 <!-- OUR LITTLE BUCKET LIST -->
@@ -1602,9 +1509,6 @@ footer p {font-size:12px;color:#f5cddd;}
 
 <button class="music-button" id="musicButton"
         onclick="toggleMusic()" title="Play our song">♫</button>
-
-<!-- MAP LIBRARY -->
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
 <script>
 /* MAGICAL PIN SYSTEM */
@@ -1780,10 +1684,6 @@ function enterWorld() {
     document.getElementById("main").classList.add("show");
     window.scrollTo(0,0);
     createBurst();
-
-    setTimeout(() => {
-        if(placesMap) placesMap.invalidateSize();
-    },500);
 }
 
 /* LOVE LETTER */
@@ -1896,7 +1796,6 @@ document.addEventListener("click",(e) => {
        e.target.closest("#wrongPopup") ||
        e.target.closest("#peeScreen") ||
        e.target.closest(".bucket-container") ||
-       e.target.closest("#placesMap") ||
        e.target.closest(".place-card")) return;
 
     const heart = document.createElement("span");
@@ -2071,7 +1970,7 @@ document.addEventListener("keydown",(event) => {
     if(event.key === "ArrowLeft") changePhoto(-1);
 });
 
-/* OUR PLACES MAP */
+/* OUR PLACES — NO MAP */
 
 const ourPlaces = [
     {
@@ -2101,8 +2000,8 @@ const ourPlaces = [
     {
         name:"Polar Bear",
         emoji:"🍨",
-        story:"Our ice-cream place near Sarjapur Road. Sweet memories, literally. ❤️",
-        search:"Polar Bear Ice Cream, Sarjapur Road, Bengaluru, Karnataka, India"
+        story:"Our ice-cream place. Sweet memories, literally. ❤️",
+        search:"Polar Bear Ice Cream, Hosa Road, Bengaluru, Karnataka, India"
     },
     {
         name:"Amrita Vishwa Vidyapeetham",
@@ -2119,17 +2018,12 @@ const ourPlaces = [
     {
         name:"Puttina Illu",
         emoji:"🏡",
-        story:"Her home area. A special place in our little world. ❤️",
-        search:"Zudio, Ramamurthi Nagar Main Road, Ramamurthy Nagar, Bengaluru, Karnataka, India",
-        privacy:"Approximate Ramamurthy Nagar area only"
+        story:"A special place in our little world. ❤️",
+        search:"Zudio, Ramamurthi Nagar Main Road, Ramamurthy Nagar, Bengaluru, Karnataka, India"
     }
 ];
 
-let placesMap = null;
-let placesInitialized = false;
-let placeMarkers = [];
-
-function makePlaceCard(place,index) {
+function makePlaceCard(place) {
     const card = document.createElement("div");
     card.className = "place-card";
 
@@ -2143,24 +2037,8 @@ function makePlaceCard(place,index) {
     const story = document.createElement("p");
     story.textContent = place.story;
 
-    card.appendChild(emoji);
-    card.appendChild(title);
-    card.appendChild(story);
-
-    if(place.privacy) {
-        const note = document.createElement("div");
-        note.className = "place-note";
-        note.textContent = place.privacy;
-        card.appendChild(note);
-    }
-
     const actions = document.createElement("div");
     actions.className = "place-actions";
-
-    const mapButton = document.createElement("button");
-    mapButton.textContent = "VIEW ON MAP";
-    mapButton.type = "button";
-    mapButton.addEventListener("click",() => focusPlace(index));
 
     const directions = document.createElement("a");
     directions.textContent = "DIRECTIONS ↗";
@@ -2169,8 +2047,11 @@ function makePlaceCard(place,index) {
     directions.target = "_blank";
     directions.rel = "noopener noreferrer";
 
-    actions.appendChild(mapButton);
     actions.appendChild(directions);
+
+    card.appendChild(emoji);
+    card.appendChild(title);
+    card.appendChild(story);
     card.appendChild(actions);
 
     return card;
@@ -2178,166 +2059,13 @@ function makePlaceCard(place,index) {
 
 function buildPlaceCards() {
     const grid = document.getElementById("placesGrid");
-    grid.innerHTML = "";
 
-    ourPlaces.forEach((place,index) => {
-        grid.appendChild(makePlaceCard(place,index));
+    ourPlaces.forEach(place => {
+        grid.appendChild(makePlaceCard(place));
     });
-}
-
-function focusPlace(index) {
-    const place = ourPlaces[index];
-
-    if(!placesMap) {
-        document.getElementById("placesStatus").textContent =
-            "The map is still loading. You can use the directions links below. ❤️";
-        return;
-    }
-
-    if(place.marker) {
-        placesMap.setView(place.marker.getLatLng(),16,{animate:true});
-        place.marker.openPopup();
-    } else {
-        const directionsUrl = "https://www.google.com/maps/search/?api=1&query=" +
-            encodeURIComponent(place.search);
-        window.open(directionsUrl,"_blank","noopener");
-    }
-}
-
-function initializePlacesMap() {
-    if(placesInitialized) return;
-    placesInitialized = true;
-
-    if(typeof L === "undefined") {
-        document.getElementById("placesStatus").textContent =
-            "The map couldn't load right now. Use the directions links on each place card instead. ❤️";
-        return;
-    }
-
-    placesMap = L.map("placesMap").setView([12.9352,77.6245],12);
-
-    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{
-        maxZoom:19,
-        attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-    }).addTo(placesMap);
-
-    setTimeout(() => placesMap.invalidateSize(),300);
-
-    loadPlaceMarkers();
-}
-
-/* GEOCODE ONE PLACE AT A TIME */
-async function loadPlaceMarkers() {
-    const status = document.getElementById("placesStatus");
-    const bounds = [];
-
-    let loaded = 0;
-    let failed = 0;
-
-    for(let i=0;i<ourPlaces.length;i++) {
-        const place = ourPlaces[i];
-
-        try {
-            const url =
-                "https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=in&q=" +
-                encodeURIComponent(place.search);
-
-            const response = await fetch(url,{
-                headers:{"Accept":"application/json"}
-            });
-
-            if(!response.ok) throw new Error("Location lookup failed");
-
-            const results = await response.json();
-
-            if(results.length) {
-                const lat = Number(results[0].lat);
-                const lon = Number(results[0].lon);
-
-                if(Number.isFinite(lat) && Number.isFinite(lon)) {
-                    const icon = L.divIcon({
-                        className:"",
-                        html:`<div class="custom-place-marker"><span>${place.emoji}</span></div>`,
-                        iconSize:[38,38],
-                        iconAnchor:[19,38],
-                        popupAnchor:[0,-35]
-                    });
-
-                    const marker = L.marker([lat,lon],{icon}).addTo(placesMap);
-
-                    const popup = document.createElement("div");
-                    const heading = document.createElement("strong");
-                    heading.textContent = place.emoji + " " + place.name;
-
-                    const description = document.createElement("div");
-                    description.textContent = place.story;
-
-                    popup.appendChild(heading);
-                    popup.appendChild(description);
-
-                    if(place.privacy) {
-                        const privacyText = document.createElement("small");
-                        privacyText.textContent = "Approximate area only";
-                        popup.appendChild(privacyText);
-                    }
-
-                    marker.bindPopup(popup);
-                    place.marker = marker;
-                    placeMarkers.push(marker);
-                    bounds.push([lat,lon]);
-                    loaded++;
-                } else {
-                    failed++;
-                }
-            } else {
-                failed++;
-            }
-        } catch(error) {
-            failed++;
-        }
-
-        status.textContent =
-            `Finding our places... ${i+1} of ${ourPlaces.length}`;
-
-        /* Respect the public geocoding service's rate limit */
-        if(i < ourPlaces.length-1) {
-            await new Promise(resolve => setTimeout(resolve,1100));
-        }
-    }
-
-    if(bounds.length > 1) {
-        placesMap.fitBounds(bounds,{padding:[35,35],maxZoom:13});
-    } else if(bounds.length === 1) {
-        placesMap.setView(bounds[0],14);
-    }
-
-    if(failed === 0) {
-        status.textContent =
-            "All our little places are on the map. Tap a card or a pin to explore. ❤️";
-    } else {
-        status.textContent =
-            `${loaded} places loaded on the map. Some pins couldn't be found automatically, but their Google Maps directions links are still available below. ❤️`;
-    }
-
-    setTimeout(() => placesMap.invalidateSize(),200);
 }
 
 buildPlaceCards();
-
-/* Start map after the page has loaded */
-window.addEventListener("load",() => {
-    initializePlacesMap();
-});
-
-/* Refresh map sizing when Places navigation is clicked */
-document.querySelectorAll('a[href="#places"]').forEach(link => {
-    link.addEventListener("click",() => {
-        if(!placesInitialized) initializePlacesMap();
-        setTimeout(() => {
-            if(placesMap) placesMap.invalidateSize();
-        },350);
-    });
-});
 
 /* OUR BUCKET LIST FUNCTIONALITY */
 const bucketInput = document.getElementById("bucketInput");
