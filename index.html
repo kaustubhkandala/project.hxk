@@ -2298,62 +2298,36 @@ body.horror-theme .fresh-start-wrap{display:none!important}
 <audio id="ghostMusic" loop preload="none"><source src="ghost.mp3" type="audio/mpeg"></audio>
 <script>
 function toggleLoveMusic() {
-    const loveAudio = document.getElementById('music');
-    const ghostAudio = document.getElementById('ghostMusic');
+    const audio = document.getElementById('music');
     const voice = document.getElementById('voiceNoteAudio');
     const button = document.getElementById('loveMusicToggle');
     const label = document.getElementById('loveMusicLabel');
-    if (!button || !label) return;
-
-    // During the opening horror sequence and Ghost Mode, this same visible
-    // music switch controls ghost.mp3. Update the switch immediately on click;
-    // do not wait for the browser's audio-play promise to resolve.
-    const ghostMode = document.body.classList.contains('horror-theme') ||
-                      document.body.classList.contains('ghost-opening');
-    if (ghostMode) {
-        if (!ghostAudio) return;
-        const turningOn = button.getAttribute('aria-pressed') !== 'true';
-        button.setAttribute('aria-pressed', String(turningOn));
-        button.setAttribute('aria-label', turningOn ? 'Turn ghost music off' : 'Turn ghost music on');
-        label.textContent = turningOn ? 'GHOST ♡ ON' : 'GHOST ♡ OFF';
-        if (turningOn) {
-            if (loveAudio) loveAudio.pause();
-            ghostAudio.volume = 0.32;
-            const playAttempt = ghostAudio.play();
-            if (playAttempt && typeof playAttempt.catch === 'function') {
-                playAttempt.catch(error => console.warn('Ghost music could not play:', error));
-            }
-        } else {
-            ghostAudio.pause();
-        }
-        return;
-    }
-
-    if (!loveAudio) return;
+    if (!audio || !button || !label) return;
+    if (document.body.classList.contains('horror-theme')) { audio.pause(); setLoveMusicToggle(false); return; }
+    // Keep background music off while the voice note is playing.
     if (voice && !voice.paused) {
-        loveAudio.pause();
+        audio.pause();
         button.setAttribute('aria-pressed','false');
         button.setAttribute('aria-label','Turn background music on');
         label.textContent = 'LOVE ♡ OFF';
         return;
     }
-    const turningOn = button.getAttribute('aria-pressed') !== 'true';
-    button.setAttribute('aria-pressed', String(turningOn));
-    button.setAttribute('aria-label', turningOn ? 'Turn background music off' : 'Turn background music on');
-    label.textContent = turningOn ? 'LOVE ♡ ON' : 'LOVE ♡ OFF';
-    if (turningOn) {
-        loveAudio.volume = 0.35;
-        const playAttempt = loveAudio.play();
-        if (playAttempt && typeof playAttempt.catch === 'function') {
-            playAttempt.catch(error => {
-                console.warn('Background music could not play:', error);
-                button.setAttribute('aria-pressed','false');
-                button.setAttribute('aria-label','Turn background music on');
-                label.textContent = 'LOVE ♡ OFF';
-            });
-        }
+    if (audio.paused) {
+        audio.volume = 0.35;
+        audio.play().then(() => {
+            button.setAttribute('aria-pressed','true');
+            button.setAttribute('aria-label','Turn background music off');
+            label.textContent = 'LOVE ♡ ON';
+        }).catch(() => {
+            button.setAttribute('aria-pressed','false');
+            button.setAttribute('aria-label','Turn background music on');
+            label.textContent = 'LOVE ♡ OFF';
+        });
     } else {
-        loveAudio.pause();
+        audio.pause();
+        button.setAttribute('aria-pressed','false');
+        button.setAttribute('aria-label','Turn background music on');
+        label.textContent = 'LOVE ♡ OFF';
     }
 }
 </script>
