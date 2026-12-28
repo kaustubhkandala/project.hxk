@@ -474,9 +474,28 @@ nav {
     border-bottom:1px solid rgba(255,255,255,.1);
 }
 .logo {
-    font-family:'Great Vibes',cursive;
-    font-size:29px;
+    display:flex;
+    align-items:center;
+    gap:9px;
+    font-family:'Fredoka',sans-serif;
+    font-size:14px;
+    font-weight:600;
+    letter-spacing:.3px;
     color:#ffb6d4;
+    white-space:nowrap;
+}
+.logo a {
+    color:inherit;
+    text-decoration:none;
+    transition:color .25s ease, text-shadow .25s ease;
+}
+.logo a:hover {
+    color:#fff;
+    text-shadow:0 0 12px rgba(255,105,180,.9);
+}
+.logo .logo-heart {
+    color:#ff8fbd;
+    font-size:15px;
 }
 nav a {
     color:white;
@@ -1314,7 +1333,8 @@ footer p {font-size:12px;color:#f5cddd;}
         flex-wrap:wrap;
         gap:8px;
     }
-    .logo {font-size:24px;}
+    .logo {font-size:12px;gap:6px;}
+    .logo .logo-heart {font-size:13px;}
     nav a {font-size:9px;margin-left:8px;}
     section {padding:90px 6%;}
     .hero {min-height:95vh;}
@@ -1473,7 +1493,7 @@ footer p {font-size:12px;color:#f5cddd;}
 <div id="main">
 
 <nav>
-    <div class="logo">k4ustubh.kandala <span style="font-family:inherit;font-size:.8em;">♡</span> hae.riniii <span style="font-family:inherit;font-size:.8em;">♡</span> project.hxk</div>
+    <div class="logo"><a href="https://www.instagram.com/k4ustubh.kandala/" target="_blank" rel="noopener noreferrer">k4ustubh.kandala</a><span class="logo-heart">♡</span><a href="https://www.instagram.com/hae.riniii/" target="_blank" rel="noopener noreferrer">hae.riniii</a><span class="logo-heart">♡</span><a href="https://www.instagram.com/project.hxk/" target="_blank" rel="noopener noreferrer">project.hxk</a></div>
     <div>
         <a href="#home">HOME</a>
         <a href="#us">US</a>
