@@ -1349,7 +1349,7 @@ section {
     line-height:1;
 }
 .love-actions-kicker {font-size:10px;letter-spacing:4px;color:#f5a9cc;margin-bottom:10px;}
-.love-actions-title {font-family:'Playfair Display',serif;font-style:normal;font-size:48px;color:#ffc2dc;margin-bottom:8px;}
+.love-actions-title {font-family:'Great Vibes',cursive;font-size:48px;color:#ffc2dc;margin-bottom:8px;}
 .love-actions-intro {font-size:12px;line-height:1.8;color:#f8dce9;margin-bottom:25px;}
 .love-actions-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;}
 .love-action-button {
@@ -1386,9 +1386,6 @@ section {
 }
 
 
-/* Keep all Kiss, Hug and Pinky Promise popup text upright (non-italic). */
-.love-actions-overlay, .love-actions-overlay *, .love-detail-overlay, .love-detail-overlay *, .love-milestone-overlay, .love-milestone-overlay * {font-style:normal !important;}
-
 /* INDIVIDUAL KISS / HUG / PROMISE POPUPS — soft translucent glass + smooth entrance */
 .love-detail-overlay{position:fixed;inset:0;z-index:1300;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(20,5,19,.48);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);opacity:0;visibility:hidden;transition:opacity .55s ease,visibility .55s ease}
 .love-detail-overlay.active{opacity:1;visibility:visible}
@@ -1396,15 +1393,15 @@ section {
 .love-detail-overlay.active .love-detail-card{transform:translateY(0) scale(1);opacity:1}
 .love-detail-close{position:absolute;top:10px;right:16px;border:0;background:transparent;color:#ffe0ee;font-size:29px}
 .love-detail-emoji{font-size:52px;margin-bottom:8px;min-height:62px;animation:loveEmojiFloat 2.8s ease-in-out infinite}
-.love-detail-title{font-family:'Fredoka',sans-serif;font-style:normal;font-size:43px;color:#ffc2dc;margin:0 0 12px}
-.love-detail-message{font-family:'Fredoka',sans-serif;font-size:18px;line-height:1.8;color:#ffe2ef;margin:12px 0}
+.love-detail-title{font-family:'Great Vibes',cursive;font-size:43px;color:#ffc2dc;margin:0 0 12px}
+.love-detail-message{font-family:'Playfair Display',serif;font-size:18px;line-height:1.8;color:#ffe2ef;margin:12px 0}
 .love-detail-count{font-size:12px;letter-spacing:1px;color:#ffd0e4;margin:15px 0}
 .love-detail-cta{border:1px solid rgba(255,220,237,.62);border-radius:999px;padding:13px 22px;background:rgba(255,190,220,.23);color:#fff7fb;font-weight:700;letter-spacing:1px;margin-top:10px;box-shadow:0 8px 25px rgba(255,105,180,.14);transition:transform .3s ease,background .3s ease,box-shadow .3s ease}
 .love-detail-cta:hover{transform:translateY(-3px);background:rgba(255,190,220,.34);box-shadow:0 12px 30px rgba(255,105,180,.25)}
 .love-detail-cta:disabled{opacity:.8;cursor:default}
 .love-detail-blank{height:32px;margin:14px auto 4px;width:78%;border-bottom:1px solid rgba(255,220,237,.28)}
 .love-emoji-sparkles{display:none}
-.love-detail-message.love-script-message{font-family:'Fredoka',sans-serif;font-style:normal;font-size:28px;line-height:1.35;color:#ffd0e5;text-shadow:0 2px 18px rgba(255,150,200,.25);margin:18px 0 22px}
+.love-detail-message.love-script-message{font-family:'Great Vibes',cursive;font-size:36px;line-height:1.35;color:#ffd0e5;text-shadow:0 2px 18px rgba(255,150,200,.25);margin:18px 0 22px}
 .floating-love-emoji{position:fixed;z-index:1450;pointer-events:none;font-size:clamp(24px,4vw,42px);left:var(--x);top:var(--y);animation:floatLoveAway var(--duration) ease-out forwards;filter:drop-shadow(0 5px 12px rgba(255,120,180,.35))}
 @keyframes floatLoveAway{0%{opacity:0;transform:translate(-50%,-10%) scale(.45) rotate(-15deg)}12%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--drift)), -125vh) scale(1.2) rotate(var(--spin))}}
 .love-milestone-overlay{position:fixed;inset:0;z-index:1600;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(20,5,19,.55);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);opacity:0;visibility:hidden;transition:opacity .45s ease,visibility .45s ease}
@@ -1412,7 +1409,7 @@ section {
 .love-milestone-card{position:relative;width:min(410px,100%);padding:42px 26px 34px;text-align:center;border:1px solid rgba(255,220,237,.5);border-radius:28px;background:linear-gradient(145deg,rgba(105,54,88,.78),rgba(49,23,54,.76));backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);box-shadow:0 22px 80px rgba(255,105,180,.28),inset 0 1px 0 rgba(255,255,255,.16);color:#fff1f7;transform:translateY(24px) scale(.94);transition:transform .55s cubic-bezier(.2,.85,.25,1)}
 .love-milestone-overlay.active .love-milestone-card{transform:translateY(0) scale(1)}
 .love-milestone-heart{font-size:48px;animation:loveEmojiFloat 2.5s ease-in-out infinite}
-.love-milestone-line{font-family:'Fredoka',sans-serif;font-style:normal;font-size:30px;line-height:1.3;color:#ffd0e5;margin:13px 0;text-shadow:0 2px 18px rgba(255,150,200,.25)}
+.love-milestone-line{font-family:'Great Vibes',cursive;font-size:37px;line-height:1.3;color:#ffd0e5;margin:13px 0;text-shadow:0 2px 18px rgba(255,150,200,.25)}
 .love-milestone-close{margin-top:15px;border:1px solid rgba(255,220,237,.62);border-radius:999px;padding:12px 24px;background:rgba(255,190,220,.23);color:#fff7fb;font-weight:700;letter-spacing:1px}
 @keyframes loveEmojiFloat{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-7px) rotate(3deg)}}
 @keyframes loveSparkleIn{from{opacity:0;transform:translateY(8px) scale(.85)}to{opacity:1;transform:translateY(0) scale(1)}}
@@ -1502,10 +1499,78 @@ footer p {font-size:12px;color:#f5cddd;}
         transition-duration:.01ms !important;
     }
 }
+
+/* ROMANTIC MUSIC TOGGLE */
+#musicLoveToggle {
+    position:fixed;
+    top:18px;
+    left:18px;
+    z-index:1500;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:9px 13px 9px 11px;
+    border:1px solid rgba(255,190,218,.38);
+    border-radius:999px;
+    color:#ffe5f0;
+    background:rgba(35,12,32,.72);
+    backdrop-filter:blur(16px);
+    -webkit-backdrop-filter:blur(16px);
+    box-shadow:0 5px 24px rgba(255,105,180,.14);
+    font-family:'Fredoka',sans-serif;
+    font-size:12px;
+    letter-spacing:1.1px;
+    transition:background .3s ease,border-color .3s ease,box-shadow .3s ease;
+}
+#musicLoveToggle .music-switch {
+    position:relative;
+    width:39px;
+    height:22px;
+    flex:0 0 39px;
+    border-radius:99px;
+    background:rgba(255,255,255,.18);
+    border:1px solid rgba(255,255,255,.2);
+    transition:background .3s ease;
+}
+#musicLoveToggle .music-switch::after {
+    content:'♡';
+    position:absolute;
+    top:1px;
+    left:2px;
+    width:18px;
+    height:18px;
+    display:grid;
+    place-items:center;
+    border-radius:50%;
+    color:#b9a7b2;
+    background:#fff4f8;
+    font-size:14px;
+    line-height:1;
+    transition:transform .3s ease,color .3s ease,background .3s ease;
+}
+#musicLoveToggle.is-on {
+    border-color:rgba(255,145,194,.7);
+    background:rgba(91,24,62,.82);
+    box-shadow:0 5px 28px rgba(255,105,180,.28);
+}
+#musicLoveToggle.is-on .music-switch {background:rgba(255,105,180,.55);}
+#musicLoveToggle.is-on .music-switch::after {
+    content:'♥';
+    transform:translateX(16px);
+    color:#ff6fae;
+    background:#fff;
+}
+#musicLoveToggle:focus-visible {outline:2px solid #ffc0dc;outline-offset:4px;}
+@media (max-width:600px) {
+    #musicLoveToggle {top:12px;left:12px;padding:8px 10px;font-size:11px;}
+}
 </style>
 </head>
 
 <body>
+<button id="musicLoveToggle" type="button" aria-pressed="false" aria-label="Turn background music on" onclick="toggleBackgroundMusic()">
+    <span>LOVE</span><span class="music-switch" aria-hidden="true"></span><span id="musicToggleState">OFF</span>
+</button>
 
 <div id="cursor">♥</div>
 <div id="particles"></div>
@@ -1911,9 +1976,39 @@ footer p {font-size:12px;color:#f5cddd;}
 </div>
 
 <!-- BACKGROUND MUSIC -->
-<audio id="music" loop preload="none" playsinline>
-    <source src="dreamy-guitar.mp3" type="audio/mpeg">
+<audio id="music" loop preload="none">
+    <source src="dreamy-guitar.mp3.mp3" type="audio/mpeg">
 </audio>
+<script>
+/* BACKGROUND MUSIC LOVE TOGGLE */
+const backgroundMusic = document.getElementById("music");
+backgroundMusic.volume = 0.35;
+
+async function toggleBackgroundMusic() {
+    const toggle = document.getElementById("musicLoveToggle");
+    const state = document.getElementById("musicToggleState");
+    const turningOn = backgroundMusic.paused;
+
+    if (turningOn) {
+        try {
+            await backgroundMusic.play();
+            toggle.classList.add("is-on");
+            toggle.setAttribute("aria-pressed", "true");
+            toggle.setAttribute("aria-label", "Turn background music off");
+            state.textContent = "ON";
+        } catch (error) {
+            state.textContent = "TAP";
+            toggle.setAttribute("aria-label", "Try turning background music on again");
+        }
+    } else {
+        backgroundMusic.pause();
+        toggle.classList.remove("is-on");
+        toggle.setAttribute("aria-pressed", "false");
+        toggle.setAttribute("aria-label", "Turn background music on");
+        state.textContent = "OFF";
+    }
+}
+</script>
 
 <!-- YOUR PERSONAL VOICE NOTE -->
 <audio id="voiceNoteAudio" preload="metadata">
@@ -1958,11 +2053,13 @@ footer p {font-size:12px;color:#f5cddd;}
 </div>
 
 <!-- LOVE MILESTONE POPUP -->
-<div class="love-milestone-overlay" id="loveMilestoneOverlay">
+<div class="love-milestone-overlay" id="loveMilestoneOverlay" onclick="closeLoveMilestone(event)">
   <div class="love-milestone-card" role="dialog" aria-modal="true" aria-label="A little more love">
+    <button class="love-detail-close" type="button" aria-label="Close" onclick="closeLoveMilestone()">×</button>
     <div class="love-milestone-heart" id="loveMilestoneEmoji">💗</div>
     <div class="love-milestone-line">Bangaram inkaa kavali</div>
     <div class="love-milestone-line">Inka chala prema kavaliii</div>
+    <button class="love-milestone-close" type="button" onclick="closeLoveMilestone()">Awww ♡</button>
   </div>
 </div>
 
@@ -2323,7 +2420,7 @@ function showLoveDetail(type, addOne = true) {
         cta.onclick = repeatLoveAction;
         if(addOne) {
             floatLoveEmojis(type);
-            if(loveCount % 25 === 0) {
+            if(loveCount === 25 || loveCount === 50 || (loveCount >= 100 && loveCount % 100 === 0)) {
                 setTimeout(() => openLoveMilestone(type), 650);
             }
         }
@@ -2357,16 +2454,15 @@ function floatLoveEmojis(type) {
         setTimeout(() => floater.remove(), 5600);
     }
 }
-let loveMilestoneTimer = null;
 function openLoveMilestone(type) {
     const overlay = document.getElementById("loveMilestoneOverlay");
     document.getElementById("loveMilestoneEmoji").textContent = type === "kiss" ? "💋💗" : "🫂💗";
     overlay.classList.add("active");
-    if(loveMilestoneTimer) clearTimeout(loveMilestoneTimer);
-    loveMilestoneTimer = setTimeout(() => {
-        overlay.classList.remove("active");
-        loveMilestoneTimer = null;
-    }, 2000);
+}
+function closeLoveMilestone(event) {
+    if(!event || event.target.id === "loveMilestoneOverlay" || event.target.closest(".love-detail-close") || event.target.closest(".love-milestone-close")) {
+        document.getElementById("loveMilestoneOverlay").classList.remove("active");
+    }
 }
 
 function sendLoveAction(type) {
@@ -2881,31 +2977,6 @@ bucketInput.addEventListener("keydown",(event) => {
 });
 
 renderBucketList();
-
-// Soft background music: browsers require a user gesture before audio can play.
-// Start once the visitor first interacts, then keep it looping across sections.
-const backgroundMusic = document.getElementById("music");
-let backgroundMusicStarted = false;
-function startDreamyBackgroundMusic() {
-    if (backgroundMusicStarted || !backgroundMusic) return;
-    backgroundMusicStarted = true;
-    backgroundMusic.volume = 0;
-    const playAttempt = backgroundMusic.play();
-    if (playAttempt && typeof playAttempt.then === "function") {
-        playAttempt.then(() => {
-            let volume = 0;
-            const fadeIn = window.setInterval(() => {
-                volume = Math.min(0.22, volume + 0.01);
-                backgroundMusic.volume = volume;
-                if (volume >= 0.22) window.clearInterval(fadeIn);
-            }, 180);
-        }).catch(() => {
-            backgroundMusicStarted = false;
-        });
-    }
-}
-document.addEventListener("pointerdown", startDreamyBackgroundMusic, { once: true });
-document.addEventListener("keydown", startDreamyBackgroundMusic, { once: true });
 
 </script>
 
