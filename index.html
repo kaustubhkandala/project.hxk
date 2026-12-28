@@ -1426,6 +1426,41 @@ footer {
 footer .script {font-size:58px;}
 footer p {font-size:12px;color:#f5cddd;}
 
+/* COMPACT LOVE MUSIC SWITCH — kept in the nav so it never covers Instagram links */
+.love-music-toggle {
+    display:inline-flex; align-items:center; gap:8px; flex:0 0 auto;
+    border:1px solid rgba(255,182,212,.42); border-radius:999px;
+    padding:7px 10px; background:rgba(255,182,212,.09); color:#ffd6e8;
+    font:600 10px 'Fredoka',sans-serif; letter-spacing:.5px; white-space:nowrap;
+    transition:background .25s ease, border-color .25s ease;
+}
+.love-music-toggle .switch-track {
+    width:29px; height:16px; border-radius:99px; background:rgba(255,255,255,.22);
+    position:relative; display:inline-block; transition:background .25s ease;
+}
+.love-music-toggle .switch-track::after {
+    content:'♡'; position:absolute; left:2px; top:1px; width:14px; height:14px;
+    border-radius:50%; display:grid; place-items:center; background:#fff0f7;
+    color:#d85b91; font-size:10px; line-height:1; transition:transform .25s ease;
+}
+.love-music-toggle[aria-pressed="true"] {background:rgba(255,105,180,.2); border-color:#ff9bc8;}
+.love-music-toggle[aria-pressed="true"] .switch-track {background:#d85b91;}
+.love-music-toggle[aria-pressed="true"] .switch-track::after {transform:translateX(13px);}
+nav .nav-links {display:flex; align-items:center; justify-content:flex-end; flex-wrap:wrap; row-gap:7px;}
+@media(max-width:900px) {
+    nav {gap:10px; flex-wrap:wrap;}
+    .logo {flex:1 1 auto; justify-content:center;}
+    .love-music-toggle {order:2;}
+    nav .nav-links {flex:1 1 100%; justify-content:center;}
+}
+@media(max-width:520px) {
+    .logo {font-size:11px; gap:5px; white-space:normal; flex-wrap:wrap;}
+    .logo .logo-heart {font-size:12px;}
+    .love-music-toggle {font-size:9px; padding:6px 9px;}
+    nav .nav-links {gap:5px 9px;}
+    nav .nav-links a {margin-left:0; font-size:8px;}
+}
+
 /* MOBILE */
 @media(max-width:650px) {
     .birthday-widget {
@@ -1499,78 +1534,10 @@ footer p {font-size:12px;color:#f5cddd;}
         transition-duration:.01ms !important;
     }
 }
-
-/* ROMANTIC MUSIC TOGGLE */
-#musicLoveToggle {
-    position:fixed;
-    top:18px;
-    left:18px;
-    z-index:1500;
-    display:flex;
-    align-items:center;
-    gap:10px;
-    padding:9px 13px 9px 11px;
-    border:1px solid rgba(255,190,218,.38);
-    border-radius:999px;
-    color:#ffe5f0;
-    background:rgba(35,12,32,.72);
-    backdrop-filter:blur(16px);
-    -webkit-backdrop-filter:blur(16px);
-    box-shadow:0 5px 24px rgba(255,105,180,.14);
-    font-family:'Fredoka',sans-serif;
-    font-size:12px;
-    letter-spacing:1.1px;
-    transition:background .3s ease,border-color .3s ease,box-shadow .3s ease;
-}
-#musicLoveToggle .music-switch {
-    position:relative;
-    width:39px;
-    height:22px;
-    flex:0 0 39px;
-    border-radius:99px;
-    background:rgba(255,255,255,.18);
-    border:1px solid rgba(255,255,255,.2);
-    transition:background .3s ease;
-}
-#musicLoveToggle .music-switch::after {
-    content:'♡';
-    position:absolute;
-    top:1px;
-    left:2px;
-    width:18px;
-    height:18px;
-    display:grid;
-    place-items:center;
-    border-radius:50%;
-    color:#b9a7b2;
-    background:#fff4f8;
-    font-size:14px;
-    line-height:1;
-    transition:transform .3s ease,color .3s ease,background .3s ease;
-}
-#musicLoveToggle.is-on {
-    border-color:rgba(255,145,194,.7);
-    background:rgba(91,24,62,.82);
-    box-shadow:0 5px 28px rgba(255,105,180,.28);
-}
-#musicLoveToggle.is-on .music-switch {background:rgba(255,105,180,.55);}
-#musicLoveToggle.is-on .music-switch::after {
-    content:'♥';
-    transform:translateX(16px);
-    color:#ff6fae;
-    background:#fff;
-}
-#musicLoveToggle:focus-visible {outline:2px solid #ffc0dc;outline-offset:4px;}
-@media (max-width:600px) {
-    #musicLoveToggle {top:12px;left:12px;padding:8px 10px;font-size:11px;}
-}
 </style>
 </head>
 
 <body>
-<button id="musicLoveToggle" type="button" aria-pressed="false" aria-label="Turn background music on" onclick="toggleBackgroundMusic()">
-    <span>LOVE</span><span class="music-switch" aria-hidden="true"></span><span id="musicToggleState">OFF</span>
-</button>
 
 <div id="cursor">♥</div>
 <div id="particles"></div>
@@ -1671,7 +1638,10 @@ footer p {font-size:12px;color:#f5cddd;}
 
 <nav>
     <div class="logo"><a href="https://www.instagram.com/k4ustubh.kandala/" target="_blank" rel="noopener noreferrer">k4ustubh.kandala</a><span class="logo-heart">♡</span><a href="https://www.instagram.com/hae.riniii/" target="_blank" rel="noopener noreferrer">hae.riniii</a><span class="logo-heart">♡</span><a href="https://www.instagram.com/project.hxk/" target="_blank" rel="noopener noreferrer">project.hxk</a></div>
-    <div>
+    <button class="love-music-toggle" id="loveMusicToggle" type="button" aria-pressed="false" onclick="toggleLoveMusic()" aria-label="Turn background music on">
+        <span id="loveMusicLabel">LOVE ♡ OFF</span><span class="switch-track" aria-hidden="true"></span>
+    </button>
+    <div class="nav-links">
         <a href="#home">HOME</a>
         <a href="#us">US</a>
         <a href="#anniversary">OUR DAY</a>
@@ -1980,32 +1950,27 @@ footer p {font-size:12px;color:#f5cddd;}
     <source src="dreamy-guitar.mp3.mp3" type="audio/mpeg">
 </audio>
 <script>
-/* BACKGROUND MUSIC LOVE TOGGLE */
-const backgroundMusic = document.getElementById("music");
-backgroundMusic.volume = 0.35;
-
-async function toggleBackgroundMusic() {
-    const toggle = document.getElementById("musicLoveToggle");
-    const state = document.getElementById("musicToggleState");
-    const turningOn = backgroundMusic.paused;
-
-    if (turningOn) {
-        try {
-            await backgroundMusic.play();
-            toggle.classList.add("is-on");
-            toggle.setAttribute("aria-pressed", "true");
-            toggle.setAttribute("aria-label", "Turn background music off");
-            state.textContent = "ON";
-        } catch (error) {
-            state.textContent = "TAP";
-            toggle.setAttribute("aria-label", "Try turning background music on again");
-        }
+function toggleLoveMusic() {
+    const audio = document.getElementById('music');
+    const button = document.getElementById('loveMusicToggle');
+    const label = document.getElementById('loveMusicLabel');
+    if (!audio || !button || !label) return;
+    if (audio.paused) {
+        audio.volume = 0.35;
+        audio.play().then(() => {
+            button.setAttribute('aria-pressed','true');
+            button.setAttribute('aria-label','Turn background music off');
+            label.textContent = 'LOVE ♡ ON';
+        }).catch(() => {
+            button.setAttribute('aria-pressed','false');
+            button.setAttribute('aria-label','Turn background music on');
+            label.textContent = 'LOVE ♡ OFF';
+        });
     } else {
-        backgroundMusic.pause();
-        toggle.classList.remove("is-on");
-        toggle.setAttribute("aria-pressed", "false");
-        toggle.setAttribute("aria-label", "Turn background music on");
-        state.textContent = "OFF";
+        audio.pause();
+        button.setAttribute('aria-pressed','false');
+        button.setAttribute('aria-label','Turn background music on');
+        label.textContent = 'LOVE ♡ OFF';
     }
 }
 </script>
