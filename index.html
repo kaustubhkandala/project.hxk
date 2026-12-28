@@ -1952,9 +1952,18 @@ nav .nav-links {display:flex; align-items:center; justify-content:flex-end; flex
 <script>
 function toggleLoveMusic() {
     const audio = document.getElementById('music');
+    const voice = document.getElementById('voiceNoteAudio');
     const button = document.getElementById('loveMusicToggle');
     const label = document.getElementById('loveMusicLabel');
     if (!audio || !button || !label) return;
+    // Keep background music off while the voice note is playing.
+    if (voice && !voice.paused) {
+        audio.pause();
+        button.setAttribute('aria-pressed','false');
+        button.setAttribute('aria-label','Turn background music on');
+        label.textContent = 'LOVE ♡ OFF';
+        return;
+    }
     if (audio.paused) {
         audio.volume = 0.35;
         audio.play().then(() => {
@@ -2256,6 +2265,24 @@ const voiceProgress = document.getElementById("voiceProgress");
 const voiceCurrentTime = document.getElementById("voiceCurrentTime");
 const voiceDuration = document.getElementById("voiceDuration");
 const voiceStatus = document.getElementById("voiceStatus");
+const backgroundMusic = document.getElementById("music");
+let musicWasPlayingBeforeVoiceNote = false;
+
+function setLoveMusicToggle(isOn) {
+    const button = document.getElementById('loveMusicToggle');
+    const label = document.getElementById('loveMusicLabel');
+    if (!button || !label) return;
+    button.setAttribute('aria-pressed', isOn ? 'true' : 'false');
+    button.setAttribute('aria-label', isOn ? 'Turn background music off' : 'Turn background music on');
+    label.textContent = isOn ? 'LOVE ♡ ON' : 'LOVE ♡ OFF';
+}
+
+function resumeBackgroundMusicAfterVoiceNote() {
+    if (!musicWasPlayingBeforeVoiceNote || !backgroundMusic) return;
+    musicWasPlayingBeforeVoiceNote = false;
+    backgroundMusic.volume = 0.35;
+    backgroundMusic.play().then(() => setLoveMusicToggle(true)).catch(() => setLoveMusicToggle(false));
+}
 
 function formatVoiceTime(seconds) {
     if(!Number.isFinite(seconds)) return "0:00";
@@ -2293,6 +2320,11 @@ voiceNote.addEventListener("timeupdate",() => {
 });
 
 voiceNote.addEventListener("play",() => {
+    // Pause the music as soon as the voice note starts, then restore it afterwards
+    // only if it had been playing before the voice note was started.
+    musicWasPlayingBeforeVoiceNote = !!(backgroundMusic && !backgroundMusic.paused);
+    if (backgroundMusic) backgroundMusic.pause();
+    setLoveMusicToggle(false);
     voicePlayButton.textContent = "Ⅱ";
     voicePlayButton.setAttribute("aria-label","Pause voice note");
     voiceStatus.textContent = "Playing a little message for you... ❤️";
@@ -2300,6 +2332,7 @@ voiceNote.addEventListener("play",() => {
 
 voiceNote.addEventListener("pause",() => {
     voicePlayButton.textContent = "▶";
+    resumeBackgroundMusicAfterVoiceNote();
     voicePlayButton.setAttribute("aria-label","Play voice note");
 
     if(voiceNote.currentTime > 0 && !voiceNote.ended) {
@@ -2309,6 +2342,7 @@ voiceNote.addEventListener("pause",() => {
 
 voiceNote.addEventListener("ended",() => {
     voicePlayButton.textContent = "▶";
+    resumeBackgroundMusicAfterVoiceNote();
     voicePlayButton.setAttribute("aria-label","Play voice note");
     voiceProgress.value = 0;
     voiceCurrentTime.textContent = "0:00";
