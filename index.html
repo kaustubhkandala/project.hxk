@@ -1755,6 +1755,23 @@ body.horror-theme .memory-card img,body.horror-theme .gallery img{animation:haun
 @keyframes hauntedPhoto{0%,93%,100%{filter:grayscale(.2) contrast(1)}94%{filter:grayscale(1) contrast(2) brightness(.45);transform:translateX(2px)}96%{filter:hue-rotate(130deg) contrast(1.6)}}
 @media(max-width:600px){.world-top{align-items:flex-start}.world-section{padding:38px 0}#thirdWorld{padding:18px}}
 
+
+/* LOVE COUNTERS + SECRET WORLD BUTTON SPACING */
+.love-action-item{min-width:0;text-align:center}.love-action-item .love-action-button{width:100%}.love-action-progress{display:block;margin-top:5px;font:9px 'DM Sans',sans-serif;letter-spacing:1.2px;color:#ffd1e4;opacity:.82}
+.love-action-reset{display:block;margin:7px auto 0;padding:5px 11px;border:1px solid rgba(255,190,220,.28);border-radius:18px;background:rgba(25,8,20,.32);color:#f4c5d8;font:9px 'DM Sans',sans-serif;letter-spacing:1px;cursor:pointer}
+.love-action-reset:hover{background:rgba(180,50,100,.22);border-color:rgba(255,190,220,.6)}
+#secretWorldDoor{bottom:88px!important;right:25px!important;z-index:910!important}
+.baby-memory-btn{bottom:22px!important;right:25px!important;z-index:900!important}
+@media(max-width:600px){#secretWorldDoor{bottom:86px!important;right:14px!important}.baby-memory-btn{bottom:18px!important;right:14px!important}}
+/* Quick, unpredictable Ghost Mode pop-ins while scrolling */
+#ghostSurprise{position:fixed;z-index:8800;left:50%;top:50%;width:min(290px,76vw);padding:12px;border:1px solid rgba(190,25,65,.8);background:rgba(8,5,9,.94);color:#f4dce5;box-shadow:0 0 35px rgba(190,0,45,.42),inset 0 0 24px rgba(110,0,30,.18);text-align:center;pointer-events:none;opacity:0;transform:translate(-50%,-46%) scale(.72) rotate(-2deg);transition:opacity .16s,transform .2s;font-family:monospace}
+#ghostSurprise.show{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(0)}
+#ghostSurprise img{display:block;width:100%;max-height:210px;object-fit:cover;margin:0 auto 8px;filter:grayscale(.55) contrast(1.2) sepia(.15);border:1px solid rgba(190,25,65,.5)}
+#ghostSurprise .ghost-surprise-big{font-size:38px;line-height:1.2;text-shadow:0 0 18px #c10b42}
+#ghostSurprise .ghost-surprise-caption{font-size:10px;letter-spacing:2px;color:#e7aabb;margin-top:6px}
+#ghostSurprise.glitch{animation:ghostSurpriseGlitch .22s steps(2,end) 2}
+@keyframes ghostSurpriseGlitch{0%{filter:none}25%{filter:hue-rotate(100deg) contrast(2);transform:translate(-52%,-50%) skewX(8deg)}50%{filter:invert(.8);transform:translate(-48%,-50%) skewX(-8deg)}100%{filter:none}}
+
 </style>
 </head>
 
@@ -2462,12 +2479,18 @@ function toggleGhostTheme(){
         <div class="love-actions-title" id="loveActionsTitle">Come here, Bangaram ♡</div>
         <p class="love-actions-intro">Choose what you need right now. Sending all three is always allowed. 🥹</p>
         <div class="love-actions-grid">
-            <button class="love-action-button" type="button" onclick="sendLoveAction('kiss')">
-                <span class="love-action-emoji">💋</span><span class="love-action-label">SEND A KISS</span>
-            </button>
-            <button class="love-action-button" type="button" onclick="sendLoveAction('hug')">
-                <span class="love-action-emoji">🫂</span><span class="love-action-label">GIVE A HUG</span>
-            </button>
+            <div class="love-action-item">
+                <button class="love-action-button" type="button" onclick="sendLoveAction('kiss')">
+                    <span class="love-action-emoji">💋</span><span class="love-action-label">SEND A KISS</span><span class="love-action-progress" id="kissProgress">0 / 100</span>
+                </button>
+                <button class="love-action-reset" type="button" onclick="resetLoveCount('kiss')">RESET</button>
+            </div>
+            <div class="love-action-item">
+                <button class="love-action-button" type="button" onclick="sendLoveAction('hug')">
+                    <span class="love-action-emoji">🫂</span><span class="love-action-label">GIVE A HUG</span><span class="love-action-progress" id="hugProgress">0 / 100</span>
+                </button>
+                <button class="love-action-reset" type="button" onclick="resetLoveCount('hug')">RESET</button>
+            </div>
             <button class="love-action-button" type="button" onclick="sendLoveAction('promise')">
                 <span class="love-action-emoji">🤞🏻</span><span class="love-action-label">PINKY PROMISE</span>
             </button>
@@ -3611,6 +3634,95 @@ window.enterWorld=function(){
 window.addEventListener('load',()=>{
  if(localStorage.getItem(WORLD3_UNLOCK_KEY)==='yes') document.getElementById('secretWorldDoor').classList.add('show');
 });
+</script>
+
+
+<script>
+/* Added controls: separate resettable counters and frequent Ghost Mode surprises. */
+function refreshLoveProgress(){
+ const k=document.getElementById('kissProgress'),h=document.getElementById('hugProgress');
+ if(k) k.textContent=Math.min(getLoveCount('kiss'),100)+' / 100';
+ if(h) h.textContent=Math.min(getLoveCount('hug'),100)+' / 100';
+}
+function resetLoveCount(type){
+ if(type!=='kiss'&&type!=='hug') return;
+ const label=type==='kiss'?'kiss':'hug';
+ if(!window.confirm('Reset the '+label+' counter to 0?')) return;
+ setLoveCount(type,0);
+ refreshLoveProgress();
+ const overlay=document.getElementById('loveDetailOverlay');
+ if(overlay&&overlay.classList.contains('active')&&activeLoveDetail===type){
+  const count=document.getElementById('loveDetailCount');
+  if(count) count.textContent=(type==='kiss'?'KISSES SENT: ':'HUGS GIVEN: ')+'0';
+ }
+ // World 03 requires both counters to remain at 100.
+ if(getLoveCount('kiss')<100||getLoveCount('hug')<100){
+  localStorage.removeItem(WORLD3_UNLOCK_KEY);
+  const door=document.getElementById('secretWorldDoor'); if(door) door.classList.remove('show');
+  const gate=document.getElementById('thirdWorldGate'); if(gate){gate.classList.remove('show');gate.setAttribute('aria-hidden','true');}
+ }
+}
+const oldShowLoveDetailForProgress=showLoveDetail;
+showLoveDetail=function(type,addOne=true){
+ oldShowLoveDetailForProgress(type,addOne);
+ refreshLoveProgress();
+};
+refreshLoveProgress();
+
+let ghostSurpriseTimer=null,ghostSurpriseHide=null,lastGhostSurprise=0;
+function ensureGhostSurprise(){
+ if(document.getElementById('ghostSurprise')) return document.getElementById('ghostSurprise');
+ const el=document.createElement('div');el.id='ghostSurprise';el.setAttribute('aria-hidden','true');document.body.appendChild(el);return el;
+}
+function ghostRandomPhoto(){
+ const imgs=[...document.querySelectorAll('.memory-card img,.gallery img,#babyPhoto,#worldMemoryGallery img')]
+  .filter(img=>img.complete?img.naturalWidth>0:true);
+ if(imgs.length) return imgs[Math.floor(Math.random()*imgs.length)].getAttribute('src');
+ return 'baby'+(1+Math.floor(Math.random()*10))+'.jpg';
+}
+function triggerGhostSurprise(){
+ if(!document.body.classList.contains('horror-theme')) return;
+ const el=ensureGhostSurprise();
+ const type=Math.floor(Math.random()*3);
+ el.classList.remove('show','glitch');
+ if(type===0){
+  const src=ghostRandomPhoto();
+  el.innerHTML='<img alt="A memory appeared" src="'+String(src).replace(/"/g,'&quot;')+'"><div class="ghost-surprise-caption">MEMORY RECOVERED // WHY IS THIS HERE?</div>';
+ }else if(type===1){
+  el.innerHTML='<div class="ghost-surprise-big">💋</div><div class="ghost-surprise-caption">A KISS WAS LEFT FOR YOU</div>';
+ }else{
+  el.innerHTML='<div class="ghost-surprise-big">🫂</div><div class="ghost-surprise-caption">SOMEONE IS TRYING TO HOLD YOU</div>';
+ }
+ const x=18+Math.random()*64,y=20+Math.random()*58;
+ el.style.left=x+'%';el.style.top=y+'%';
+ requestAnimationFrame(()=>{el.classList.add('show');el.classList.add('glitch');});
+ clearTimeout(ghostSurpriseHide);
+ ghostSurpriseHide=setTimeout(()=>{el.classList.remove('show','glitch');},1450+Math.random()*900);
+}
+function scheduleGhostSurprise(){
+ clearTimeout(ghostSurpriseTimer);
+ if(!document.body.classList.contains('horror-theme')) return;
+ ghostSurpriseTimer=setTimeout(()=>{
+  if(document.body.classList.contains('horror-theme')) triggerGhostSurprise();
+  scheduleGhostSurprise();
+ },4200+Math.random()*5200);
+}
+let ghostScrollSurpriseLast=0;
+window.addEventListener('scroll',()=>{
+ if(!document.body.classList.contains('horror-theme')) return;
+ const now=Date.now();
+ if(now-ghostScrollSurpriseLast>2100&&Math.random()<.42){
+  ghostScrollSurpriseLast=now;
+  triggerGhostSurprise();
+ }
+},{passive:true});
+const previousGhostToggleForSurprises=window.toggleGhostTheme;
+window.toggleGhostTheme=function(){
+ const wasGhost=document.body.classList.contains('horror-theme');
+ previousGhostToggleForSurprises();
+ if(!wasGhost) setTimeout(scheduleGhostSurprise,3200);
+ else {clearTimeout(ghostSurpriseTimer);const pop=document.getElementById('ghostSurprise');if(pop)pop.classList.remove('show');}
+};
 </script>
 
 </body>
