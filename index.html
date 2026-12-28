@@ -1911,8 +1911,8 @@ footer p {font-size:12px;color:#f5cddd;}
 </div>
 
 <!-- BACKGROUND MUSIC -->
-<audio id="music" loop preload="none">
-    <source src="song.mp3" type="audio/mpeg">
+<audio id="music" loop preload="none" playsinline>
+    <source src="dreamy-guitar.mp3" type="audio/mpeg">
 </audio>
 
 <!-- YOUR PERSONAL VOICE NOTE -->
@@ -2881,6 +2881,31 @@ bucketInput.addEventListener("keydown",(event) => {
 });
 
 renderBucketList();
+
+// Soft background music: browsers require a user gesture before audio can play.
+// Start once the visitor first interacts, then keep it looping across sections.
+const backgroundMusic = document.getElementById("music");
+let backgroundMusicStarted = false;
+function startDreamyBackgroundMusic() {
+    if (backgroundMusicStarted || !backgroundMusic) return;
+    backgroundMusicStarted = true;
+    backgroundMusic.volume = 0;
+    const playAttempt = backgroundMusic.play();
+    if (playAttempt && typeof playAttempt.then === "function") {
+        playAttempt.then(() => {
+            let volume = 0;
+            const fadeIn = window.setInterval(() => {
+                volume = Math.min(0.22, volume + 0.01);
+                backgroundMusic.volume = volume;
+                if (volume >= 0.22) window.clearInterval(fadeIn);
+            }, 180);
+        }).catch(() => {
+            backgroundMusicStarted = false;
+        });
+    }
+}
+document.addEventListener("pointerdown", startDreamyBackgroundMusic, { once: true });
+document.addEventListener("keydown", startDreamyBackgroundMusic, { once: true });
 
 </script>
 
