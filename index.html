@@ -1774,6 +1774,19 @@ body.horror-theme .fresh-start-wrap{display:none!important}
 #ghostSurprise .ghost-surprise-big{font-size:38px;line-height:1.2;text-shadow:0 0 18px #c10b42}
 #ghostSurprise .ghost-surprise-caption{font-size:10px;letter-spacing:2px;color:#e7aabb;margin-top:6px}
 #ghostSurprise.glitch{animation:ghostSurpriseGlitch .22s steps(2,end) 2}
+/* MULTI-MEMORY HORROR BURST */
+#ghostSurprise{width:100vw;height:100vh;max-width:none;padding:0;border:0;background:transparent;box-shadow:none;overflow:hidden;display:flex;align-items:center;justify-content:center}
+#ghostSurprise.show{opacity:1}
+#ghostSurprise .ghost-burst{position:absolute;inset:0;pointer-events:none}
+#ghostSurprise .ghost-photo-card{position:absolute;width:clamp(118px,24vw,245px);padding:7px;background:rgba(7,3,7,.96);border:1px solid rgba(235,30,75,.9);box-shadow:0 0 28px rgba(210,0,55,.55);transform:translate(-50%,-50%) rotate(var(--tilt));animation:ghostPhotoJolt .34s steps(2,end) infinite alternate;}
+#ghostSurprise .ghost-photo-card img{display:block;width:100%;height:clamp(110px,22vh,220px);object-fit:cover;filter:grayscale(.55) contrast(1.3) sepia(.2);border:0;margin:0}
+#ghostSurprise .ghost-photo-card span{display:block;font:9px monospace;letter-spacing:1.5px;color:#ff9eb8;padding:6px 2px 1px;text-align:center}
+#ghostSurprise .ghost-burst-caption{position:absolute;left:50%;bottom:8%;transform:translateX(-50%);padding:9px 14px;background:rgba(8,0,5,.9);border:1px solid #b80d3c;color:#ffd8e3;font:clamp(9px,2vw,12px) monospace;letter-spacing:2px;text-align:center;white-space:nowrap;max-width:94vw}
+#ghostSurprise .ghost-stamp{position:absolute;font-size:clamp(27px,5vw,54px);filter:drop-shadow(0 0 14px #ed164e);animation:ghostStamp .5s steps(2,end) infinite alternate}
+#ghostSurprise.glitch{animation:ghostSurpriseGlitch .16s steps(2,end) infinite}
+@keyframes ghostPhotoJolt{from{filter:brightness(.8);margin-left:-4px}to{filter:brightness(1.3);margin-left:4px}}
+@keyframes ghostStamp{from{transform:scale(.85) rotate(-9deg)}to{transform:scale(1.12) rotate(8deg)}}
+@media(max-width:520px){#ghostSurprise .ghost-photo-card{width:clamp(105px,34vw,155px)}#ghostSurprise .ghost-photo-card img{height:clamp(105px,17vh,155px)}}
 @keyframes ghostSurpriseGlitch{0%{filter:none}25%{filter:hue-rotate(100deg) contrast(2);transform:translate(-52%,-50%) skewX(8deg)}50%{filter:invert(.8);transform:translate(-48%,-50%) skewX(-8deg)}100%{filter:none}}
 
 </style>
@@ -3693,21 +3706,23 @@ function ghostRandomPhoto(){
 function triggerGhostSurprise(){
  if(!document.body.classList.contains('horror-theme')) return;
  const el=ensureGhostSurprise();
- const type=Math.floor(Math.random()*3);
- el.classList.remove('show','glitch');
- if(type===0){
-  const src=ghostRandomPhoto();
-  el.innerHTML='<img alt="A memory appeared" src="'+String(src).replace(/"/g,'&quot;')+'"><div class="ghost-surprise-caption">MEMORY RECOVERED // WHY IS THIS HERE?</div>';
- }else if(type===1){
-  el.innerHTML='<div class="ghost-surprise-big">💋</div><div class="ghost-surprise-caption">A KISS WAS LEFT FOR YOU</div>';
- }else{
-  el.innerHTML='<div class="ghost-surprise-big">🫂</div><div class="ghost-surprise-caption">SOMEONE IS TRYING TO HOLD YOU</div>';
+ const imgs=[...document.querySelectorAll('.memory-card img,.gallery img,#babyPhoto,#worldMemoryGallery img')]
+  .filter(img=>img.getAttribute('src'));
+ const shuffled=imgs.sort(()=>Math.random()-.5);
+ const count=imgs.length?Math.min(5,Math.max(3,shuffled.length)):0;
+ let cards='';
+ for(let i=0;i<count;i++){
+  const src=shuffled[i%shuffled.length].getAttribute('src');
+  const positions=[{x:18,y:28},{x:50,y:22},{x:81,y:31},{x:31,y:66},{x:69,y:68}];
+  const pos=positions[i];
+  cards+='<div class="ghost-photo-card" style="left:'+pos.x+'%;top:'+pos.y+'%;--tilt:'+((Math.random()*16)-8)+'deg;z-index:'+(10+i)+'"><img alt="A recovered memory" src="'+String(src).replace(/"/g,'&quot;')+'"><span>MEMORY_'+String(i+1).padStart(2,'0')+' // RECOVERED</span></div>';
  }
- const x=18+Math.random()*64,y=20+Math.random()*58;
- el.style.left=x+'%';el.style.top=y+'%';
- requestAnimationFrame(()=>{el.classList.add('show');el.classList.add('glitch');});
+ const stamps=Math.random()<.5?'<div class="ghost-stamp" style="left:8%;top:48%">💋</div><div class="ghost-stamp" style="right:8%;top:54%">🫂</div>':'';
+ el.innerHTML='<div class="ghost-burst">'+cards+stamps+'<div class="ghost-burst-caption">SIGNAL CORRUPTED // THESE MEMORIES WERE NOT SUPPOSED TO RETURN</div></div>';
+ el.classList.remove('show','glitch');
+ requestAnimationFrame(()=>{el.classList.add('show','glitch');});
  clearTimeout(ghostSurpriseHide);
- ghostSurpriseHide=setTimeout(()=>{el.classList.remove('show','glitch');},1450+Math.random()*900);
+ ghostSurpriseHide=setTimeout(()=>{el.classList.remove('show','glitch');el.innerHTML='';},4800+Math.random()*1700);
 }
 function scheduleGhostSurprise(){
  clearTimeout(ghostSurpriseTimer);
@@ -3715,13 +3730,13 @@ function scheduleGhostSurprise(){
  ghostSurpriseTimer=setTimeout(()=>{
   if(document.body.classList.contains('horror-theme')) triggerGhostSurprise();
   scheduleGhostSurprise();
- },4200+Math.random()*5200);
+ },3200+Math.random()*3800);
 }
 let ghostScrollSurpriseLast=0;
 window.addEventListener('scroll',()=>{
  if(!document.body.classList.contains('horror-theme')) return;
  const now=Date.now();
- if(now-ghostScrollSurpriseLast>2100&&Math.random()<.42){
+ if(now-ghostScrollSurpriseLast>1450&&Math.random()<.58){
   ghostScrollSurpriseLast=now;
   triggerGhostSurprise();
  }
