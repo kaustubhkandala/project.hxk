@@ -1534,6 +1534,20 @@ nav .nav-links {display:flex; align-items:center; justify-content:flex-end; flex
         transition-duration:.01ms !important;
     }
 }
+
+
+/* MOVIE NIGHT — full-screen cinema overlay */
+.movie-night-overlay{position:fixed;inset:0;z-index:18000;display:flex;align-items:stretch;justify-content:center;padding:clamp(10px,2.5vw,30px);background:rgba(8,3,12,.88);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .35s ease,visibility .35s ease}
+.movie-night-overlay.active{opacity:1;visibility:visible;pointer-events:auto}
+.movie-night-panel{position:relative;width:min(1500px,100%);height:100%;overflow-y:auto;border:1px solid rgba(255,190,220,.25);border-radius:26px;background:radial-gradient(ellipse at 12% 0%,rgba(164,64,111,.25),transparent 42%),linear-gradient(145deg,rgba(35,15,37,.98),rgba(15,8,22,.98));box-shadow:0 25px 100px rgba(0,0,0,.55),0 0 55px rgba(255,105,180,.12);transform:translateY(22px) scale(.985);transition:transform .45s cubic-bezier(.2,.85,.25,1);scrollbar-color:rgba(255,160,200,.35) transparent}
+.movie-night-overlay.active .movie-night-panel{transform:translateY(0) scale(1)}
+.movie-night-top{position:sticky;top:0;z-index:4;display:flex;align-items:center;justify-content:space-between;gap:15px;padding:17px clamp(18px,4vw,42px);background:rgba(22,9,25,.86);backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.1)}
+.movie-night-brand{font:600 13px 'Fredoka',sans-serif;letter-spacing:1.5px;color:#ffd0e4}.movie-night-close{width:39px;height:39px;border-radius:50%;border:1px solid rgba(255,205,225,.35);background:rgba(255,255,255,.08);color:#fff;font-size:18px;cursor:pointer;transition:.2s}.movie-night-close:hover{background:rgba(255,130,185,.25);transform:rotate(90deg)}
+.movie-night-content{padding:clamp(24px,4vw,48px);max-width:1280px;margin:auto}.movie-night-hero{text-align:center;padding:10px 0 30px}.movie-night-kicker{font:600 10px 'Fredoka',sans-serif;letter-spacing:4px;color:#ffb8d5}.movie-night-title{font:normal clamp(42px,7vw,76px) 'Great Vibes',cursive;color:#ffd0e4;text-shadow:0 0 28px rgba(255,110,175,.25);margin:9px 0}.movie-night-subtitle{color:#eacbd9;font-size:12px;line-height:1.8}.movie-night-section-title{font:600 20px 'Fredoka',sans-serif;color:#ffd2e5;margin:24px 0 15px;text-align:left}.movie-platform-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:13px}.movie-platform{--platform-accent:#ff8fbd;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;min-height:112px;padding:17px;border:1px solid rgba(255,255,255,.13);border-radius:17px;background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.035));text-decoration:none;color:#fff;transition:transform .22s ease,border-color .22s ease,background .22s ease;position:relative;overflow:hidden}.movie-platform::after{content:'';position:absolute;width:90px;height:90px;border-radius:50%;right:-32px;bottom:-42px;background:var(--platform-accent);opacity:.13;filter:blur(4px)}.movie-platform:hover{transform:translateY(-5px);border-color:var(--platform-accent);background:rgba(255,255,255,.12)}.movie-platform-mark{font:700 21px 'Fredoka',sans-serif;letter-spacing:-.5px;color:var(--platform-accent)}.movie-platform-name{font:600 12px 'DM Sans',sans-serif;margin-top:12px}.movie-platform-hint{font-size:9px;color:#d9b9ca;margin-top:4px}.movie-night-note{margin:15px 0 32px;color:#cdaebe;font-size:10px;line-height:1.7;text-align:center}
+.movie-watchlist-box{padding:clamp(17px,3vw,28px);border:1px solid rgba(255,190,220,.2);border-radius:22px;background:rgba(255,255,255,.055)}.movie-watchlist-form{display:grid;grid-template-columns:1.5fr 1fr auto;gap:10px}.movie-watchlist-form input,.movie-watchlist-form select{width:100%;min-width:0;padding:13px 14px;border:1px solid rgba(255,210,230,.22);border-radius:12px;background:rgba(10,5,15,.5);color:#fff;font:12px 'DM Sans',sans-serif;outline:none}.movie-watchlist-form input::placeholder{color:#b99bad}.movie-watchlist-form input:focus,.movie-watchlist-form select:focus{border-color:#ff9fc8}.movie-watchlist-form select option{background:#241326;color:#fff}.movie-watchlist-add{grid-column:1/-1;justify-self:end;padding:11px 20px;border:1px solid rgba(255,190,220,.5);border-radius:30px;background:rgba(255,130,185,.2);color:#fff;font:600 11px 'Fredoka',sans-serif;letter-spacing:1px;cursor:pointer;transition:.2s}.movie-watchlist-add:hover{background:rgba(255,130,185,.38);transform:translateY(-2px)}.movie-watchlist-list{display:grid;gap:9px;margin-top:20px}.movie-watchlist-empty{padding:22px 10px;text-align:center;color:#c9aabb;font-size:12px;line-height:1.8}.movie-watch-item{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:10px;padding:13px 14px;border:1px solid rgba(255,255,255,.1);border-radius:13px;background:rgba(255,255,255,.045)}.movie-watch-title{font:600 13px 'DM Sans',sans-serif;color:#ffe4ef;overflow-wrap:anywhere}.movie-watch-meta{font-size:10px;color:#c6a7b9;margin-top:4px}.movie-watch-item.watched .movie-watch-title{text-decoration:line-through;opacity:.6}.movie-watch-actions{display:flex;gap:6px}.movie-watch-actions button{padding:7px 9px;border:1px solid rgba(255,190,220,.25);border-radius:20px;background:rgba(255,255,255,.07);color:#ffe5f0;font:10px 'DM Sans',sans-serif;cursor:pointer}.movie-watch-actions button:hover{background:rgba(255,130,185,.2)}.movie-night-footer{text-align:center;color:#dcbccc;font:italic 12px 'DM Sans',sans-serif;padding:27px 0 5px}
+@media(max-width:620px){.movie-night-overlay{padding:0}.movie-night-panel{border-radius:0;border-left:0;border-right:0}.movie-night-top{padding:13px 17px}.movie-night-content{padding:22px 16px 32px}.movie-platform-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.movie-platform{min-height:100px;padding:13px}.movie-watchlist-form{grid-template-columns:1fr}.movie-watchlist-add{grid-column:auto;justify-self:stretch}.movie-watch-item{grid-template-columns:minmax(0,1fr) auto}.movie-watch-actions{grid-column:1/-1;justify-content:flex-end}.movie-night-title{font-size:52px}}
+@media(prefers-reduced-motion:reduce){.movie-night-overlay,.movie-night-panel,.movie-platform,.movie-night-close{transition:none}}
+
 </style>
 </head>
 
@@ -1649,6 +1663,7 @@ nav .nav-links {display:flex; align-items:center; justify-content:flex-end; flex
         <a href="#places">PLACES</a>
         <a href="#bucket">BUCKET LIST</a>
         <a href="#letter">LETTER</a>
+        <a href="#" onclick="openMovieNight(); return false;">MOVIE NIGHT ♡</a>
         <a href="#" onclick="openLoveActions(); return false;">KISS · HUG · PROMISE</a>
     </div>
 </nav>
@@ -1765,6 +1780,53 @@ nav .nav-links {display:flex; align-items:center; justify-content:flex-end; flex
     </p>
     <div class="gallery" id="photoAlbum"></div>
 </section>
+
+
+
+<!-- MOVIE NIGHT: opens as its own cinema-like page inside this website -->
+<div class="movie-night-overlay" id="movieNightOverlay" aria-hidden="true" onclick="closeMovieNight(event)">
+  <div class="movie-night-panel" role="dialog" aria-modal="true" aria-label="Our movie night" onclick="event.stopPropagation()">
+    <div class="movie-night-top">
+      <div class="movie-night-brand">♡ OUR LITTLE CINEMA</div>
+      <button class="movie-night-close" type="button" onclick="closeMovieNight()" aria-label="Close movie night">✕</button>
+    </div>
+    <div class="movie-night-content">
+      <header class="movie-night-hero">
+        <div class="movie-night-kicker">DATE NIGHT, ANY NIGHT</div>
+        <h1 class="movie-night-title">Binge together ♡</h1>
+        <p class="movie-night-subtitle">Pick a platform, find something we both love,<br>and make tonight another little memory. 🍿</p>
+      </header>
+      <h2 class="movie-night-section-title">Choose where to watch</h2>
+      <div class="movie-platform-grid">
+        <a class="movie-platform" style="--platform-accent:#ff4965" href="https://www.netflix.com/in/" target="_blank" rel="noopener noreferrer"><span class="movie-platform-mark">N</span><span class="movie-platform-name">Netflix</span><span class="movie-platform-hint">Movies & series ↗</span></a>
+        <a class="movie-platform" style="--platform-accent:#70b9ff" href="https://www.primevideo.com/" target="_blank" rel="noopener noreferrer"><span class="movie-platform-mark">prime</span><span class="movie-platform-name">Prime Video</span><span class="movie-platform-hint">Movies & originals ↗</span></a>
+        <a class="movie-platform" style="--platform-accent:#8bc7ff" href="https://www.hotstar.com/in" target="_blank" rel="noopener noreferrer"><span class="movie-platform-mark">Jio★</span><span class="movie-platform-name">JioHotstar</span><span class="movie-platform-hint">Shows & films ↗</span></a>
+        <a class="movie-platform" style="--platform-accent:#a78bfa" href="https://www.zee5.com/" target="_blank" rel="noopener noreferrer"><span class="movie-platform-mark">ZEE5</span><span class="movie-platform-name">ZEE5</span><span class="movie-platform-hint">Indian entertainment ↗</span></a>
+        <a class="movie-platform" style="--platform-accent:#ff8b4a" href="https://www.sonyliv.com/" target="_blank" rel="noopener noreferrer"><span class="movie-platform-mark">SONY</span><span class="movie-platform-name">SonyLIV</span><span class="movie-platform-hint">Shows & sports ↗</span></a>
+        <a class="movie-platform" style="--platform-accent:#b7a0ff" href="https://tv.apple.com/in" target="_blank" rel="noopener noreferrer"><span class="movie-platform-mark">tv+</span><span class="movie-platform-name">Apple TV</span><span class="movie-platform-hint">Original series & films ↗</span></a>
+        <a class="movie-platform" style="--platform-accent:#ff79bd" href="https://www.aha.video/" target="_blank" rel="noopener noreferrer"><span class="movie-platform-mark">aha</span><span class="movie-platform-name">aha</span><span class="movie-platform-hint">Telugu & Tamil ↗</span></a>
+        <a class="movie-platform" style="--platform-accent:#ff9b5e" href="https://www.sunnxt.com/" target="_blank" rel="noopener noreferrer"><span class="movie-platform-mark">SUN</span><span class="movie-platform-name">Sun NXT</span><span class="movie-platform-hint">South Indian favourites ↗</span></a>
+        <a class="movie-platform" style="--platform-accent:#ff9bc8" href="https://www.mxplayer.in/" target="_blank" rel="noopener noreferrer"><span class="movie-platform-mark">MX</span><span class="movie-platform-name">Amazon MX Player</span><span class="movie-platform-hint">Free streaming & more ↗</span></a>
+        <a class="movie-platform" style="--platform-accent:#ff9b58" href="https://www.crunchyroll.com/" target="_blank" rel="noopener noreferrer"><span class="movie-platform-mark">CR</span><span class="movie-platform-name">Crunchyroll</span><span class="movie-platform-hint">Anime ↗</span></a>
+        <a class="movie-platform" style="--platform-accent:#ff5757" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer"><span class="movie-platform-mark">▶</span><span class="movie-platform-name">YouTube</span><span class="movie-platform-hint">Movies, videos & music ↗</span></a>
+      </div>
+      <p class="movie-night-note">Streaming availability and subscriptions depend on each platform. These cards open the official services in a new tab.</p>
+      <h2 class="movie-night-section-title">Our watchlist ♡</h2>
+      <div class="movie-watchlist-box">
+        <form class="movie-watchlist-form" id="movieWatchForm">
+          <input id="movieWatchTitle" type="text" maxlength="100" placeholder="Movie or series name..." autocomplete="off" required>
+          <select id="movieWatchPlatform" aria-label="Streaming platform">
+            <option value="Any platform">Any platform</option><option>Netflix</option><option>Prime Video</option><option>JioHotstar</option><option>ZEE5</option><option>SonyLIV</option><option>Apple TV</option><option>aha</option><option>Sun NXT</option><option>Amazon MX Player</option><option>Crunchyroll</option><option>YouTube</option><option>Cinema / Other</option>
+          </select>
+          <button class="movie-watchlist-add" type="submit">ADD TO OUR LIST ♡</button>
+        </form>
+        <div class="movie-watchlist-list" id="movieWatchlist" aria-live="polite"><div class="movie-watchlist-empty">Our watchlist is waiting for its first movie. 🍿</div></div>
+      </div>
+      <div class="movie-night-footer">One screen, two hearts, a million stories. ❤️</div>
+    </div>
+  </div>
+</div>
+
 
 <!-- PHOTO VIEWER -->
 <div id="photoViewer">
@@ -2976,6 +3038,46 @@ bucketInput.addEventListener("keydown",(event) => {
 });
 
 renderBucketList();
+
+</script>
+
+<script>
+
+
+/* MOVIE NIGHT — local watchlist and cinema overlay */
+const movieNightOverlay = document.getElementById('movieNightOverlay');
+const movieWatchForm = document.getElementById('movieWatchForm');
+const movieWatchTitle = document.getElementById('movieWatchTitle');
+const movieWatchPlatform = document.getElementById('movieWatchPlatform');
+const movieWatchlist = document.getElementById('movieWatchlist');
+const MOVIE_WATCH_KEY = 'ourLittleWorldMovieWatchlist_v1';
+let movieWatchItems = [];
+try { movieWatchItems = JSON.parse(localStorage.getItem(MOVIE_WATCH_KEY) || '[]'); if(!Array.isArray(movieWatchItems)) movieWatchItems=[]; } catch(e) { movieWatchItems=[]; }
+function openMovieNight(){
+  if(!movieNightOverlay) return;
+  movieNightOverlay.classList.add('active'); movieNightOverlay.setAttribute('aria-hidden','false');
+  document.body.style.overflow='hidden'; renderMovieWatchlist();
+  setTimeout(()=>movieWatchTitle && movieWatchTitle.focus({preventScroll:true}),250);
+}
+function closeMovieNight(event){
+  if(event && event.target!==movieNightOverlay) return;
+  movieNightOverlay.classList.remove('active'); movieNightOverlay.setAttribute('aria-hidden','true');
+  document.body.style.overflow='';
+}
+function saveMovieWatchlist(){
+  try { localStorage.setItem(MOVIE_WATCH_KEY,JSON.stringify(movieWatchItems)); } catch(e) {}
+}
+function renderMovieWatchlist(){
+  if(!movieWatchlist) return;
+  if(!movieWatchItems.length){movieWatchlist.innerHTML='<div class="movie-watchlist-empty">Our watchlist is waiting for its first movie. 🍿<br>Add something you want us to watch together.</div>';return;}
+  movieWatchlist.innerHTML=movieWatchItems.map((item,index)=>`<div class="movie-watch-item ${item.watched?'watched':''}"><div><div class="movie-watch-title">${escapeMovieText(item.title)}</div><div class="movie-watch-meta">${escapeMovieText(item.platform)} · ${item.watched?'Watched ♡':'Not watched yet'}</div></div><div class="movie-watch-actions"><button type="button" onclick="toggleMovieWatched(${index})">${item.watched?'UNDO':'WATCHED ✓'}</button><button type="button" onclick="removeMovieItem(${index})" aria-label="Remove ${escapeMovieText(item.title)}">REMOVE</button></div></div>`).join('');
+}
+function escapeMovieText(value){return String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));}
+function toggleMovieWatched(index){if(!movieWatchItems[index])return;movieWatchItems[index].watched=!movieWatchItems[index].watched;saveMovieWatchlist();renderMovieWatchlist();}
+function removeMovieItem(index){movieWatchItems.splice(index,1);saveMovieWatchlist();renderMovieWatchlist();}
+if(movieWatchForm){movieWatchForm.addEventListener('submit',event=>{event.preventDefault();const title=movieWatchTitle.value.trim();if(!title)return;movieWatchItems.unshift({title,platform:movieWatchPlatform.value,watched:false});saveMovieWatchlist();renderMovieWatchlist();movieWatchTitle.value='';movieWatchTitle.focus();});}
+document.addEventListener('keydown',event=>{if(event.key==='Escape'&&movieNightOverlay&&movieNightOverlay.classList.contains('active'))closeMovieNight();});
+renderMovieWatchlist();
 
 </script>
 
