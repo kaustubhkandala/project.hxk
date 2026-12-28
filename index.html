@@ -1756,6 +1756,10 @@ body.horror-theme .memory-card img,body.horror-theme .gallery img{animation:haun
 @media(max-width:600px){.world-top{align-items:flex-start}.world-section{padding:38px 0}#thirdWorld{padding:18px}}
 
 
+/* The complete reset control belongs to the normal Love Mode page only. */
+.fresh-start-wrap{display:block}
+body.horror-theme .fresh-start-wrap{display:none!important}
+
 /* LOVE COUNTERS + SECRET WORLD BUTTON SPACING */
 .love-action-item{min-width:0;text-align:center}.love-action-item .love-action-button{width:100%}.love-action-progress{display:block;margin-top:5px;font:9px 'DM Sans',sans-serif;letter-spacing:1.2px;color:#ffd1e4;opacity:.82}
 .love-action-reset{display:block;margin:7px auto 0;padding:5px 11px;border:1px solid rgba(255,190,220,.28);border-radius:18px;background:rgba(25,8,20,.32);color:#f4c5d8;font:9px 'DM Sans',sans-serif;letter-spacing:1px;cursor:pointer}
@@ -3746,7 +3750,7 @@ function resetOurLittleWorld(){
   ];
   keys.forEach(key=>{try{localStorage.removeItem(key);}catch(e){}});
   try{sessionStorage.removeItem('world3_first_clue_seen');}catch(e){}
-  // Clear any temporary mode state and return to the very first screen.
+  // Clear any temporary mode state and return to the very first screen in Love Mode.
   document.body.classList.remove('horror-theme');
   document.querySelectorAll('.active,.show').forEach(el=>{
     if(el.id==='thirdWorld'||el.id==='thirdWorldGate'||el.id==='secretClueOverlay'||el.id==='loveDetailOverlay'||el.id==='loveMilestoneOverlay'||el.id==='ghostSurprise') el.classList.remove('active','show');
