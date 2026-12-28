@@ -2304,7 +2304,7 @@ function toggleLoveMusic() {
     const label = document.getElementById('loveMusicLabel');
     if (!audio || !button || !label) return;
     // In Ghost Mode, this same visible switch controls ghost.mp3 instead of the love soundtrack.
-    if (document.body.classList.contains('horror-theme')) {
+    if (document.body.classList.contains('horror-theme') || document.body.classList.contains('ghost-opening')) {
         const ghostAudio = document.getElementById('ghostMusic');
         if (!ghostAudio) return;
         if (ghostAudio.paused) {
