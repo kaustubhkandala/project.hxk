@@ -1562,10 +1562,232 @@ nav .nav-links {display:flex; align-items:center; justify-content:flex-end; flex
 .moojik-section-title{margin:25px 0 14px;font:500 20px 'Fredoka',sans-serif;color:#ffe0ef}.moojik-addbox{padding:20px;border:1px solid rgba(255,190,220,.2);border-radius:20px;background:rgba(255,255,255,.045)}.moojik-form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}.moojik-form input{min-width:0;padding:13px 15px;border:1px solid rgba(255,190,220,.22);border-radius:12px;background:rgba(10,5,15,.5);color:#fff;font:12px 'DM Sans',sans-serif;outline:none}.moojik-form input::placeholder{color:#b99bad}.moojik-form button{padding:12px 17px;border:1px solid rgba(255,190,220,.45);border-radius:30px;background:rgba(255,130,185,.2);color:#fff;font:600 10px 'DM Sans',sans-serif;letter-spacing:.8px;cursor:pointer}.moojik-playlists{display:grid;gap:13px;margin-top:17px}.moojik-playlist{padding:14px;border:1px solid rgba(255,255,255,.1);border-radius:15px;background:rgba(255,255,255,.04)}.moojik-playlist-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;color:#ffe3f0;font:600 12px 'DM Sans',sans-serif}.moojik-playlist-head button{border:0;background:transparent;color:#e8b5cf;cursor:pointer;font-size:11px}.moojik-playlist iframe{display:block;width:100%;height:152px;border:0;border-radius:12px}.moojik-empty{text-align:center;padding:20px 8px;color:#c9aabb;font:12px/1.8 'DM Sans',sans-serif}.moojik-footer{text-align:center;padding:30px 0 5px;color:#dcbccc;font:italic 12px 'DM Sans',sans-serif}
 @media(max-width:620px){.moojik-overlay{padding:0}.moojik-panel{border-radius:0;border-left:0;border-right:0}.moojik-top{padding:13px 17px}.moojik-form{grid-template-columns:1fr}.moojik-form button{justify-self:stretch}}
 
+
+
+/* GHOST THEME SWITCH — stacked just below the LOVE music switch */
+.ghost-theme-toggle{position:fixed;top:122px;left:18px;z-index:110;display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(190,205,220,.42);border-radius:999px;padding:7px 10px;background:rgba(12,15,22,.72);color:#dce5f2;font:600 10px 'Fredoka',sans-serif;letter-spacing:.5px;white-space:nowrap;box-shadow:0 4px 20px rgba(0,0,0,.28);transition:all .3s ease}
+.ghost-switch-track{width:29px;height:16px;border-radius:99px;background:rgba(255,255,255,.2);position:relative;display:inline-flex;align-items:center;transition:background .3s ease}
+.ghost-switch-track span{position:absolute;left:2px;width:14px;height:14px;border-radius:50%;display:grid;place-items:center;background:#e8edf5;color:#252b35;font-size:8px;transition:transform .3s ease}
+.ghost-theme-toggle[aria-pressed="true"]{border-color:#9ba9c4;background:rgba(95,108,132,.28);color:#fff;box-shadow:0 0 22px rgba(160,180,220,.2)}
+.ghost-theme-toggle[aria-pressed="true"] .ghost-switch-track{background:#59677e}
+.ghost-theme-toggle[aria-pressed="true"] .ghost-switch-track span{transform:translateX(13px)}
+@media(max-width:520px){.ghost-theme-toggle{top:168px;left:12px;font-size:9px;padding:6px 9px}}
+
+/* Alternate horror atmosphere. The romantic theme remains the default on every load. */
+body.horror-theme{--pink:#aab5c8;--light:#e1e7f0;--glass:rgba(120,135,155,.08);--border:rgba(170,185,210,.2);background:#050609;color:#e3e8f0}
+body.horror-theme::before{background:#050609!important;transform:none}
+body.horror-theme::after{background:radial-gradient(ellipse at 50% 15%,rgba(76,87,112,.18),transparent 48%),radial-gradient(ellipse at 80% 85%,rgba(100,12,24,.12),transparent 42%)}
+body.horror-theme #cursor{color:#d5dce8;text-shadow:0 0 14px rgba(190,205,230,.75)}
+body.horror-theme .particle{filter:grayscale(1);opacity:.45}
+body.horror-theme .love-music-toggle{border-color:rgba(170,185,210,.35);background:rgba(10,13,19,.82);color:#dbe3ef}
+body.horror-theme .love-music-toggle[aria-pressed="true"]{border-color:#9ba9c4;background:rgba(95,108,132,.25)}
+body.horror-theme .love-music-toggle[aria-pressed="true"] .switch-track{background:#59677e}
+body.horror-theme .love-music-toggle .switch-track::after{content:'☾';color:#303847}
+body.horror-theme nav{border-color:rgba(160,175,200,.14)}
+body.horror-theme nav a,body.horror-theme .logo a{color:#d4dbe7}
+body.horror-theme .logo-heart{color:#aab5c8}
+body.horror-theme h1,body.horror-theme h2,body.horror-theme h3,body.horror-theme .script{color:#dce3ef;text-shadow:0 0 18px rgba(155,175,210,.16)}
+body.horror-theme .moojik-nav{filter:grayscale(.65)}
+body.horror-theme section,body.horror-theme .card,body.horror-theme .glass-card{border-color:rgba(160,175,200,.18)}
+body.horror-theme footer{background:rgba(0,0,0,.42)}
+body.horror-theme .birthday-widget{filter:grayscale(.7)}
+body.horror-theme .ghost-theme-toggle{background:rgba(90,12,24,.38);border-color:rgba(190,90,110,.55);color:#ffe1e5}
+body.horror-theme .ghost-switch-track{background:#7c2638}
+body.horror-theme .ghost-switch-track span{transform:translateX(13px);background:#f3dfe3}
+@media(prefers-reduced-motion:reduce){.ghost-theme-toggle,.ghost-switch-track,.ghost-switch-track span{transition:none}}
+
+
+
+/* GHOST WORLD — spectral wallpaper + deep crimson details */
+body.horror-theme::before{
+  background-color:#030306!important;
+  background-image:
+    radial-gradient(ellipse at 50% 44%,rgba(125,137,158,.17),transparent 35%),
+    radial-gradient(ellipse at 12% 82%,rgba(145,0,20,.22),transparent 35%),
+    radial-gradient(ellipse at 88% 18%,rgba(120,0,18,.18),transparent 32%),
+    linear-gradient(180deg,rgba(2,3,7,.72),rgba(3,3,6,.88)),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 1100'%3E%3Cdefs%3E%3CradialGradient id='g' cx='50%25' cy='30%25' r='70%25'%3E%3Cstop stop-color='%23e8edf4' stop-opacity='.36'/%3E%3Cstop offset='1' stop-color='%237d899b' stop-opacity='.04'/%3E%3C/radialGradient%3E%3Cfilter id='b'%3E%3CfeGaussianBlur stdDeviation='18'/%3E%3C/filter%3E%3C/defs%3E%3Cellipse cx='450' cy='570' rx='230' ry='390' fill='%23aeb9ca' opacity='.12' filter='url(%23b)'/%3E%3Cpath d='M450 155 C300 155 220 285 220 450 L220 800 Q275 755 325 810 Q380 860 450 800 Q520 755 575 810 Q630 855 680 800 L680 450 C680 285 600 155 450 155Z' fill='url(%23g)' stroke='%23dce4ef' stroke-opacity='.22' stroke-width='5'/%3E%3Cellipse cx='365' cy='455' rx='24' ry='48' fill='%23060810'/%3E%3Cellipse cx='535' cy='455' rx='24' ry='48' fill='%23060810'/%3E%3Cellipse cx='450' cy='555' rx='18' ry='27' fill='%23060810' opacity='.8'/%3E%3Cpath d='M450 180 C330 205 290 315 300 410' fill='none' stroke='%23fff' stroke-opacity='.13' stroke-width='13' stroke-linecap='round'/%3E%3C/svg%3E") center 48% / min(72vw,690px) auto no-repeat;
+  opacity:1;transform:none;filter:saturate(.75)
+}
+body.horror-theme::after{
+  background:
+    radial-gradient(ellipse at 50% 12%,rgba(105,115,140,.13),transparent 42%),
+    radial-gradient(ellipse at 50% 100%,rgba(115,0,18,.25),transparent 48%),
+    linear-gradient(90deg,rgba(0,0,0,.35),transparent 25%,transparent 75%,rgba(0,0,0,.35));
+}
+body.horror-theme #cursor{font-size:0;color:#dfe6ef;text-shadow:0 0 16px rgba(210,220,235,.8)}
+body.horror-theme #cursor::after{content:'👻';font-size:25px}
+body.horror-theme .particle{filter:none!important;color:#bfc9d8!important;text-shadow:0 0 12px rgba(220,230,245,.5)}
+body.horror-theme .particle:nth-child(3n){color:#a0001b!important;text-shadow:0 0 12px rgba(190,0,30,.8)}
+body.horror-theme .love-music-toggle,
+body.horror-theme .ghost-theme-toggle{border-color:rgba(180,20,42,.65);box-shadow:0 0 18px rgba(150,0,25,.22)}
+body.horror-theme .ghost-theme-toggle{background:rgba(45,0,9,.88);color:#ffe5e9}
+body.horror-theme .ghost-switch-track{background:#a00020}
+body.horror-theme nav{background:rgba(5,4,7,.78);border-color:rgba(155,0,25,.45);box-shadow:0 8px 30px rgba(100,0,15,.12)}
+body.horror-theme nav a,body.horror-theme .logo a{color:#e5dce0}
+body.horror-theme nav a:hover,body.horror-theme .logo a:hover{color:#ff4058;text-shadow:0 0 13px rgba(220,0,35,.65)}
+body.horror-theme .logo-heart{color:#b00024;text-shadow:0 0 12px #a00020}
+body.horror-theme h1,body.horror-theme h2,body.horror-theme h3,body.horror-theme .script,
+body.horror-theme .moojik-title,body.horror-theme .movie-night-title{color:#e8e1e5;text-shadow:0 0 16px rgba(175,0,30,.34),0 0 34px rgba(130,0,20,.2)}
+body.horror-theme .eyebrow,body.horror-theme .intro-small,body.horror-theme .moojik-kicker,body.horror-theme .movie-night-kicker{color:#d13a50;letter-spacing:2.5px}
+body.horror-theme section,body.horror-theme .card,body.horror-theme .glass-card,
+body.horror-theme .future-box,body.horror-theme .anniversary,body.horror-theme .bucket-container,
+body.horror-theme .love-actions-card,body.horror-theme .pin-box{border-color:rgba(160,0,28,.42)!important;box-shadow:0 12px 38px rgba(80,0,15,.16)}
+body.horror-theme button:not(.ghost-theme-toggle),body.horror-theme .enter-btn,
+body.horror-theme .letter-btn,body.horror-theme .love-action-button,
+body.horror-theme .moojik-action,body.horror-theme .movie-platform,
+body.horror-theme .moojik-form button{border-color:rgba(185,15,40,.65)!important;background-color:rgba(70,0,14,.48)!important;color:#ffe6e9!important;box-shadow:0 0 16px rgba(140,0,25,.13)}
+body.horror-theme button:not(.ghost-theme-toggle):hover,body.horror-theme .enter-btn:hover,
+body.horror-theme .letter-btn:hover,body.horror-theme .love-action-button:hover{background-color:rgba(130,0,25,.55)!important;box-shadow:0 0 24px rgba(190,0,35,.3)}
+body.horror-theme a{accent-color:#bd102d}
+body.horror-theme input,body.horror-theme textarea,body.horror-theme select,
+body.horror-theme .moojik-form input{border-color:rgba(170,0,30,.5)!important;background:rgba(8,3,7,.8)!important;color:#f3e8eb!important}
+body.horror-theme .birthday-widget{filter:none;background:rgba(12,5,9,.78);border-color:rgba(170,0,30,.48);color:#eee1e5}
+body.horror-theme .birthday-title,body.horror-theme .birthday-person strong{color:#df4055}
+body.horror-theme footer{background:rgba(3,2,5,.82);border-top:1px solid rgba(150,0,25,.35);color:#cbbfc4}
+body.horror-theme .moojik-overlay,body.horror-theme .movie-night-overlay,
+body.horror-theme .baby-overlay,body.horror-theme .love-actions-overlay,
+body.horror-theme .love-detail-overlay,body.horror-theme .love-milestone-overlay{background:rgba(2,2,5,.94)}
+body.horror-theme .moojik-panel,body.horror-theme .movie-night-panel,
+body.horror-theme .baby-popup,body.horror-theme .love-detail-card,
+body.horror-theme .love-milestone-card{background:linear-gradient(145deg,rgba(25,8,14,.97),rgba(5,5,9,.98));border-color:rgba(175,0,30,.5);box-shadow:0 0 45px rgba(120,0,22,.2)}
+body.horror-theme .moojik-playlist,body.horror-theme .moojik-addbox,
+body.horror-theme .movie-watchlist-box,body.horror-theme .love-actions-card{background:rgba(25,7,13,.7);border-color:rgba(170,0,30,.4)}
+body.horror-theme .moojik-action,body.horror-theme .movie-platform-name,
+body.horror-theme .love-action-label{color:#f2dfe4}
+body.horror-theme .door-panel{background:linear-gradient(135deg,rgba(8,3,8,.99),rgba(55,0,14,.95));box-shadow:0 0 40px rgba(150,0,25,.3)}
+body.horror-theme .door-left{border-right-color:rgba(180,0,30,.55)}
+body.horror-theme .door-right{border-left-color:rgba(180,0,30,.55)}
+body.horror-theme .heart-dot.filled{color:#b00024;text-shadow:0 0 12px #d00030,0 0 28px #8b001c}
+body.horror-theme .intro-heart{color:#b00024;text-shadow:0 0 24px #b00024}
+@media(max-width:620px){body.horror-theme::before{background-size:auto,auto,auto,auto,min(96vw,560px) auto;background-position:center,center,center,center,center 46%}}
+
+
+
+/* GHOST MODE: hacked-screen takeover, shattered glass and signal corruption */
+#ghostTakeover{
+  position:fixed;inset:0;z-index:1000000;display:flex;align-items:center;justify-content:center;
+  overflow:hidden;background:#020205;color:#f0e8ed;text-align:center;pointer-events:none;
+  opacity:0;visibility:hidden;transition:opacity .08s linear,visibility .08s linear;
+  font-family:'DM Sans',sans-serif;
+}
+#ghostTakeover.active{opacity:1;visibility:visible;pointer-events:auto}
+#ghostTakeover .ghost-screen-copy{position:relative;z-index:4;padding:28px;max-width:90vw}
+#ghostTakeover .ghost-screen-title{font:700 clamp(25px,6vw,54px) monospace;letter-spacing:.12em;color:#e8dfe5;
+  text-shadow:3px 0 #e00032,-3px 0 #8ea0ba,0 0 24px #a00024;animation:ghostWords .16s steps(2) infinite}
+#ghostTakeover .ghost-screen-sub{display:block;margin-top:19px;font:500 10px monospace;letter-spacing:.35em;color:#bdaeb8}
+#ghostTakeover:before{content:"";position:absolute;inset:-10%;z-index:2;pointer-events:none;
+  background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(255,255,255,.12) 4px,transparent 5px 8px);
+  mix-blend-mode:screen;animation:ghostScan .11s steps(2) infinite}
+#ghostTakeover:after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;opacity:.8;
+  background:
+   linear-gradient(116deg,transparent 0 44%,rgba(245,245,255,.9) 44.12%,transparent 44.35%),
+   linear-gradient(64deg,transparent 0 61%,rgba(180,0,35,.9) 61.12%,transparent 61.4%),
+   linear-gradient(151deg,transparent 0 28%,rgba(220,225,240,.75) 28.12%,transparent 28.35%),
+   linear-gradient(24deg,transparent 0 73%,rgba(255,255,255,.65) 73.12%,transparent 73.3%);
+  animation:ghostShatter .22s steps(2) infinite}
+body.ghost-freeze{overflow:hidden!important}
+body.ghost-freeze #main{filter:contrast(1.4) grayscale(.85) brightness(.38);}
+body.ghost-glitching{animation:ghostPageJolt .13s steps(2) infinite;}
+body.ghost-glitching #main{filter:contrast(1.35) saturate(.45);}
+body.horror-theme{--pink:#c0002b;--light:#f0dce2;--glass:rgba(65,5,17,.2);--border:rgba(190,0,35,.28)}
+body.horror-theme::after{background:
+ radial-gradient(ellipse at 15% 85%,rgba(160,0,28,.23),transparent 40%),
+ radial-gradient(ellipse at 85% 15%,rgba(115,0,24,.2),transparent 42%),
+ repeating-linear-gradient(0deg,transparent 0 7px,rgba(120,0,20,.025) 8px 9px)!important}
+body.horror-theme h1,body.horror-theme h2,body.horror-theme h3,body.horror-theme .eyebrow,
+body.horror-theme .script{color:#d6aeb9!important;text-shadow:0 0 15px rgba(190,0,35,.5)!important}
+body.horror-theme nav a,body.horror-theme .logo a{ text-shadow:0 0 9px rgba(180,0,30,.35)}
+@keyframes ghostScan{0%{transform:translateY(-5px)}100%{transform:translateY(5px)}}
+@keyframes ghostShatter{0%,100%{transform:translate(0);opacity:.35}25%{transform:translate(-5px,2px);opacity:.95}50%{transform:translate(4px,-2px);opacity:.55}75%{transform:translate(-2px,-1px);opacity:.85}}
+@keyframes ghostWords{0%{transform:translate(0);clip-path:inset(0)}25%{transform:translate(4px,-2px);clip-path:inset(15% 0 58%)}50%{transform:translate(-3px,2px);clip-path:inset(48% 0 20%)}75%{transform:translate(2px,0);clip-path:inset(72% 0 5%)}}
+@keyframes ghostPageJolt{0%{transform:translate(0)}25%{transform:translate(2px,-1px)}50%{transform:translate(-2px,1px)}100%{transform:translate(0)}}
+@media(prefers-reduced-motion:reduce){#ghostTakeover:before,#ghostTakeover:after,#ghostTakeover .ghost-screen-title,body.ghost-glitching{animation:none!important}}
+
+
+/* ===== SECRET WORLD + EXTRA HAUNTING UPGRADES ===== */
+#secretClueOverlay,#thirdWorldGate,#thirdWorld{position:fixed;inset:0;z-index:10050;display:none}
+#secretClueOverlay.show{display:flex;align-items:center;justify-content:center;background:#050308;color:#f6dce5;text-align:center;padding:28px;animation:clueFlicker .18s steps(2) 4}
+.secret-clue-copy{font-family:Georgia,serif;font-size:clamp(24px,5vw,54px);letter-spacing:.08em;text-shadow:3px 0 #a0002a,-3px 0 #6c9bb0;animation:clueText .22s steps(2) infinite}
+.secret-clue-small{display:block;margin-top:18px;font:11px monospace;letter-spacing:.32em;color:#b98b9a}
+@keyframes clueFlicker{0%,100%{opacity:1}25%{opacity:.35}50%{opacity:.8}75%{opacity:.2}}
+@keyframes clueText{0%{transform:translateX(0)}50%{transform:translateX(2px)}100%{transform:translateX(-2px)}}
+#thirdWorldGate{align-items:center;justify-content:center;padding:22px;background:radial-gradient(circle at center,#310814 0,#09050b 58%,#020205 100%);color:#f7e7ec;text-align:center}
+#thirdWorldGate.show{display:flex;animation:worldGateIn .9s ease both}
+.gate-card{width:min(620px,94vw);padding:clamp(28px,6vw,58px);border:1px solid rgba(220,35,75,.48);background:rgba(15,5,12,.88);box-shadow:0 0 80px rgba(190,0,48,.22),inset 0 0 40px rgba(160,0,40,.1);backdrop-filter:blur(12px)}
+.gate-kicker,.world-kicker{font:10px monospace;letter-spacing:.35em;color:#d58b9d}
+.gate-card h2{font:clamp(30px,6vw,58px) Georgia,serif;color:#f2d9e2;margin:18px 0;text-shadow:0 0 24px #9e163b}
+.gate-card p{line-height:1.9;color:#d6b8c2}
+.gate-enter,.world-button{border:1px solid #b52a50;background:linear-gradient(135deg,#5c0b25,#180711);color:#ffeaf0;padding:13px 22px;letter-spacing:.14em;font:11px monospace;cursor:pointer;margin-top:18px;transition:.25s}
+.gate-enter:hover,.world-button:hover{box-shadow:0 0 25px #a51b45;transform:translateY(-2px)}
+#thirdWorld{overflow:auto;background:#08050c;color:#f2e2e8;padding:clamp(22px,5vw,64px);z-index:10040;background-image:radial-gradient(ellipse at 12% 12%,rgba(135,0,43,.3),transparent 38%),radial-gradient(ellipse at 88% 70%,rgba(74,12,78,.24),transparent 42%),linear-gradient(145deg,#08050c,#160711 55%,#050409)}
+#thirdWorld.show{display:block;animation:worldGateIn 1s ease both}
+@keyframes worldGateIn{from{opacity:0;filter:blur(12px);transform:scale(1.025)}to{opacity:1;filter:blur(0);transform:scale(1)}}
+.world-top{max-width:1050px;margin:0 auto 42px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.world-close{background:transparent;border:1px solid #793048;color:#f4dce4;padding:10px 14px;cursor:pointer;font:11px monospace;letter-spacing:.12em}
+.world-wrap{max-width:1050px;margin:auto}
+.world-hero{text-align:center;padding:7vh 0 9vh;border-bottom:1px solid rgba(200,80,115,.2)}
+.world-hero h1{font:clamp(42px,9vw,100px) Georgia,serif;letter-spacing:.04em;margin:18px 0;color:#f3dce5;text-shadow:0 0 38px rgba(205,30,75,.4)}
+.world-hero p{max-width:620px;margin:0 auto;color:#c9aeb9;line-height:2}
+.world-section{padding:54px 0;border-bottom:1px solid rgba(200,80,115,.17)}
+.world-section h2{font:clamp(25px,4vw,40px) Georgia,serif;color:#f0d6e0;margin:10px 0 16px}
+.world-section>p{color:#c6aab5;line-height:1.9;max-width:720px}
+.world-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:24px}
+.world-tile{border:1px solid rgba(193,68,104,.3);background:rgba(42,10,25,.42);padding:22px;min-height:130px;cursor:pointer;transition:.25s}
+.world-tile:hover{transform:translateY(-4px);border-color:#c34a70;box-shadow:0 10px 35px rgba(140,0,45,.16)}
+.world-tile strong{display:block;font:20px Georgia,serif;color:#f4dce5;margin-bottom:10px}
+.world-tile span{font-size:12px;color:#c7a7b3;line-height:1.7}
+.world-note{display:none;margin-top:15px;padding:20px;border-left:2px solid #bd365f;background:rgba(65,10,32,.42);color:#f2dbe4;line-height:1.9;white-space:pre-wrap}
+.world-note.show{display:block;animation:worldGateIn .35s ease both}
+.world-counter{font:12px monospace;color:#e3a9bb;letter-spacing:.15em;margin-top:15px}
+.world-reason{font:clamp(20px,3vw,30px) Georgia,serif;line-height:1.7;color:#f4dce5;min-height:95px;margin:24px 0}
+.world-heart{font-size:70px;display:inline-block;filter:drop-shadow(0 0 24px #d51b53);animation:heartbeat 1.2s infinite}
+@keyframes heartbeat{0%,100%{transform:scale(1)}14%{transform:scale(1.13)}28%{transform:scale(1)}42%{transform:scale(1.09)}}
+.world-final{text-align:center;padding:90px 10px 65px}
+.world-final h2{font:clamp(28px,5vw,54px) Georgia,serif;line-height:1.4}
+.world-final p{color:#d1aebc;line-height:2}
+#secretWorldDoor{position:fixed;right:16px;bottom:18px;z-index:9990;display:none;border:1px solid #a72c50;background:#160711;color:#f7dce5;padding:11px 14px;font:10px monospace;letter-spacing:.12em;box-shadow:0 0 22px rgba(180,0,55,.3);cursor:pointer}
+#secretWorldDoor.show{display:block}
+#worldMemoryGallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:20px}
+#worldMemoryGallery img{width:100%;height:180px;object-fit:cover;filter:sepia(.25) saturate(.75);border:1px solid #713047}
+body.horror-theme #main{filter:saturate(.58) contrast(1.12)}
+body.horror-theme .memory-card img,body.horror-theme .gallery img{animation:hauntedPhoto 7s infinite;}
+@keyframes hauntedPhoto{0%,93%,100%{filter:grayscale(.2) contrast(1)}94%{filter:grayscale(1) contrast(2) brightness(.45);transform:translateX(2px)}96%{filter:hue-rotate(130deg) contrast(1.6)}}
+@media(max-width:600px){.world-top{align-items:flex-start}.world-section{padding:38px 0}#thirdWorld{padding:18px}}
+
 </style>
 </head>
 
 <body>
+
+<div id="ghostTakeover" aria-hidden="true">
+  <div class="ghost-screen-copy">
+    <div class="ghost-screen-title" id="ghostScreenTitle">SYSTEM BREACHED</div>
+    <span class="ghost-screen-sub" id="ghostScreenSub">LOVE MODE HAS BEEN OVERRIDDEN</span>
+  </div>
+</div>
+
+
+
+<div id="secretClueOverlay" aria-hidden="true"><div class="secret-clue-copy">there is more to this world...<span class="secret-clue-small">// SOMETHING IS WAITING //</span></div></div>
+<div id="thirdWorldGate" aria-hidden="true"><div class="gate-card"><div class="gate-kicker">A HIDDEN PLACE HAS AWAKENED</div><h2>WORLD 03</h2><p>100 kisses. 100 hugs.<br>And somehow, there is still more love left to give.</p><p><em>You found the door that was hidden in our little world.</em></p><button class="gate-enter" onclick="enterThirdWorld()">ENTER BEYOND FOREVER ↗</button></div></div>
+<button id="secretWorldDoor" onclick="enterThirdWorld()">WORLD 03 · BEYOND FOREVER</button>
+<section id="thirdWorld" aria-hidden="true">
+ <div class="world-top"><span class="world-kicker">A PLACE THAT ONLY LOVE COULD UNLOCK</span><button class="world-close" onclick="closeThirdWorld()">← BACK TO OUR WORLD</button></div>
+ <div class="world-wrap">
+  <header class="world-hero"><div class="world-kicker">WORLD 03 · BEYOND FOREVER</div><h1>Beyond Forever</h1><p>You sent a hundred kisses and a hundred hugs to find this place. This world was never on the map. It appeared because you kept choosing love, one little click at a time.</p></header>
+  <section class="world-section"><div class="world-kicker">01 / THE THINGS WE KEEP</div><h2>The memory graveyard</h2><p>Little pieces of us, kept safe in this secret corner. Tap through the memories you have already placed in our world.</p><div id="worldMemoryGallery"></div><div class="world-note" id="memoryEmptyNote">Our memories are waiting in the main Memories section. Add your favourite pictures there and they'll find their way here. ♡</div></section>
+  <section class="world-section"><div class="world-kicker">02 / A HUNDRED LITTLE TRUTHS</div><h2>100 reasons I love you</h2><p>One reason at a time. Keep opening the jar whenever you need a reminder.</p><div class="world-reason" id="worldReason">You make ordinary days feel like something worth remembering.</div><div class="world-counter" id="worldReasonCount">REASON 01 / 100</div><button class="world-button" onclick="nextWorldReason()">OPEN ANOTHER REASON ♡</button></section>
+  <section class="world-section"><div class="world-kicker">03 / READ WHEN YOU NEED ME</div><h2>Midnight letters</h2><p>Little letters for the moments when I can't be right beside you.</p><div class="world-grid">
+   <div class="world-tile" onclick="openWorldLetter(0)"><strong>When you miss me</strong><span>For the days that feel a little too long.</span></div>
+   <div class="world-tile" onclick="openWorldLetter(1)"><strong>When you're upset</strong><span>Even on the difficult days, it's still us.</span></div>
+   <div class="world-tile" onclick="openWorldLetter(2)"><strong>When you can't sleep</strong><span>A little piece of me to keep you company.</span></div>
+   <div class="world-tile" onclick="openWorldLetter(3)"><strong>When you need a hug</strong><span>Imagine the tightest one, delivered instantly.</span></div>
+  </div><div class="world-note" id="worldLetterNote"></div></section>
+  <section class="world-section" style="text-align:center"><div class="world-kicker">04 / STILL BEATING FOR YOU</div><h2>The heartbeat room</h2><div class="world-heart">♥</div><p style="margin:15px auto;max-width:520px">A tiny reminder: somewhere in this noisy world, there's a heart that is always rooting for you.</p><button class="world-button" onclick="heartbeatMessage()">TOUCH MY HEART ♡</button><div class="world-note" id="heartbeatNote">If I could choose one place to be, it would always be wherever you are. ❤️</div></section>
+  <footer class="world-final"><div class="world-kicker">THE LAST LITTLE SECRET</div><h2>Even if there were a thousand worlds,<br>I'd still find you in every one.</h2><p>In this world, the next one, and every little world after.<br>Just us. Always. ♡</p><button class="world-button" onclick="closeThirdWorld()">TAKE ME HOME ♡</button></footer>
+ </div>
+</section>
 
 <div id="cursor">♥</div>
 <div id="particles"></div>
@@ -1668,6 +1890,9 @@ nav .nav-links {display:flex; align-items:center; justify-content:flex-end; flex
     <div class="logo"><a href="https://www.instagram.com/k4ustubh.kandala/" target="_blank" rel="noopener noreferrer">k4ustubh.kandala</a><span class="logo-heart">♡</span><a href="https://www.instagram.com/hae.riniii/" target="_blank" rel="noopener noreferrer">hae.riniii</a><span class="logo-heart">♡</span><a href="https://www.instagram.com/project.hxk/" target="_blank" rel="noopener noreferrer">project.hxk</a></div>
     <button class="love-music-toggle" id="loveMusicToggle" type="button" aria-pressed="false" onclick="toggleLoveMusic()" aria-label="Turn background music on">
         <span id="loveMusicLabel">LOVE ♡ OFF</span><span class="switch-track" aria-hidden="true"></span>
+    </button>
+    <button class="ghost-theme-toggle" id="ghostThemeToggle" type="button" aria-pressed="false" onclick="toggleGhostTheme()" aria-label="Turn ghost theme on">
+        <span id="ghostThemeLabel">👻 GHOST MODE OFF</span><span class="ghost-switch-track" aria-hidden="true"><span>☠</span></span>
     </button>
     <div class="nav-links">
         <a href="#home">HOME</a>
@@ -2050,6 +2275,7 @@ function toggleLoveMusic() {
     const button = document.getElementById('loveMusicToggle');
     const label = document.getElementById('loveMusicLabel');
     if (!audio || !button || !label) return;
+    if (document.body.classList.contains('horror-theme')) { audio.pause(); setLoveMusicToggle(false); return; }
     // Keep background music off while the voice note is playing.
     if (voice && !voice.paused) {
         audio.pause();
@@ -2076,6 +2302,151 @@ function toggleLoveMusic() {
         label.textContent = 'LOVE ♡ OFF';
     }
 }
+</script>
+<script>
+
+let ghostThemeOn = false;
+let loveMusicWasPlayingBeforeGhost = false;
+let ghostAudioContext = null;
+let ghostOscillators = [];
+let ghostGain = null;
+
+function startGhostAmbience(){
+    const voice=document.getElementById('voiceNoteAudio');
+    if(voice && !voice.paused) return;
+    const AudioCtx=window.AudioContext||window.webkitAudioContext;
+    if(!AudioCtx) return;
+    try{
+        ghostAudioContext=ghostAudioContext||new AudioCtx();
+        if(ghostAudioContext.state==='suspended') ghostAudioContext.resume();
+        ghostGain=ghostAudioContext.createGain();
+        ghostGain.gain.setValueAtTime(0.0001,ghostAudioContext.currentTime);
+        ghostGain.gain.exponentialRampToValueAtTime(0.045,ghostAudioContext.currentTime+2);
+        ghostGain.connect(ghostAudioContext.destination);
+        [[48,0.0],[50.8,0.17],[72,0.31]].forEach(([freq,detune])=>{
+            const osc=ghostAudioContext.createOscillator();
+            const wobble=ghostAudioContext.createOscillator();
+            const wobbleGain=ghostAudioContext.createGain();
+            osc.type='sine';osc.frequency.value=freq;osc.detune.value=detune*100;
+            wobble.type='sine';wobble.frequency.value=0.12+detune;wobbleGain.gain.value=1.8;
+            wobble.connect(wobbleGain);wobbleGain.connect(osc.detune);
+            osc.connect(ghostGain);osc.start();wobble.start();ghostOscillators.push(osc,wobble);
+        });
+    }catch(e){console.warn('Ghost ambience could not start:',e);}
+}
+
+function stopGhostAmbience(){
+    if(ghostGain && ghostAudioContext){
+        try{ghostGain.gain.cancelScheduledValues(ghostAudioContext.currentTime);ghostGain.gain.setTargetAtTime(0.0001,ghostAudioContext.currentTime,0.35);}catch(e){}
+    }
+    ghostOscillators.forEach(osc=>{try{osc.stop(ghostAudioContext.currentTime+1.2);}catch(e){}});
+    ghostOscillators=[];ghostGain=null;
+}
+
+let ghostGlitchTimer = null;
+let ghostNavigationBusy = false;
+
+function playGhostTakeover(title, subtitle, duration){
+    const overlay=document.getElementById('ghostTakeover');
+    const titleNode=document.getElementById('ghostScreenTitle');
+    const subNode=document.getElementById('ghostScreenSub');
+    if(!overlay) return Promise.resolve();
+    if(titleNode) titleNode.textContent=title || 'SYSTEM BREACHED';
+    if(subNode) subNode.textContent=subtitle || 'SIGNAL LOST';
+    document.body.classList.add('ghost-freeze','ghost-glitching');
+    overlay.classList.add('active');
+    overlay.setAttribute('aria-hidden','false');
+    return new Promise(resolve=>setTimeout(()=>{
+        overlay.classList.remove('active');
+        overlay.setAttribute('aria-hidden','true');
+        document.body.classList.remove('ghost-freeze','ghost-glitching');
+        resolve();
+    },duration || 3000));
+}
+
+function scheduleGhostGlitch(){
+    clearTimeout(ghostGlitchTimer);
+    if(!ghostThemeOn) return;
+    ghostGlitchTimer=setTimeout(()=>{
+        if(!ghostThemeOn) return;
+        document.body.classList.add('ghost-glitching');
+        setTimeout(()=>document.body.classList.remove('ghost-glitching'),260);
+        scheduleGhostGlitch();
+    },6500+Math.random()*11500);
+}
+
+function initGhostNavigationGlitches(){
+    const nav=document.querySelector('nav .nav-links');
+    if(!nav) return;
+    nav.querySelectorAll('a[href^="#"]').forEach(link=>{
+        if(link.dataset.ghostJumpReady==='true') return;
+        link.dataset.ghostJumpReady='true';
+        link.addEventListener('click',async event=>{
+            if(!ghostThemeOn || ghostNavigationBusy) return;
+            const href=link.getAttribute('href');
+            const intended=href && document.querySelector(href);
+            const choices=[...nav.querySelectorAll('a[href^="#"]')].filter(a=>{
+                const target=a.getAttribute('href');
+                return a!==link && target && target.length>1 && document.querySelector(target);
+            });
+            if(!intended || !choices.length) return;
+            event.preventDefault();
+            ghostNavigationBusy=true;
+            const chosen=choices[Math.floor(Math.random()*choices.length)];
+            await playGhostTakeover('DESTINATION CORRUPTED','YOU DID NOT CHOOSE THIS PLACE',950);
+            const destination=document.querySelector(chosen.getAttribute('href'));
+            if(destination) destination.scrollIntoView({behavior:'smooth',block:'start'});
+            ghostNavigationBusy=false;
+        });
+    });
+}
+
+function toggleGhostTheme(){
+    const body=document.body;
+    const button=document.getElementById('ghostThemeToggle');
+    const label=document.getElementById('ghostThemeLabel');
+    const loveAudio=document.getElementById('music');
+    const voice=document.getElementById('voiceNoteAudio');
+    if(!button||!label||!loveAudio||button.dataset.busy==='true') return;
+    button.dataset.busy='true';
+
+    if(!ghostThemeOn){
+        ghostThemeOn=true;
+        loveMusicWasPlayingBeforeGhost=!loveAudio.paused;
+        loveAudio.pause();
+        setLoveMusicToggle(false);
+        if(voice && !voice.paused) voice.pause();
+        label.textContent='👻 GHOST MODE LOADING...';
+        button.setAttribute('aria-pressed','true');
+        button.setAttribute('aria-label','Turn ghost theme off');
+        playGhostTakeover('SYSTEM BREACHED','LOVE MODE HAS BEEN OVERRIDDEN',3000).then(()=>{
+            body.classList.add('horror-theme');
+            label.textContent='👻 GHOST MODE ON ☠';
+            startGhostAmbience();
+            initGhostNavigationGlitches();
+            scheduleGhostGlitch();
+            button.dataset.busy='false';
+        });
+    }else{
+        ghostThemeOn=false;
+        clearTimeout(ghostGlitchTimer);
+        label.textContent='RESTORING REALITY...';
+        playGhostTakeover('RESTORING REALITY','THE GHOST HAS LEFT... FOR NOW',1400).then(()=>{
+            body.classList.remove('horror-theme');
+            button.setAttribute('aria-pressed','false');
+            button.setAttribute('aria-label','Turn ghost theme on');
+            label.textContent='👻 GHOST MODE OFF';
+            stopGhostAmbience();
+            if(loveMusicWasPlayingBeforeGhost && !(voice&&!voice.paused)){
+                loveAudio.volume=0.35;
+                loveAudio.play().then(()=>setLoveMusicToggle(true)).catch(()=>setLoveMusicToggle(false));
+            }
+            loveMusicWasPlayingBeforeGhost=false;
+            button.dataset.busy='false';
+        });
+    }
+}
+
 </script>
 
 <!-- YOUR PERSONAL VOICE NOTE -->
@@ -2372,6 +2743,7 @@ function setLoveMusicToggle(isOn) {
 }
 
 function resumeBackgroundMusicAfterVoiceNote() {
+    if (ghostThemeOn) { musicWasPlayingBeforeVoiceNote=false; startGhostAmbience(); return; }
     if (!musicWasPlayingBeforeVoiceNote || !backgroundMusic) return;
     musicWasPlayingBeforeVoiceNote = false;
     backgroundMusic.volume = 0.35;
@@ -2418,6 +2790,7 @@ voiceNote.addEventListener("play",() => {
     // only if it had been playing before the voice note was started.
     musicWasPlayingBeforeVoiceNote = !!(backgroundMusic && !backgroundMusic.paused);
     if (backgroundMusic) backgroundMusic.pause();
+    if (ghostThemeOn) stopGhostAmbience();
     setLoveMusicToggle(false);
     voicePlayButton.textContent = "Ⅱ";
     voicePlayButton.setAttribute("aria-label","Pause voice note");
@@ -2504,6 +2877,7 @@ function showLoveDetail(type, addOne = true) {
     if(type === "kiss" || type === "hug") {
         if(addOne) setLoveCount(type, getLoveCount(type) + 1);
         const loveCount = getLoveCount(type);
+        if(addOne && typeof checkThirdWorldUnlock === "function") checkThirdWorldUnlock();
         emoji.textContent = type === "kiss" ? randomLoveEmoji("kiss") : randomLoveEmoji("hug");
         title.textContent = type === "kiss" ? "A kiss for you ♡" : "A big hug for you ♡";
         message.textContent = type === "kiss" ? "Naa anni mudhulu neeke bangaram ❤️" : "Oka big tight hug neeke bangaram 🫂";
@@ -2634,7 +3008,7 @@ function createParticle() {
     const p = document.createElement("div");
     p.className = "particle";
 
-    const symbols = ["♡","♥","✧","⋆","💕","✨"];
+    const symbols = document.body.classList.contains("horror-theme") ? ["👻","🦇","🕸️","🩸","☠"] : ["♡","♥","✧","⋆","💕","✨"];
     p.innerText = symbols[Math.floor(Math.random()*symbols.length)];
     p.style.left = Math.random()*100 + "%";
     p.style.fontSize = (12+Math.random()*18) + "px";
@@ -3131,6 +3505,112 @@ if(moojikForm){moojikForm.addEventListener('submit',e=>{e.preventDefault();const
 document.addEventListener('keydown',event=>{if(event.key==='Escape'&&moojikOverlay&&moojikOverlay.classList.contains('active'))closeMoojik();});
 renderMoojik();
 
+</script>
+
+
+<script>
+/* ===== WORLD 03: unlock only when BOTH counters reach 100 ===== */
+const WORLD3_UNLOCK_KEY='ourLittleWorld3Unlocked';
+let worldReasonIndex=0;
+const worldReasons=[
+'You make ordinary days feel like something worth remembering.','Your smile can change the entire mood of my day.','You make even silence feel comfortable.','You are my favourite notification.','You make me want to become a better person.','You are beautiful in ways you do not even notice.','You make little moments feel enormous.','I can be completely myself with you.','You turn random conversations into memories.','Your happiness matters to me more than you know.',
+'You are my favourite hello and my hardest goodbye.','You make distance feel temporary.','You make me laugh when I least expect it.','You have a way of making everything softer.','You are the person I want to tell every little thing.','You make the future feel exciting.','You are my comfort after a long day.','You make silly things feel special.','You are worth every effort.','You make my world feel more colourful.',
+'I love the way your name looks on my screen.','You make me proud in a hundred little ways.','You are my favourite kind of chaos.','You make me feel lucky without even trying.','You make memories out of the simplest plans.','You are the person I want beside me for the big things.','You make the small things matter.','You are adorable even when you disagree with me.','You make every reunion worth waiting for.','You are one of my favourite parts of every day.',
+'I love learning new things about you.','You make me feel understood.','You make my heart feel at home.','You are stronger than you give yourself credit for.','You make me believe in little forever moments.','You make even boring days better.','You are the person behind so many of my smiles.','You are precious to me in ways words cannot fit.','You make me want to save every photo.','You make every “goodnight” feel meaningful.',
+'I love your little habits.','I love your big dreams.','I love how much personality you have.','I love that we have our own little language.','I love the stories only we understand.','I love making plans with you.','I love remembering how our story began.','I love that there is always more to discover.','I love being silly with you.','I love choosing you, again and again.',
+'You are my favourite person to annoy lovingly.','You make hugs feel like home.','You make kisses feel like punctuation to a happy day.','You remind me that love lives in the details.','You make me want to celebrate your wins.','You deserve gentleness on your hardest days.','You deserve every good thing coming your way.','You make my world feel less ordinary.','You are never just another person to me.','You are a story I never want to rush.',
+'I love the way we collect memories.','I love that we can make each other laugh.','I love our little traditions.','I love the thought of all our future pictures.','I love every version of you.','I love that we keep learning each other.','I love being part of your world.','I love having someone to dream with.','I love that our story is still growing.','I love the way you make “us” feel special.',
+'You make me look forward to tomorrow.','You are worth listening to, always.','You deserve to feel loved without asking.','You deserve reassurance whenever you need it.','You make my favourite memories even better.','You make the world feel a little kinder.','You are my favourite person in a crowded room.','You make distance worth crossing.','You make waiting feel meaningful.','You are the person I want to keep discovering.',
+'I love your laugh.','I love your voice.','I love your eyes.','I love your thoughtful little moments.','I love how you make simple words feel special.','I love every “take care” from you.','I love every random update.','I love every moment we get together.','I love the way we keep writing this story.','I love that I get to call you mine.',
+'If I had to begin again, I would still hope to find you.','If there were a thousand worlds, I would look for you in every one.','You are my favourite part of this little universe.','You are loved more than this list can ever explain.','And after all these reasons, my answer is still you.'
+];
+const worldLetters=[
+'Hey Bangarammm, if you miss me, look at the sky for a second and remember that we are under the same one. I wish I could be right there, stealing a hug and making you smile. Until then, imagine me holding your hand. I love you. ❤️',
+'If today was difficult, take a breath, kanna. You do not have to be okay every second. I am on your side, and one difficult moment will never change how much you mean to me. We can talk, take our time, and figure things out together. 🫂',
+'Close your eyes, get comfy, and imagine one very tight hug from me. Let the day go for now. You have done enough today. Sleep peacefully, my favourite human. I will be cheering for you tomorrow too. 🌙',
+'Consider this your official delivery of one extra-long hug, a forehead kiss, and unlimited cuddles. No expiry date. Redeem whenever you need me. 💗'
+];
+function checkThirdWorldUnlock(){
+ if(localStorage.getItem(WORLD3_UNLOCK_KEY)==='yes') return;
+ if(getLoveCount('kiss')>=100 && getLoveCount('hug')>=100){
+  localStorage.setItem(WORLD3_UNLOCK_KEY,'yes');
+  setTimeout(()=>{
+   const loveDetail=document.getElementById('loveDetailOverlay'); if(loveDetail) loveDetail.classList.remove('active');
+   const milestone=document.getElementById('loveMilestoneOverlay'); if(milestone) milestone.classList.remove('active');
+   const gate=document.getElementById('thirdWorldGate'); gate.classList.add('show'); gate.setAttribute('aria-hidden','false');
+   const door=document.getElementById('secretWorldDoor'); door.classList.add('show');
+   if(typeof playGhostTakeover==='function') playGhostTakeover('WORLD 03 UNLOCKED','100 KISSES // 100 HUGS // ACCESS GRANTED',5000);
+  },900);
+ }
+}
+function enterThirdWorld(){
+ if(localStorage.getItem(WORLD3_UNLOCK_KEY)!=='yes') return;
+ const gate=document.getElementById('thirdWorldGate'); gate.classList.remove('show'); gate.setAttribute('aria-hidden','true');
+ const world=document.getElementById('thirdWorld'); world.classList.add('show'); world.setAttribute('aria-hidden','false');
+ document.body.style.overflow='hidden'; populateWorldMemories();
+}
+function closeThirdWorld(){
+ document.getElementById('thirdWorld').classList.remove('show');
+ document.getElementById('thirdWorld').setAttribute('aria-hidden','true');
+ document.getElementById('thirdWorldGate').classList.remove('show');
+ document.getElementById('thirdWorldGate').setAttribute('aria-hidden','true');
+ document.body.style.overflow='';
+}
+function nextWorldReason(){
+ worldReasonIndex=(worldReasonIndex+1)%worldReasons.length;
+ document.getElementById('worldReason').textContent=worldReasons[worldReasonIndex];
+ document.getElementById('worldReasonCount').textContent='REASON '+String(worldReasonIndex+1).padStart(2,'0')+' / 100';
+}
+function openWorldLetter(i){const n=document.getElementById('worldLetterNote');n.textContent=worldLetters[i];n.classList.add('show');}
+function heartbeatMessage(){const n=document.getElementById('heartbeatNote');n.classList.toggle('show');}
+function populateWorldMemories(){
+ const box=document.getElementById('worldMemoryGallery'); if(box.dataset.ready==='yes') return;
+ const imgs=[...document.querySelectorAll('#main img, main img, .memory-gallery img, .memories img')].filter(x=>x.getAttribute('src') && !x.src.startsWith('data:'));
+ imgs.slice(0,18).forEach(img=>{const copy=document.createElement('img');copy.src=img.src;copy.alt=img.alt||'A little memory';box.appendChild(copy);});
+ if(!box.children.length) document.getElementById('memoryEmptyNote').classList.add('show');
+ box.dataset.ready='yes';
+}
+
+/* The first clue appears unexpectedly in Love Mode and stays for five seconds. */
+function scheduleFirstSecretClue(){
+ if(sessionStorage.getItem('world3_first_clue_seen')==='yes') return;
+ const delay=45000+Math.random()*45000;
+ setTimeout(()=>{
+  if(document.body.classList.contains('horror-theme') || localStorage.getItem(WORLD3_UNLOCK_KEY)==='yes') return;
+  const clue=document.getElementById('secretClueOverlay');
+  clue.classList.add('show');clue.setAttribute('aria-hidden','false');
+  sessionStorage.setItem('world3_first_clue_seen','yes');
+  setTimeout(()=>{clue.classList.remove('show');clue.setAttribute('aria-hidden','true');},5000);
+ },delay);
+}
+
+/* Extra horror-world haunt: occasional corrupted message and brief photo disturbance. */
+function scheduleHauntedWhisper(){
+ if(!document.body.classList.contains('horror-theme')) return;
+ setTimeout(()=>{
+  if(!document.body.classList.contains('horror-theme')) return;
+  const lines=[['SOMEONE IS STILL HERE','DON’T TURN AROUND'],['MEMORY FILE CORRUPTED','YOU WERE NOT ALONE'],['SIGNAL FOUND','SHE CAN HEAR YOU'],['THE HOUSE REMEMBERS','LOOK AGAIN']];
+  const line=lines[Math.floor(Math.random()*lines.length)];
+  if(typeof playGhostTakeover==='function') playGhostTakeover(line[0],line[1],2100);
+  scheduleHauntedWhisper();
+ },24000+Math.random()*26000);
+}
+const oldToggleGhostTheme=window.toggleGhostTheme;
+if(typeof oldToggleGhostTheme==='function'){
+ window.toggleGhostTheme=function(){
+  const wasOn=document.body.classList.contains('horror-theme');
+  oldToggleGhostTheme();
+  if(!wasOn) setTimeout(scheduleHauntedWhisper,3800);
+ };
+}
+const originalEnterWorld=window.enterWorld;
+window.enterWorld=function(){
+ if(typeof originalEnterWorld==='function') originalEnterWorld();
+ scheduleFirstSecretClue();
+};
+window.addEventListener('load',()=>{
+ if(localStorage.getItem(WORLD3_UNLOCK_KEY)==='yes') document.getElementById('secretWorldDoor').classList.add('show');
+});
 </script>
 
 </body>
