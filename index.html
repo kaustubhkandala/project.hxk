@@ -1548,6 +1548,20 @@ nav .nav-links {display:flex; align-items:center; justify-content:flex-end; flex
 @media(max-width:620px){.movie-night-overlay{padding:0}.movie-night-panel{border-radius:0;border-left:0;border-right:0}.movie-night-top{padding:13px 17px}.movie-night-content{padding:22px 16px 32px}.movie-platform-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.movie-platform{min-height:100px;padding:13px}.movie-watchlist-form{grid-template-columns:1fr}.movie-watchlist-add{grid-column:auto;justify-self:stretch}.movie-watch-item{grid-template-columns:minmax(0,1fr) auto}.movie-watch-actions{grid-column:1/-1;justify-content:flex-end}.movie-night-title{font-size:52px}}
 @media(prefers-reduced-motion:reduce){.movie-night-overlay,.movie-night-panel,.movie-platform,.movie-night-close{transition:none}}
 
+
+/* MOOJIK — a little love note for her love of music */
+.moojik-nav{position:relative!important;display:inline-flex!important;align-items:center;gap:8px;padding:10px 17px!important;border:1px solid rgba(255,170,211,.58)!important;border-radius:999px!important;background:linear-gradient(110deg,rgba(255,105,174,.22),rgba(174,105,255,.2))!important;color:#ffe8f4!important;box-shadow:0 0 18px rgba(255,104,177,.2),inset 0 0 15px rgba(255,255,255,.05);font-weight:700!important;letter-spacing:1.3px;text-shadow:0 0 12px rgba(255,158,205,.6);animation:moojikGlow 2.8s ease-in-out infinite}
+.moojik-nav:before{content:'♫';font-size:17px;color:#ffc4e0}.moojik-nav:after{content:'♡';font-size:12px;color:#ffb8d9}.moojik-nav:hover{transform:translateY(-2px) scale(1.035);box-shadow:0 0 28px rgba(255,104,177,.38)}
+@keyframes moojikGlow{0%,100%{box-shadow:0 0 13px rgba(255,104,177,.18),inset 0 0 15px rgba(255,255,255,.04)}50%{box-shadow:0 0 25px rgba(255,104,177,.42),0 0 42px rgba(177,117,255,.16),inset 0 0 18px rgba(255,255,255,.08)}}
+.moojik-overlay{position:fixed;inset:0;z-index:10020;display:none;overflow-y:auto;padding:clamp(12px,3vw,32px);background:radial-gradient(ellipse at 15% 10%,rgba(255,103,175,.22),transparent 42%),radial-gradient(ellipse at 85% 85%,rgba(143,93,205,.2),transparent 44%),rgba(12,7,17,.97);backdrop-filter:blur(18px)}
+.moojik-overlay.active{display:block;animation:moojikFade .35s ease}@keyframes moojikFade{from{opacity:0}to{opacity:1}}
+.moojik-panel{max-width:1050px;min-height:calc(100vh - 2 * clamp(12px,3vw,32px));margin:auto;border:1px solid rgba(255,190,220,.22);border-radius:26px;background:linear-gradient(145deg,rgba(55,27,48,.94),rgba(20,14,31,.96));box-shadow:0 20px 80px rgba(0,0,0,.45);overflow:hidden;color:#ffedf5}
+.moojik-top{display:flex;align-items:center;justify-content:space-between;padding:18px 24px;border-bottom:1px solid rgba(255,210,230,.12)}.moojik-brand{font:600 11px 'DM Sans',sans-serif;letter-spacing:3px;color:#ffc3df}.moojik-close{width:38px;height:38px;border:1px solid rgba(255,190,220,.25);border-radius:50%;background:rgba(255,255,255,.07);color:#fff;font-size:17px;cursor:pointer}
+.moojik-content{max-width:850px;margin:auto;padding:clamp(25px,5vw,55px) clamp(18px,5vw,50px)}.moojik-hero{text-align:center;padding:24px 0 35px}.moojik-kicker{font:600 10px 'DM Sans',sans-serif;letter-spacing:4px;color:#eab6d1}.moojik-title{margin:12px 0;font:600 clamp(58px,10vw,105px)/1 'Fredoka',sans-serif;letter-spacing:-3px;color:#ffe3f0;text-shadow:0 0 30px rgba(255,125,187,.3)}.moojik-subtitle{max-width:520px;margin:14px auto 0;color:#d9b9cb;font:13px/1.9 'DM Sans',sans-serif}.moojik-note{display:inline-flex;align-items:center;gap:8px;margin-top:20px;padding:10px 17px;border:1px solid rgba(255,177,213,.25);border-radius:30px;background:rgba(255,255,255,.05);color:#ffd5e8;font:11px 'DM Sans',sans-serif}
+.moojik-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin:10px 0 38px}.moojik-action{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:14px 22px;border:1px solid rgba(255,190,220,.45);border-radius:30px;background:linear-gradient(110deg,rgba(255,100,170,.28),rgba(153,105,225,.25));color:#fff;text-decoration:none;font:600 11px 'DM Sans',sans-serif;letter-spacing:1px;transition:.2s}.moojik-action:hover{transform:translateY(-2px);box-shadow:0 8px 25px rgba(255,100,170,.2)}
+.moojik-section-title{margin:25px 0 14px;font:500 20px 'Fredoka',sans-serif;color:#ffe0ef}.moojik-addbox{padding:20px;border:1px solid rgba(255,190,220,.2);border-radius:20px;background:rgba(255,255,255,.045)}.moojik-form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}.moojik-form input{min-width:0;padding:13px 15px;border:1px solid rgba(255,190,220,.22);border-radius:12px;background:rgba(10,5,15,.5);color:#fff;font:12px 'DM Sans',sans-serif;outline:none}.moojik-form input::placeholder{color:#b99bad}.moojik-form button{padding:12px 17px;border:1px solid rgba(255,190,220,.45);border-radius:30px;background:rgba(255,130,185,.2);color:#fff;font:600 10px 'DM Sans',sans-serif;letter-spacing:.8px;cursor:pointer}.moojik-playlists{display:grid;gap:13px;margin-top:17px}.moojik-playlist{padding:14px;border:1px solid rgba(255,255,255,.1);border-radius:15px;background:rgba(255,255,255,.04)}.moojik-playlist-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;color:#ffe3f0;font:600 12px 'DM Sans',sans-serif}.moojik-playlist-head button{border:0;background:transparent;color:#e8b5cf;cursor:pointer;font-size:11px}.moojik-playlist iframe{display:block;width:100%;height:152px;border:0;border-radius:12px}.moojik-empty{text-align:center;padding:20px 8px;color:#c9aabb;font:12px/1.8 'DM Sans',sans-serif}.moojik-footer{text-align:center;padding:30px 0 5px;color:#dcbccc;font:italic 12px 'DM Sans',sans-serif}
+@media(max-width:620px){.moojik-overlay{padding:0}.moojik-panel{border-radius:0;border-left:0;border-right:0}.moojik-top{padding:13px 17px}.moojik-form{grid-template-columns:1fr}.moojik-form button{justify-self:stretch}}
+
 </style>
 </head>
 
@@ -1663,6 +1677,7 @@ nav .nav-links {display:flex; align-items:center; justify-content:flex-end; flex
         <a href="#places">PLACES</a>
         <a href="#bucket">BUCKET LIST</a>
         <a href="#letter">LETTER</a>
+        <a class="moojik-nav" href="#" onclick="openMoojik(); return false;" aria-label="Open Moojik music space">MOOJIK</a>
         <a href="#" onclick="openMovieNight(); return false;">MOVIE NIGHT ♡</a>
         <a href="#" onclick="openLoveActions(); return false;">KISS · HUG · PROMISE</a>
     </div>
@@ -1827,6 +1842,23 @@ nav .nav-links {display:flex; align-items:center; justify-content:flex-end; flex
   </div>
 </div>
 
+
+<!-- MOOJIK: a dedicated Spotify corner -->
+<div class="moojik-overlay" id="moojikOverlay" aria-hidden="true" onclick="closeMoojik(event)">
+  <div class="moojik-panel" role="dialog" aria-modal="true" aria-label="Moojik Spotify corner" onclick="event.stopPropagation()">
+    <div class="moojik-top"><div class="moojik-brand">A LITTLE CORNER FOR YOUR SONGS ♡</div><button class="moojik-close" type="button" onclick="closeMoojik()" aria-label="Close Moojik">✕</button></div>
+    <div class="moojik-content">
+      <header class="moojik-hero"><div class="moojik-kicker">SOME FEELINGS SOUND BETTER</div><h1 class="moojik-title">moojik ♡</h1><p class="moojik-subtitle">For the songs you love, the songs that remind us of each other, and every little melody in between.</p><div class="moojik-note">♫ made with love, especially for you ♡</div></header>
+      <div class="moojik-actions"><a class="moojik-action" href="https://open.spotify.com/" target="_blank" rel="noopener noreferrer">♫ OPEN SPOTIFY ↗</a></div>
+      <h2 class="moojik-section-title">Our little playlist shelf ♡</h2>
+      <div class="moojik-addbox"><p style="margin:0 0 14px;color:#d9b9cb;font:12px/1.8 'DM Sans',sans-serif">Paste a Spotify playlist, album, or track link below. It will appear right here so you can play it without leaving this little corner.</p>
+        <form class="moojik-form" id="moojikForm"><input id="moojikUrl" type="url" placeholder="Paste a Spotify link..." autocomplete="off" required><button type="submit">ADD TO OUR SHELF ♡</button></form>
+        <div class="moojik-playlists" id="moojikPlaylists"><div class="moojik-empty">Your favourite songs are waiting to be added. ♡<br>Start with the song that reminds you of each other.</div></div>
+      </div>
+      <div class="moojik-footer">Every song has a feeling. I hope you find us in all of them. ❤️</div>
+    </div>
+  </div>
+</div>
 
 <!-- PHOTO VIEWER -->
 <div id="photoViewer">
@@ -3078,6 +3110,26 @@ function removeMovieItem(index){movieWatchItems.splice(index,1);saveMovieWatchli
 if(movieWatchForm){movieWatchForm.addEventListener('submit',event=>{event.preventDefault();const title=movieWatchTitle.value.trim();if(!title)return;movieWatchItems.unshift({title,platform:movieWatchPlatform.value,watched:false});saveMovieWatchlist();renderMovieWatchlist();movieWatchTitle.value='';movieWatchTitle.focus();});}
 document.addEventListener('keydown',event=>{if(event.key==='Escape'&&movieNightOverlay&&movieNightOverlay.classList.contains('active'))closeMovieNight();});
 renderMovieWatchlist();
+
+
+
+/* MOOJIK — Spotify playlist shelf */
+const moojikOverlay=document.getElementById('moojikOverlay');
+const moojikForm=document.getElementById('moojikForm');
+const moojikUrl=document.getElementById('moojikUrl');
+const moojikPlaylists=document.getElementById('moojikPlaylists');
+const MOOJIK_KEY='ourLittleWorldMoojikLinks_v1';
+let moojikItems=[];
+try{moojikItems=JSON.parse(localStorage.getItem(MOOJIK_KEY)||'[]');if(!Array.isArray(moojikItems))moojikItems=[];}catch(e){moojikItems=[];}
+function openMoojik(){if(!moojikOverlay)return;moojikOverlay.classList.add('active');moojikOverlay.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';renderMoojik();}
+function closeMoojik(event){if(event&&event.target!==moojikOverlay)return;moojikOverlay.classList.remove('active');moojikOverlay.setAttribute('aria-hidden','true');document.body.style.overflow='';}
+function spotifyEmbedUrl(raw){try{const u=new URL(raw);if(!['open.spotify.com','www.open.spotify.com'].includes(u.hostname))return null;const parts=u.pathname.split('/').filter(Boolean);if(parts.length<2||!['playlist','album','track','artist','episode','show'].includes(parts[0]))return null;return 'https://open.spotify.com/embed/'+parts[0]+'/'+encodeURIComponent(parts[1])+'?utm_source=generator';}catch(e){return null;}}
+function saveMoojik(){try{localStorage.setItem(MOOJIK_KEY,JSON.stringify(moojikItems));}catch(e){}}
+function renderMoojik(){if(!moojikPlaylists)return;if(!moojikItems.length){moojikPlaylists.innerHTML='<div class="moojik-empty">Your favourite songs are waiting to be added. ♡<br>Start with the song that reminds you of each other.</div>';return;}moojikPlaylists.innerHTML=moojikItems.map((item,i)=>`<div class="moojik-playlist"><div class="moojik-playlist-head"><span>${escapeMovieText(item.label||'A song for us ♡')}</span><button type="button" onclick="removeMoojik(${i})">REMOVE ×</button></div><iframe src="${item.embed}" title="Spotify player" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" ></iframe></div>`).join('');}
+function removeMoojik(i){moojikItems.splice(i,1);saveMoojik();renderMoojik();}
+if(moojikForm){moojikForm.addEventListener('submit',e=>{e.preventDefault();const raw=moojikUrl.value.trim();const embed=spotifyEmbedUrl(raw);if(!embed){moojikUrl.setCustomValidity('Please paste a Spotify playlist, album, track, artist, or podcast link.');moojikUrl.reportValidity();moojikUrl.setCustomValidity('');return;}moojikItems.unshift({embed,label:'A song for us ♡'});saveMoojik();renderMoojik();moojikUrl.value='';});}
+document.addEventListener('keydown',event=>{if(event.key==='Escape'&&moojikOverlay&&moojikOverlay.classList.contains('active'))closeMoojik();});
+renderMoojik();
 
 </script>
 
