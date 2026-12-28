@@ -1678,17 +1678,17 @@ body.horror-theme .intro-heart{color:#b00024;text-shadow:0 0 24px #b00024}
 #ghostTakeover .ghost-screen-sub{display:block;margin-top:19px;font:500 10px monospace;letter-spacing:.35em;color:#bdaeb8}
 #ghostTakeover:before{content:"";position:absolute;inset:-10%;z-index:2;pointer-events:none;
   background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(255,255,255,.12) 4px,transparent 5px 8px);
-  mix-blend-mode:screen;animation:ghostScan .11s steps(2) infinite}
+  mix-blend-mode:screen;animation:ghostScan .42s steps(2) infinite}
 #ghostTakeover:after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;opacity:.8;
   background:
    linear-gradient(116deg,transparent 0 44%,rgba(245,245,255,.9) 44.12%,transparent 44.35%),
    linear-gradient(64deg,transparent 0 61%,rgba(180,0,35,.9) 61.12%,transparent 61.4%),
    linear-gradient(151deg,transparent 0 28%,rgba(220,225,240,.75) 28.12%,transparent 28.35%),
    linear-gradient(24deg,transparent 0 73%,rgba(255,255,255,.65) 73.12%,transparent 73.3%);
-  animation:ghostShatter .22s steps(2) infinite}
+  animation:ghostShatter .48s steps(2) 2}
 body.ghost-freeze{overflow:hidden!important}
 body.ghost-freeze #main{filter:contrast(1.4) grayscale(.85) brightness(.38);}
-body.ghost-glitching{animation:ghostPageJolt .13s steps(2) infinite;}
+body.ghost-glitching{animation:ghostPageJolt .32s steps(2) 1;}
 body.ghost-glitching #main{filter:contrast(1.35) saturate(.45);}
 body.horror-theme{--pink:#c0002b;--light:#f0dce2;--glass:rgba(65,5,17,.2);--border:rgba(190,0,35,.28)}
 body.horror-theme::after{background:
@@ -1773,52 +1773,13 @@ body.horror-theme .fresh-start-wrap{display:none!important}
 #ghostSurprise img{display:block;width:100%;max-height:210px;object-fit:cover;margin:0 auto 8px;filter:grayscale(.55) contrast(1.2) sepia(.15);border:1px solid rgba(190,25,65,.5)}
 #ghostSurprise .ghost-surprise-big{font-size:38px;line-height:1.2;text-shadow:0 0 18px #c10b42}
 #ghostSurprise .ghost-surprise-caption{font-size:10px;letter-spacing:2px;color:#e7aabb;margin-top:6px}
-#ghostSurprise.glitch{animation:ghostSurpriseGlitch .22s steps(2,end) 2}
-/* MULTI-MEMORY HORROR BURST */
-#ghostSurprise{width:100vw;height:100vh;max-width:none;padding:0;border:0;background:transparent;box-shadow:none;overflow:hidden;display:flex;align-items:center;justify-content:center}
-#ghostSurprise.show{opacity:1}
-#ghostSurprise .ghost-burst{position:absolute;inset:0;pointer-events:none}
-#ghostSurprise .ghost-photo-card{position:absolute;width:clamp(118px,24vw,245px);padding:7px;background:rgba(7,3,7,.96);border:1px solid rgba(235,30,75,.9);box-shadow:0 0 28px rgba(210,0,55,.55);transform:translate(-50%,-50%) rotate(var(--tilt));animation:ghostPhotoJolt .34s steps(2,end) infinite alternate;}
-#ghostSurprise .ghost-photo-card img{display:block;width:100%;height:clamp(110px,22vh,220px);object-fit:cover;filter:grayscale(.55) contrast(1.3) sepia(.2);border:0;margin:0}
-#ghostSurprise .ghost-photo-card span{display:block;font:9px monospace;letter-spacing:1.5px;color:#ff9eb8;padding:6px 2px 1px;text-align:center}
-#ghostSurprise .ghost-burst-caption{position:absolute;left:50%;bottom:8%;transform:translateX(-50%);padding:9px 14px;background:rgba(8,0,5,.9);border:1px solid #b80d3c;color:#ffd8e3;font:clamp(9px,2vw,12px) monospace;letter-spacing:2px;text-align:center;white-space:nowrap;max-width:94vw}
-#ghostSurprise .ghost-stamp{position:absolute;font-size:clamp(27px,5vw,54px);filter:drop-shadow(0 0 14px #ed164e);animation:ghostStamp .5s steps(2,end) infinite alternate}
-#ghostSurprise.glitch{animation:ghostSurpriseGlitch .16s steps(2,end) infinite}
-@keyframes ghostPhotoJolt{from{filter:brightness(.8);margin-left:-4px}to{filter:brightness(1.3);margin-left:4px}}
-@keyframes ghostStamp{from{transform:scale(.85) rotate(-9deg)}to{transform:scale(1.12) rotate(8deg)}}
-@media(max-width:520px){#ghostSurprise .ghost-photo-card{width:clamp(105px,34vw,155px)}#ghostSurprise .ghost-photo-card img{height:clamp(105px,17vh,155px)}}
+#ghostSurprise.glitch{animation:ghostSurpriseGlitch .42s steps(2,end) 1}
 @keyframes ghostSurpriseGlitch{0%{filter:none}25%{filter:hue-rotate(100deg) contrast(2);transform:translate(-52%,-50%) skewX(8deg)}50%{filter:invert(.8);transform:translate(-48%,-50%) skewX(-8deg)}100%{filter:none}}
-
-
-/* THE PRESENCE — five layered psychological-horror encounters */
-#presenceFigure{position:fixed;inset:0;z-index:8790;pointer-events:none;display:none;overflow:hidden;background:radial-gradient(ellipse at center,rgba(0,0,0,.05),rgba(0,0,0,.58));}
-#presenceFigure.show{display:block;animation:presenceFade .5s ease both}
-#presenceFigure .presence-silhouette{position:absolute;left:50%;top:50%;width:clamp(115px,24vw,270px);height:clamp(270px,68vh,650px);transform:translate(-50%,-43%);border-radius:48% 48% 13% 13% / 18% 18% 5% 5%;background:radial-gradient(ellipse at 50% 16%,#080608 0 15%,transparent 16%),linear-gradient(90deg,#020204,#09070a 48%,#010102);filter:blur(1.5px);box-shadow:0 0 65px 25px rgba(0,0,0,.8);animation:presenceSway 3.4s ease-in-out infinite}
-#presenceFigure .presence-eyes{position:absolute;top:19%;left:50%;transform:translateX(-50%);width:44%;display:flex;justify-content:space-between}
-#presenceFigure .presence-eyes i{display:block;width:13px;height:5px;border-radius:50%;background:#d8002d;box-shadow:0 0 10px 4px #a00020,0 0 28px 8px rgba(220,0,35,.8);animation:eyesBlink 4.1s infinite}
-#presenceFigure .presence-warning{position:absolute;left:50%;bottom:12%;transform:translateX(-50%);font:10px monospace;letter-spacing:.28em;color:#f1dce2;text-shadow:0 0 12px #c0002b;text-align:center;width:90%}
-#presenceFigure.near .presence-silhouette{width:clamp(210px,47vw,470px);height:110vh;top:55%;filter:blur(.5px)}
-#presenceFigure.near .presence-eyes i{width:20px;height:7px;box-shadow:0 0 18px 7px #c0002b,0 0 45px 12px rgba(220,0,35,.9)}
-#ghostWhisper{position:fixed;z-index:1000001;left:50%;top:16%;transform:translate(-50%,-12px);width:min(92vw,620px);padding:17px 20px;background:rgba(3,2,5,.96);border:1px solid rgba(190,0,35,.75);color:#f5e6eb;text-align:center;font:clamp(12px,2.5vw,17px) monospace;letter-spacing:.13em;box-shadow:0 0 35px rgba(180,0,35,.32);opacity:0;visibility:hidden;pointer-events:none}
-#ghostWhisper.show{opacity:1;visibility:visible;animation:whisperFlicker .2s steps(2) 4;transform:translate(-50%,0)}
-#corruptMemory{position:fixed;inset:0;z-index:999990;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.94);pointer-events:none;padding:22px}
-#corruptMemory.show{display:flex;animation:memoryFlash .16s steps(2) infinite}
-#corruptMemory img{max-width:min(76vw,570px);max-height:68vh;object-fit:contain;border:2px solid #a00025;box-shadow:0 0 55px #90001f;filter:grayscale(1) contrast(1.7) brightness(.65);animation:memoryTear .18s steps(2) infinite}
-#corruptMemory .corrupt-label{position:absolute;bottom:9%;left:50%;transform:translateX(-50%);font:clamp(10px,2vw,14px) monospace;letter-spacing:.2em;color:#ffdbe3;text-align:center;width:94%;text-shadow:0 0 14px #d00030}
-@keyframes presenceFade{0%{opacity:0}15%,80%{opacity:1}100%{opacity:0}}
-@keyframes presenceSway{0%,100%{transform:translate(-50%,-43%) scale(.97)}50%{transform:translate(-49%,-43%) scale(1.025)}}
-@keyframes eyesBlink{0%,43%,47%,100%{opacity:1}45%,46%{opacity:0}}
-@keyframes whisperFlicker{0%,100%{filter:none}25%{filter:brightness(2) contrast(2)}50%{filter:invert(.8)}75%{filter:blur(1px)}}
-@keyframes memoryFlash{0%,100%{opacity:1}30%{opacity:.72}50%{opacity:.95}70%{opacity:.55}}
-@keyframes memoryTear{0%{transform:translate(0) skewX(0)}25%{transform:translate(7px,-2px) skewX(3deg)}50%{transform:translate(-6px,2px) skewX(-4deg)}75%{transform:translate(3px,0) skewX(2deg)}}
 
 </style>
 </head>
 
 <body>
-<div id="presenceFigure" aria-hidden="true"><div class="presence-silhouette"><div class="presence-eyes"><i></i><i></i></div></div><div class="presence-warning">DON’T LOOK BEHIND YOU</div></div>
-<div id="ghostWhisper" aria-live="polite" aria-hidden="true"></div>
-<div id="corruptMemory" aria-hidden="true"><img alt="A corrupted memory" src=""><div class="corrupt-label">MEMORY FILE DAMAGED // DO NOT RESTORE</div></div>
 
 <div id="ghostTakeover" aria-hidden="true">
   <div class="ghost-screen-copy">
@@ -1951,7 +1912,7 @@ body.horror-theme .fresh-start-wrap{display:none!important}
     <button class="love-music-toggle" id="loveMusicToggle" type="button" aria-pressed="false" onclick="toggleLoveMusic()" aria-label="Turn background music on">
         <span id="loveMusicLabel">LOVE ♡ OFF</span><span class="switch-track" aria-hidden="true"></span>
     </button>
-    <button class="ghost-theme-toggle" id="ghostThemeToggle" type="button" aria-pressed="false" onclick="toggleGhostTheme()" aria-label="Turn ghost theme on">
+    <button class="ghost-theme-toggle" id="ghostThemeToggle" type="button" style="display:none" aria-pressed="false" onclick="toggleGhostTheme()" aria-label="Turn ghost theme on">
         <span id="ghostThemeLabel">👻 GHOST MODE OFF</span><span class="ghost-switch-track" aria-hidden="true"><span>☠</span></span>
     </button>
     <div class="nav-links">
@@ -2334,6 +2295,7 @@ body.horror-theme .fresh-start-wrap{display:none!important}
 <audio id="music" loop preload="none">
     <source src="dreamy-guitar.mp3.mp3" type="audio/mpeg">
 </audio>
+<audio id="ghostMusic" loop preload="none"><source src="ghost.mp3" type="audio/mpeg"></audio>
 <script>
 function toggleLoveMusic() {
     const audio = document.getElementById('music');
@@ -2379,34 +2341,16 @@ let ghostGain = null;
 
 function startGhostAmbience(){
     const voice=document.getElementById('voiceNoteAudio');
+    const ghostAudio=document.getElementById('ghostMusic');
     if(voice && !voice.paused) return;
-    const AudioCtx=window.AudioContext||window.webkitAudioContext;
-    if(!AudioCtx) return;
-    try{
-        ghostAudioContext=ghostAudioContext||new AudioCtx();
-        if(ghostAudioContext.state==='suspended') ghostAudioContext.resume();
-        ghostGain=ghostAudioContext.createGain();
-        ghostGain.gain.setValueAtTime(0.0001,ghostAudioContext.currentTime);
-        ghostGain.gain.exponentialRampToValueAtTime(0.045,ghostAudioContext.currentTime+2);
-        ghostGain.connect(ghostAudioContext.destination);
-        [[48,0.0],[50.8,0.17],[72,0.31]].forEach(([freq,detune])=>{
-            const osc=ghostAudioContext.createOscillator();
-            const wobble=ghostAudioContext.createOscillator();
-            const wobbleGain=ghostAudioContext.createGain();
-            osc.type='sine';osc.frequency.value=freq;osc.detune.value=detune*100;
-            wobble.type='sine';wobble.frequency.value=0.12+detune;wobbleGain.gain.value=1.8;
-            wobble.connect(wobbleGain);wobbleGain.connect(osc.detune);
-            osc.connect(ghostGain);osc.start();wobble.start();ghostOscillators.push(osc,wobble);
-        });
-    }catch(e){console.warn('Ghost ambience could not start:',e);}
+    if(!ghostAudio) return;
+    ghostAudio.volume=0.32;
+    ghostAudio.play().catch(()=>{});
 }
 
 function stopGhostAmbience(){
-    if(ghostGain && ghostAudioContext){
-        try{ghostGain.gain.cancelScheduledValues(ghostAudioContext.currentTime);ghostGain.gain.setTargetAtTime(0.0001,ghostAudioContext.currentTime,0.35);}catch(e){}
-    }
-    ghostOscillators.forEach(osc=>{try{osc.stop(ghostAudioContext.currentTime+1.2);}catch(e){}});
-    ghostOscillators=[];ghostGain=null;
+    const ghostAudio=document.getElementById('ghostMusic');
+    if(ghostAudio){ghostAudio.pause();ghostAudio.currentTime=0;}
 }
 
 let ghostGlitchTimer = null;
@@ -2427,7 +2371,7 @@ function playGhostTakeover(title, subtitle, duration){
         overlay.setAttribute('aria-hidden','true');
         document.body.classList.remove('ghost-freeze','ghost-glitching');
         resolve();
-    },duration || 3000));
+    },duration || 1800));
 }
 
 function scheduleGhostGlitch(){
@@ -2436,9 +2380,9 @@ function scheduleGhostGlitch(){
     ghostGlitchTimer=setTimeout(()=>{
         if(!ghostThemeOn) return;
         document.body.classList.add('ghost-glitching');
-        setTimeout(()=>document.body.classList.remove('ghost-glitching'),260);
+        setTimeout(()=>document.body.classList.remove('ghost-glitching'),420);
         scheduleGhostGlitch();
-    },6500+Math.random()*11500);
+    },12500+Math.random()*16000);
 }
 
 function initGhostNavigationGlitches(){
@@ -2481,11 +2425,12 @@ function toggleGhostTheme(){
         loveMusicWasPlayingBeforeGhost=!loveAudio.paused;
         loveAudio.pause();
         setLoveMusicToggle(false);
+        const ghostTrack=document.getElementById('ghostMusic'); if(ghostTrack){ghostTrack.currentTime=0;}
         if(voice && !voice.paused) voice.pause();
         label.textContent='👻 GHOST MODE LOADING...';
         button.setAttribute('aria-pressed','true');
         button.setAttribute('aria-label','Turn ghost theme off');
-        playGhostTakeover('SYSTEM BREACHED','LOVE MODE HAS BEEN OVERRIDDEN',3000).then(()=>{
+        playGhostTakeover('SYSTEM BREACHED','LOVE MODE HAS BEEN OVERRIDDEN',1700).then(()=>{
             body.classList.add('horror-theme');
             label.textContent='👻 GHOST MODE ON ☠';
             startGhostAmbience();
@@ -3732,23 +3677,21 @@ function ghostRandomPhoto(){
 function triggerGhostSurprise(){
  if(!document.body.classList.contains('horror-theme')) return;
  const el=ensureGhostSurprise();
- const imgs=[...document.querySelectorAll('.memory-card img,.gallery img,#babyPhoto,#worldMemoryGallery img')]
-  .filter(img=>img.getAttribute('src'));
- const shuffled=imgs.sort(()=>Math.random()-.5);
- const count=imgs.length?Math.min(5,Math.max(3,shuffled.length)):0;
- let cards='';
- for(let i=0;i<count;i++){
-  const src=shuffled[i%shuffled.length].getAttribute('src');
-  const positions=[{x:18,y:28},{x:50,y:22},{x:81,y:31},{x:31,y:66},{x:69,y:68}];
-  const pos=positions[i];
-  cards+='<div class="ghost-photo-card" style="left:'+pos.x+'%;top:'+pos.y+'%;--tilt:'+((Math.random()*16)-8)+'deg;z-index:'+(10+i)+'"><img alt="A recovered memory" src="'+String(src).replace(/"/g,'&quot;')+'"><span>MEMORY_'+String(i+1).padStart(2,'0')+' // RECOVERED</span></div>';
- }
- const stamps=Math.random()<.5?'<div class="ghost-stamp" style="left:8%;top:48%">💋</div><div class="ghost-stamp" style="right:8%;top:54%">🫂</div>':'';
- el.innerHTML='<div class="ghost-burst">'+cards+stamps+'<div class="ghost-burst-caption">SIGNAL CORRUPTED // THESE MEMORIES WERE NOT SUPPOSED TO RETURN</div></div>';
+ const type=Math.floor(Math.random()*3);
  el.classList.remove('show','glitch');
- requestAnimationFrame(()=>{el.classList.add('show','glitch');});
+ if(type===0){
+  const src=ghostRandomPhoto();
+  el.innerHTML='<img alt="A memory appeared" src="'+String(src).replace(/"/g,'&quot;')+'"><div class="ghost-surprise-caption">MEMORY RECOVERED // WHY IS THIS HERE?</div>';
+ }else if(type===1){
+  el.innerHTML='<div class="ghost-surprise-big">💋</div><div class="ghost-surprise-caption">A KISS WAS LEFT FOR YOU</div>';
+ }else{
+  el.innerHTML='<div class="ghost-surprise-big">🫂</div><div class="ghost-surprise-caption">SOMEONE IS TRYING TO HOLD YOU</div>';
+ }
+ const x=18+Math.random()*64,y=20+Math.random()*58;
+ el.style.left=x+'%';el.style.top=y+'%';
+ requestAnimationFrame(()=>{el.classList.add('show');el.classList.add('glitch');});
  clearTimeout(ghostSurpriseHide);
- ghostSurpriseHide=setTimeout(()=>{el.classList.remove('show','glitch');el.innerHTML='';},3400+Math.random()*600);
+ ghostSurpriseHide=setTimeout(()=>{el.classList.remove('show','glitch');},950+Math.random()*450);
 }
 function scheduleGhostSurprise(){
  clearTimeout(ghostSurpriseTimer);
@@ -3756,13 +3699,13 @@ function scheduleGhostSurprise(){
  ghostSurpriseTimer=setTimeout(()=>{
   if(document.body.classList.contains('horror-theme')) triggerGhostSurprise();
   scheduleGhostSurprise();
- },3200+Math.random()*3800);
+ },4200+Math.random()*5200);
 }
 let ghostScrollSurpriseLast=0;
 window.addEventListener('scroll',()=>{
  if(!document.body.classList.contains('horror-theme')) return;
  const now=Date.now();
- if(now-ghostScrollSurpriseLast>1450&&Math.random()<.58){
+ if(now-ghostScrollSurpriseLast>2100&&Math.random()<.42){
   ghostScrollSurpriseLast=now;
   triggerGhostSurprise();
  }
@@ -3771,76 +3714,9 @@ const previousGhostToggleForSurprises=window.toggleGhostTheme;
 window.toggleGhostTheme=function(){
  const wasGhost=document.body.classList.contains('horror-theme');
  previousGhostToggleForSurprises();
- if(!wasGhost) setTimeout(()=>{scheduleGhostSurprise();startHorrorEncounters();},3200);
- else {clearTimeout(ghostSurpriseTimer);stopHorrorEncounters();const pop=document.getElementById('ghostSurprise');if(pop)pop.classList.remove('show');}
+ if(!wasGhost) setTimeout(scheduleGhostSurprise,3200);
+ else {clearTimeout(ghostSurpriseTimer);const pop=document.getElementById('ghostSurprise');if(pop)pop.classList.remove('show');}
 };
-
-/* ALL FIVE HORROR ENCOUNTERS: watcher, unknown messages, approaching figure,
-   corrupted photo memory, and fake system takeover. Only runs in Ghost Mode. */
-let horrorEncounterTimer=null, horrorFigureTimer=null, horrorFigureLevel=0;
-let horrorWhisperTimer=null, horrorCorruptTimer=null;
-function horrorIsOn(){return document.body.classList.contains('horror-theme');}
-function horrorPickPhoto(){
- const all=[...document.querySelectorAll('.memory-card img,.gallery img,#babyPhoto,#worldMemoryGallery img')].filter(im=>im.getAttribute('src'));
- if(!all.length)return null;
- return all[Math.floor(Math.random()*all.length)].getAttribute('src');
-}
-function showUnknownMessage(){
- if(!horrorIsOn())return;
- const box=document.getElementById('ghostWhisper');
- const lines=['WHY ARE YOU STILL HERE?','HE DIDN’T TELL YOU EVERYTHING.','DON’T TURN AROUND.','I CAN SEE YOU SCROLLING.','THIS MEMORY IS NOT YOURS.','YOU WERE NOT ALONE IN THAT PHOTO.','STOP LOOKING FOR ME.','I KNOW WHICH PAGE YOU OPENED.'];
- box.textContent=lines[Math.floor(Math.random()*lines.length)];
- box.classList.add('show');box.setAttribute('aria-hidden','false');
- clearTimeout(horrorWhisperTimer);horrorWhisperTimer=setTimeout(()=>{box.classList.remove('show');box.setAttribute('aria-hidden','true');},2600+Math.random()*900);
-}
-function showThePresence(){
- if(!horrorIsOn())return;
- const figure=document.getElementById('presenceFigure');
- horrorFigureLevel=Math.min(3,horrorFigureLevel+1);
- figure.classList.toggle('near',horrorFigureLevel>=3);
- const warning=figure.querySelector('.presence-warning');
- warning.textContent=horrorFigureLevel>=3?'IT IS RIGHT BEHIND YOU.':horrorFigureLevel===2?'IT MOVED CLOSER.':'DON’T LOOK BEHIND YOU.';
- figure.classList.add('show');
- setTimeout(()=>{figure.classList.remove('show');},horrorFigureLevel>=3?2500:1700);
-}
-function corruptOneMemory(){
- if(!horrorIsOn())return;
- const src=horrorPickPhoto();if(!src)return;
- const layer=document.getElementById('corruptMemory');
- layer.querySelector('img').src=src;
- layer.classList.add('show');layer.setAttribute('aria-hidden','false');
- setTimeout(()=>{layer.classList.remove('show');layer.setAttribute('aria-hidden','true');},3500);
-}
-function fakeSystemTakeover(){
- if(!horrorIsOn())return;
- const titles=[['WORLD BREACH DETECTED','UNKNOWN USER IS ACCESSING YOUR MEMORIES'],['CAMERA SIGNAL FOUND','SOMETHING IS STANDING BEHIND YOU'],['MEMORY RESTORE FAILED','THE FIGURE WAS IN THE ORIGINAL PHOTO'],['SYSTEM WARNING','YOU SHOULD NOT HAVE OPENED THIS WORLD']];
- const chosen=titles[Math.floor(Math.random()*titles.length)];
- if(typeof playGhostTakeover==='function')playGhostTakeover(chosen[0],chosen[1],4200+Math.random()*900);
-}
-function scheduleHorrorEncounter(){
- clearTimeout(horrorEncounterTimer);if(!horrorIsOn())return;
- horrorEncounterTimer=setTimeout(()=>{
-  if(!horrorIsOn())return;
-  const roll=Math.random();
-  if(roll<.25)showUnknownMessage();
-  else if(roll<.48)showThePresence();
-  else if(roll<.70)corruptOneMemory();
-  else if(roll<.88)fakeSystemTakeover();
-  else {showUnknownMessage();setTimeout(showThePresence,1100);}
-  scheduleHorrorEncounter();
- },10500+Math.random()*9500);
-}
-function startHorrorEncounters(){
- if(!horrorIsOn())return;
- horrorFigureLevel=0;
- clearTimeout(horrorEncounterTimer);
- setTimeout(()=>{if(horrorIsOn())showThePresence();},6500);
- scheduleHorrorEncounter();
-}
-function stopHorrorEncounters(){
- clearTimeout(horrorEncounterTimer);clearTimeout(horrorWhisperTimer);
- ['presenceFigure','ghostWhisper','corruptMemory'].forEach(id=>{const el=document.getElementById(id);if(el){el.classList.remove('show');el.setAttribute('aria-hidden','true');}});
-}
 </script>
 
 <script>
@@ -3865,6 +3741,58 @@ function resetOurLittleWorld(){
   });
   window.location.reload();
 }
+</script>
+
+
+<style>
+#batEntryCurtain{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;flex-direction:column;background:radial-gradient(ellipse at center,#26000b 0%,#090006 72%);color:#f2dce2;opacity:0;visibility:hidden;transition:opacity .45s ease;pointer-events:none;text-align:center;padding:24px}
+#batEntryCurtain.active{opacity:1;visibility:visible}
+#batEntryCurtain .bat-title{font:600 clamp(20px,4vw,34px) Georgia,serif;letter-spacing:.18em;text-shadow:0 0 18px #c0002b}
+#batEntryCurtain .bat-sub{font:10px monospace;letter-spacing:.22em;margin-top:16px;opacity:.72}
+#batEntryCurtain .flying-bat{position:absolute;font-size:clamp(22px,4vw,42px);filter:drop-shadow(0 0 12px #d00032);animation:batFly 2.7s ease-in-out both}
+@keyframes batFly{0%{transform:translate(-12vw,20vh) scale(.5) rotate(-12deg);opacity:0}18%{opacity:.9}100%{transform:translate(115vw,-18vh) scale(1.2) rotate(12deg);opacity:0}}
+body.ghost-opening #main{filter:brightness(.72)}
+</style>
+<div id="batEntryCurtain" aria-hidden="true"><div class="bat-title">WELCOME TO THE OTHER SIDE</div><div class="bat-sub">LOVE IS NOT THE ONLY THING THAT LIVES HERE</div></div>
+<script>
+(function(){
+ const curtain=document.getElementById('batEntryCurtain');
+ const ghostButton=document.getElementById('ghostThemeToggle');
+ let openingPlayed=false;
+ function showRedBatEntry(){
+  return new Promise(resolve=>{
+   if(!curtain){resolve();return;}
+   curtain.classList.add('active');curtain.setAttribute('aria-hidden','false');
+   for(let i=0;i<18;i++){
+    const bat=document.createElement('span');bat.className='flying-bat';bat.textContent='🦇';
+    bat.style.top=(Math.random()*100)+'%';bat.style.left=(-15-Math.random()*30)+'%';
+    bat.style.animationDelay=(Math.random()*.75)+'s';curtain.appendChild(bat);
+    setTimeout(()=>bat.remove(),3600);
+   }
+   setTimeout(()=>{curtain.classList.remove('active');curtain.setAttribute('aria-hidden','true');curtain.querySelectorAll('.flying-bat').forEach(x=>x.remove());resolve();},2900);
+  });
+ }
+ const previousEnter=window.enterWorld;
+ window.enterWorld=function(){
+  if(typeof previousEnter==='function') previousEnter();
+  if(openingPlayed)return;
+  openingPlayed=true;
+  document.body.classList.add('ghost-opening');
+  showRedBatEntry().then(()=>{
+   document.body.classList.remove('ghost-opening');
+   if(!document.body.classList.contains('horror-theme')) window.toggleGhostTheme();
+   // One automatic return only. The button becomes available after the first two-minute experience.
+   setTimeout(()=>{
+    if(document.body.classList.contains('horror-theme')) window.toggleGhostTheme();
+    if(ghostButton) ghostButton.style.display='';
+   },120000);
+  });
+ };
+ // If a user reloads after already entering, the control remains available as usual.
+ if(sessionStorage.getItem('ourLittleWorldEntered')==='yes' && ghostButton) ghostButton.style.display='';
+ const markEntered=window.enterWorld;
+ window.enterWorld=function(){sessionStorage.setItem('ourLittleWorldEntered','yes');markEntered();};
+})();
 </script>
 
 </body>
