@@ -1789,10 +1789,36 @@ body.horror-theme .fresh-start-wrap{display:none!important}
 @media(max-width:520px){#ghostSurprise .ghost-photo-card{width:clamp(105px,34vw,155px)}#ghostSurprise .ghost-photo-card img{height:clamp(105px,17vh,155px)}}
 @keyframes ghostSurpriseGlitch{0%{filter:none}25%{filter:hue-rotate(100deg) contrast(2);transform:translate(-52%,-50%) skewX(8deg)}50%{filter:invert(.8);transform:translate(-48%,-50%) skewX(-8deg)}100%{filter:none}}
 
+
+/* THE PRESENCE — five layered psychological-horror encounters */
+#presenceFigure{position:fixed;inset:0;z-index:8790;pointer-events:none;display:none;overflow:hidden;background:radial-gradient(ellipse at center,rgba(0,0,0,.05),rgba(0,0,0,.58));}
+#presenceFigure.show{display:block;animation:presenceFade .5s ease both}
+#presenceFigure .presence-silhouette{position:absolute;left:50%;top:50%;width:clamp(115px,24vw,270px);height:clamp(270px,68vh,650px);transform:translate(-50%,-43%);border-radius:48% 48% 13% 13% / 18% 18% 5% 5%;background:radial-gradient(ellipse at 50% 16%,#080608 0 15%,transparent 16%),linear-gradient(90deg,#020204,#09070a 48%,#010102);filter:blur(1.5px);box-shadow:0 0 65px 25px rgba(0,0,0,.8);animation:presenceSway 3.4s ease-in-out infinite}
+#presenceFigure .presence-eyes{position:absolute;top:19%;left:50%;transform:translateX(-50%);width:44%;display:flex;justify-content:space-between}
+#presenceFigure .presence-eyes i{display:block;width:13px;height:5px;border-radius:50%;background:#d8002d;box-shadow:0 0 10px 4px #a00020,0 0 28px 8px rgba(220,0,35,.8);animation:eyesBlink 4.1s infinite}
+#presenceFigure .presence-warning{position:absolute;left:50%;bottom:12%;transform:translateX(-50%);font:10px monospace;letter-spacing:.28em;color:#f1dce2;text-shadow:0 0 12px #c0002b;text-align:center;width:90%}
+#presenceFigure.near .presence-silhouette{width:clamp(210px,47vw,470px);height:110vh;top:55%;filter:blur(.5px)}
+#presenceFigure.near .presence-eyes i{width:20px;height:7px;box-shadow:0 0 18px 7px #c0002b,0 0 45px 12px rgba(220,0,35,.9)}
+#ghostWhisper{position:fixed;z-index:1000001;left:50%;top:16%;transform:translate(-50%,-12px);width:min(92vw,620px);padding:17px 20px;background:rgba(3,2,5,.96);border:1px solid rgba(190,0,35,.75);color:#f5e6eb;text-align:center;font:clamp(12px,2.5vw,17px) monospace;letter-spacing:.13em;box-shadow:0 0 35px rgba(180,0,35,.32);opacity:0;visibility:hidden;pointer-events:none}
+#ghostWhisper.show{opacity:1;visibility:visible;animation:whisperFlicker .2s steps(2) 4;transform:translate(-50%,0)}
+#corruptMemory{position:fixed;inset:0;z-index:999990;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.94);pointer-events:none;padding:22px}
+#corruptMemory.show{display:flex;animation:memoryFlash .16s steps(2) infinite}
+#corruptMemory img{max-width:min(76vw,570px);max-height:68vh;object-fit:contain;border:2px solid #a00025;box-shadow:0 0 55px #90001f;filter:grayscale(1) contrast(1.7) brightness(.65);animation:memoryTear .18s steps(2) infinite}
+#corruptMemory .corrupt-label{position:absolute;bottom:9%;left:50%;transform:translateX(-50%);font:clamp(10px,2vw,14px) monospace;letter-spacing:.2em;color:#ffdbe3;text-align:center;width:94%;text-shadow:0 0 14px #d00030}
+@keyframes presenceFade{0%{opacity:0}15%,80%{opacity:1}100%{opacity:0}}
+@keyframes presenceSway{0%,100%{transform:translate(-50%,-43%) scale(.97)}50%{transform:translate(-49%,-43%) scale(1.025)}}
+@keyframes eyesBlink{0%,43%,47%,100%{opacity:1}45%,46%{opacity:0}}
+@keyframes whisperFlicker{0%,100%{filter:none}25%{filter:brightness(2) contrast(2)}50%{filter:invert(.8)}75%{filter:blur(1px)}}
+@keyframes memoryFlash{0%,100%{opacity:1}30%{opacity:.72}50%{opacity:.95}70%{opacity:.55}}
+@keyframes memoryTear{0%{transform:translate(0) skewX(0)}25%{transform:translate(7px,-2px) skewX(3deg)}50%{transform:translate(-6px,2px) skewX(-4deg)}75%{transform:translate(3px,0) skewX(2deg)}}
+
 </style>
 </head>
 
 <body>
+<div id="presenceFigure" aria-hidden="true"><div class="presence-silhouette"><div class="presence-eyes"><i></i><i></i></div></div><div class="presence-warning">DON’T LOOK BEHIND YOU</div></div>
+<div id="ghostWhisper" aria-live="polite" aria-hidden="true"></div>
+<div id="corruptMemory" aria-hidden="true"><img alt="A corrupted memory" src=""><div class="corrupt-label">MEMORY FILE DAMAGED // DO NOT RESTORE</div></div>
 
 <div id="ghostTakeover" aria-hidden="true">
   <div class="ghost-screen-copy">
@@ -3722,7 +3748,7 @@ function triggerGhostSurprise(){
  el.classList.remove('show','glitch');
  requestAnimationFrame(()=>{el.classList.add('show','glitch');});
  clearTimeout(ghostSurpriseHide);
- ghostSurpriseHide=setTimeout(()=>{el.classList.remove('show','glitch');el.innerHTML='';},4800+Math.random()*1700);
+ ghostSurpriseHide=setTimeout(()=>{el.classList.remove('show','glitch');el.innerHTML='';},3400+Math.random()*600);
 }
 function scheduleGhostSurprise(){
  clearTimeout(ghostSurpriseTimer);
@@ -3745,9 +3771,76 @@ const previousGhostToggleForSurprises=window.toggleGhostTheme;
 window.toggleGhostTheme=function(){
  const wasGhost=document.body.classList.contains('horror-theme');
  previousGhostToggleForSurprises();
- if(!wasGhost) setTimeout(scheduleGhostSurprise,3200);
- else {clearTimeout(ghostSurpriseTimer);const pop=document.getElementById('ghostSurprise');if(pop)pop.classList.remove('show');}
+ if(!wasGhost) setTimeout(()=>{scheduleGhostSurprise();startHorrorEncounters();},3200);
+ else {clearTimeout(ghostSurpriseTimer);stopHorrorEncounters();const pop=document.getElementById('ghostSurprise');if(pop)pop.classList.remove('show');}
 };
+
+/* ALL FIVE HORROR ENCOUNTERS: watcher, unknown messages, approaching figure,
+   corrupted photo memory, and fake system takeover. Only runs in Ghost Mode. */
+let horrorEncounterTimer=null, horrorFigureTimer=null, horrorFigureLevel=0;
+let horrorWhisperTimer=null, horrorCorruptTimer=null;
+function horrorIsOn(){return document.body.classList.contains('horror-theme');}
+function horrorPickPhoto(){
+ const all=[...document.querySelectorAll('.memory-card img,.gallery img,#babyPhoto,#worldMemoryGallery img')].filter(im=>im.getAttribute('src'));
+ if(!all.length)return null;
+ return all[Math.floor(Math.random()*all.length)].getAttribute('src');
+}
+function showUnknownMessage(){
+ if(!horrorIsOn())return;
+ const box=document.getElementById('ghostWhisper');
+ const lines=['WHY ARE YOU STILL HERE?','HE DIDN’T TELL YOU EVERYTHING.','DON’T TURN AROUND.','I CAN SEE YOU SCROLLING.','THIS MEMORY IS NOT YOURS.','YOU WERE NOT ALONE IN THAT PHOTO.','STOP LOOKING FOR ME.','I KNOW WHICH PAGE YOU OPENED.'];
+ box.textContent=lines[Math.floor(Math.random()*lines.length)];
+ box.classList.add('show');box.setAttribute('aria-hidden','false');
+ clearTimeout(horrorWhisperTimer);horrorWhisperTimer=setTimeout(()=>{box.classList.remove('show');box.setAttribute('aria-hidden','true');},2600+Math.random()*900);
+}
+function showThePresence(){
+ if(!horrorIsOn())return;
+ const figure=document.getElementById('presenceFigure');
+ horrorFigureLevel=Math.min(3,horrorFigureLevel+1);
+ figure.classList.toggle('near',horrorFigureLevel>=3);
+ const warning=figure.querySelector('.presence-warning');
+ warning.textContent=horrorFigureLevel>=3?'IT IS RIGHT BEHIND YOU.':horrorFigureLevel===2?'IT MOVED CLOSER.':'DON’T LOOK BEHIND YOU.';
+ figure.classList.add('show');
+ setTimeout(()=>{figure.classList.remove('show');},horrorFigureLevel>=3?2500:1700);
+}
+function corruptOneMemory(){
+ if(!horrorIsOn())return;
+ const src=horrorPickPhoto();if(!src)return;
+ const layer=document.getElementById('corruptMemory');
+ layer.querySelector('img').src=src;
+ layer.classList.add('show');layer.setAttribute('aria-hidden','false');
+ setTimeout(()=>{layer.classList.remove('show');layer.setAttribute('aria-hidden','true');},3500);
+}
+function fakeSystemTakeover(){
+ if(!horrorIsOn())return;
+ const titles=[['WORLD BREACH DETECTED','UNKNOWN USER IS ACCESSING YOUR MEMORIES'],['CAMERA SIGNAL FOUND','SOMETHING IS STANDING BEHIND YOU'],['MEMORY RESTORE FAILED','THE FIGURE WAS IN THE ORIGINAL PHOTO'],['SYSTEM WARNING','YOU SHOULD NOT HAVE OPENED THIS WORLD']];
+ const chosen=titles[Math.floor(Math.random()*titles.length)];
+ if(typeof playGhostTakeover==='function')playGhostTakeover(chosen[0],chosen[1],4200+Math.random()*900);
+}
+function scheduleHorrorEncounter(){
+ clearTimeout(horrorEncounterTimer);if(!horrorIsOn())return;
+ horrorEncounterTimer=setTimeout(()=>{
+  if(!horrorIsOn())return;
+  const roll=Math.random();
+  if(roll<.25)showUnknownMessage();
+  else if(roll<.48)showThePresence();
+  else if(roll<.70)corruptOneMemory();
+  else if(roll<.88)fakeSystemTakeover();
+  else {showUnknownMessage();setTimeout(showThePresence,1100);}
+  scheduleHorrorEncounter();
+ },10500+Math.random()*9500);
+}
+function startHorrorEncounters(){
+ if(!horrorIsOn())return;
+ horrorFigureLevel=0;
+ clearTimeout(horrorEncounterTimer);
+ setTimeout(()=>{if(horrorIsOn())showThePresence();},6500);
+ scheduleHorrorEncounter();
+}
+function stopHorrorEncounters(){
+ clearTimeout(horrorEncounterTimer);clearTimeout(horrorWhisperTimer);
+ ['presenceFigure','ghostWhisper','corruptMemory'].forEach(id=>{const el=document.getElementById(id);if(el){el.classList.remove('show');el.setAttribute('aria-hidden','true');}});
+}
 </script>
 
 <script>
