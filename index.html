@@ -2279,6 +2279,12 @@ body.horror-theme .memory-card img,body.horror-theme .gallery img{animation:haun
     <div style="font-size:25px;margin-top:15px">♡ ♥ ♡</div>
 </footer>
 
+<!-- ONE COMPLETE FRESH-START BUTTON -->
+<div class="fresh-start-wrap" style="text-align:center;padding:0 20px 55px;margin-top:-12px;">
+    <button type="button" onclick="resetOurLittleWorld()" style="border:1px solid rgba(255,170,195,.55);background:rgba(80,10,35,.16);color:inherit;border-radius:999px;padding:12px 22px;font:inherit;font-size:11px;letter-spacing:2px;cursor:pointer;box-shadow:0 0 22px rgba(255,90,145,.12);transition:transform .25s,background .25s;">↻ START OUR STORY AGAIN</button>
+    <div style="font-size:9px;letter-spacing:1.5px;opacity:.52;margin-top:10px;">A BRAND NEW LITTLE BEGINNING ♡</div>
+</div>
+
 </div>
 
 <!-- BACKGROUND MUSIC -->
@@ -3723,6 +3729,30 @@ window.toggleGhostTheme=function(){
  if(!wasGhost) setTimeout(scheduleGhostSurprise,3200);
  else {clearTimeout(ghostSurpriseTimer);const pop=document.getElementById('ghostSurprise');if(pop)pop.classList.remove('show');}
 };
+</script>
+
+<script>
+/* A full, site-specific reset. Photos, letters, audio files and page content are never deleted. */
+function resetOurLittleWorld(){
+  const sure=window.confirm('Start our little world from the beginning?\n\nThis resets kisses, hugs, bucket-list progress, saved watchlist and playlist links, and locks World 03 again. Your photos, letters, music files and website content will stay safe.');
+  if(!sure) return;
+  const keys=[
+    'ourLove_kiss',
+    'ourLove_hug',
+    'ourLittleBucketList',
+    'ourLittleWorldMovieWatchlist_v1',
+    'ourLittleWorldMoojikLinks_v1',
+    'ourLittleWorld3Unlocked'
+  ];
+  keys.forEach(key=>{try{localStorage.removeItem(key);}catch(e){}});
+  try{sessionStorage.removeItem('world3_first_clue_seen');}catch(e){}
+  // Clear any temporary mode state and return to the very first screen.
+  document.body.classList.remove('horror-theme');
+  document.querySelectorAll('.active,.show').forEach(el=>{
+    if(el.id==='thirdWorld'||el.id==='thirdWorldGate'||el.id==='secretClueOverlay'||el.id==='loveDetailOverlay'||el.id==='loveMilestoneOverlay'||el.id==='ghostSurprise') el.classList.remove('active','show');
+  });
+  window.location.reload();
+}
 </script>
 
 </body>
