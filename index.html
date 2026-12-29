@@ -3842,5 +3842,132 @@ function showGhostFinale(){
 }
 </script>
 
+
+<style id="baitikochi-lyric-popups-style">
+#baitikochiLyricPopups{
+  position:fixed;left:clamp(12px,2.2vw,34px);top:50%;transform:translateY(-50%);
+  z-index:9998;width:min(360px,34vw);pointer-events:none;
+  display:flex;flex-direction:column;align-items:flex-start;
+}
+#baitikochiLyricPopups .lyric-pop{
+  display:flex;align-items:center;gap:15px;max-width:100%;
+  padding:13px 20px 13px 14px;border:1px solid rgba(255,255,255,.48);
+  border-radius:22px;background:linear-gradient(115deg,rgba(255,248,251,.94),rgba(255,226,238,.84));
+  box-shadow:0 12px 38px rgba(115,37,72,.2),0 0 24px rgba(255,190,215,.28);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  opacity:0;transform:translateX(-34px) scale(.9);
+  transition:opacity .32s ease,transform .42s cubic-bezier(.2,.8,.2,1);
+}
+#baitikochiLyricPopups.visible .lyric-pop{opacity:1;transform:translateX(0) scale(1)}
+#baitikochiLyricPopups .lyric-emoji{
+  flex:0 0 auto;font-size:clamp(48px,6vw,76px);line-height:1;
+  filter:drop-shadow(0 5px 8px rgba(118,42,78,.18));
+}
+#baitikochiLyricPopups .lyric-words{
+  color:#71324f;font:700 clamp(17px,1.7vw,23px)/1.2 Georgia,serif;
+  letter-spacing:.02em;text-shadow:0 1px 0 rgba(255,255,255,.8);
+  overflow-wrap:anywhere;
+}
+@media(max-width:700px){
+  #baitikochiLyricPopups{left:10px;top:auto;bottom:18%;transform:none;width:min(260px,68vw)}
+  #baitikochiLyricPopups .lyric-pop{gap:10px;padding:10px 14px 10px 10px;border-radius:17px}
+  #baitikochiLyricPopups .lyric-emoji{font-size:48px}
+  #baitikochiLyricPopups .lyric-words{font-size:17px}
+}
+@media(prefers-reduced-motion:reduce){
+  #baitikochiLyricPopups .lyric-pop{transition:none}
+}
+</style>
+<div id="baitikochiLyricPopups" aria-live="polite" aria-atomic="true" aria-hidden="true">
+  <div class="lyric-pop"><span class="lyric-emoji" id="baitikochiLyricEmoji">📻</span><span class="lyric-words" id="baitikochiLyricWords">FM lo</span></div>
+</div>
+<script id="baitikochi-lyric-popups-script">
+(function(){
+  const audio=document.getElementById('music');
+  const layer=document.getElementById('baitikochiLyricPopups');
+  const emojiNode=document.getElementById('baitikochiLyricEmoji');
+  const wordsNode=document.getElementById('baitikochiLyricWords');
+  if(!audio||!layer||!emojiNode||!wordsNode)return;
+
+  // Cue points follow the published time-coded lyric track for Baitikochi Chuste.
+  // Only short lyric fragments are shown; the large emoji carries the visual idea.
+  const cues=[
+    [11.48,'🕒',"3'o clock"],
+    [16.43,'🚌','12B route'],
+    [22.12,'🕒',"3'o clock"],
+    [27.24,'🚌','12B route'],
+    [33.10,'💍','Bangles'],
+    [39.48,'🌸','Walkway lo'],
+    [45.07,'☕','Coffee shop'],
+    [50.13,'🚌','Bus window'],
+    [54.73,'📻','lo'],
+    [57.43,'💃','Oogene'],
+    [60.11,'🍎☀️','Apple sun'],
+    [62.90,'✈️❤️','Aeroplane heart'],
+    [65.21,'☁️','Mabbula'],
+    [67.83,'🌥️','Needala'],
+    [70.47,'🌬️','Sudden ga'],
+    [72.95,'🍃','Challagaali'],
+    [75.32,'🕒',"3'o clock"],
+    [80.52,'🚌','12B route'],
+    [85.98,'🕒',"3'o clock"],
+    [91.19,'🚌','Road block'],
+    [129.10,'🚗🎺','Car horn'],
+    [134.63,'☀️❄️','AC breeze'],
+    [140.17,'🚕','Taxi ride'],
+    [145.57,'🥰','Cute ga'],
+    [150.90,'📱','WhatsApp'],
+    [156.02,'🌙','Chandruni'],
+    [160.88,'🕒',"3'o clock"],
+    [165.98,'🚌','12B route'],
+    [171.47,'🕒',"3'o clock"],
+    [176.53,'🚌','Road block'],
+    [182.64,'📻','lo'],
+    [185.34,'💃','Oogene'],
+    [188.07,'🍎☀️','Apple sun'],
+    [190.76,'✈️❤️','Aeroplane heart'],
+    [193.29,'☁️','Mabbula'],
+    [195.98,'🌥️','Needala'],
+    [198.63,'🌬️','Sudden ga'],
+    [201.47,'🍃','Challagaali']
+  ];
+  let activeCue=-1;
+
+  function hide(){
+    layer.classList.remove('visible');
+    layer.setAttribute('aria-hidden','true');
+    activeCue=-1;
+  }
+  function update(){
+    if(audio.paused || document.body.classList.contains('horror-theme')){
+      hide();return;
+    }
+    const t=audio.currentTime;
+    let next=-1;
+    for(let i=0;i<cues.length;i++){
+      if(t>=cues[i][0])next=i;else break;
+    }
+    if(next<0){hide();return;}
+    if(next!==activeCue){
+      activeCue=next;
+      emojiNode.textContent=cues[next][1];
+      wordsNode.textContent=cues[next][2];
+      layer.classList.remove('visible');
+      void layer.offsetWidth;
+      layer.classList.add('visible');
+      layer.setAttribute('aria-hidden','false');
+    }
+  }
+  audio.addEventListener('play',update);
+  audio.addEventListener('timeupdate',update);
+  audio.addEventListener('seeking',update);
+  audio.addEventListener('seeked',update);
+  audio.addEventListener('pause',hide);
+  audio.addEventListener('ended',hide);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)update();});
+  hide();
+})();
+</script>
+
 </body>
 </html>
