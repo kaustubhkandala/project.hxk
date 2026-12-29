@@ -3845,37 +3845,47 @@ function showGhostFinale(){
 
 <style id="baitikochi-lyric-popups-style">
 #baitikochiLyricPopups{
-  position:fixed;left:clamp(12px,2.2vw,34px);top:50%;transform:translateY(-50%);
-  z-index:9998;width:min(360px,34vw);pointer-events:none;
-  display:flex;flex-direction:column;align-items:flex-start;
+  position:fixed;inset:0;z-index:9998;pointer-events:none;overflow:hidden;
 }
 #baitikochiLyricPopups .lyric-pop{
-  display:flex;align-items:center;gap:15px;max-width:100%;
-  padding:13px 20px 13px 14px;border:1px solid rgba(255,255,255,.48);
-  border-radius:22px;background:linear-gradient(115deg,rgba(255,248,251,.94),rgba(255,226,238,.84));
-  box-shadow:0 12px 38px rgba(115,37,72,.2),0 0 24px rgba(255,190,215,.28);
-  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
-  opacity:0;transform:translateX(-34px) scale(.9);
-  transition:opacity .32s ease,transform .42s cubic-bezier(.2,.8,.2,1);
+  position:absolute;left:var(--lyric-x,12vw);top:var(--lyric-y,50%);
+  display:flex;align-items:center;gap:12px;max-width:min(42vw,440px);
+  padding:0;border:0;border-radius:0;background:none;box-shadow:none;
+  backdrop-filter:none;-webkit-backdrop-filter:none;
+  opacity:0;transform:translate3d(-18px,18px,0) scale(.88);
+  filter:blur(5px);
+  will-change:transform,opacity,filter;
 }
-#baitikochiLyricPopups.visible .lyric-pop{opacity:1;transform:translateX(0) scale(1)}
+#baitikochiLyricPopups.visible .lyric-pop{
+  animation:lyricDreamAppear 4.2s cubic-bezier(.2,.65,.25,1) both;
+}
 #baitikochiLyricPopups .lyric-emoji{
-  flex:0 0 auto;font-size:clamp(48px,6vw,76px);line-height:1;
-  filter:drop-shadow(0 5px 8px rgba(118,42,78,.18));
+  flex:0 0 auto;font-size:clamp(54px,7vw,92px);line-height:1;
+  filter:drop-shadow(0 8px 18px rgba(255,157,197,.32));
+  animation:lyricEmojiFloat 3.8s ease-in-out infinite;
 }
 #baitikochiLyricPopups .lyric-words{
-  color:#71324f;font:700 clamp(17px,1.7vw,23px)/1.2 Georgia,serif;
-  letter-spacing:.02em;text-shadow:0 1px 0 rgba(255,255,255,.8);
-  overflow-wrap:anywhere;
+  color:#71324f;font:700 clamp(18px,2vw,27px)/1.2 Georgia,serif;
+  letter-spacing:.025em;text-shadow:0 2px 14px rgba(255,255,255,.95),0 0 24px rgba(255,190,215,.65);
+}
+@keyframes lyricDreamAppear{
+  0%{opacity:0;transform:translate3d(-22px,24px,0) scale(.86);filter:blur(7px)}
+  16%{opacity:1;transform:translate3d(0,0,0) scale(1);filter:blur(0)}
+  72%{opacity:1;transform:translate3d(12px,-10px,0) scale(1.025);filter:blur(0)}
+  100%{opacity:0;transform:translate3d(30px,-32px,0) scale(1.08);filter:blur(7px)}
+}
+@keyframes lyricEmojiFloat{
+  0%,100%{transform:translateY(0) rotate(-4deg)}
+  50%{transform:translateY(-12px) rotate(4deg)}
 }
 @media(max-width:700px){
-  #baitikochiLyricPopups{left:10px;top:auto;bottom:18%;transform:none;width:min(260px,68vw)}
-  #baitikochiLyricPopups .lyric-pop{gap:10px;padding:10px 14px 10px 10px;border-radius:17px}
-  #baitikochiLyricPopups .lyric-emoji{font-size:48px}
-  #baitikochiLyricPopups .lyric-words{font-size:17px}
+  #baitikochiLyricPopups .lyric-pop{max-width:72vw;gap:9px}
+  #baitikochiLyricPopups .lyric-emoji{font-size:58px}
+  #baitikochiLyricPopups .lyric-words{font-size:18px}
 }
 @media(prefers-reduced-motion:reduce){
-  #baitikochiLyricPopups .lyric-pop{transition:none}
+  #baitikochiLyricPopups.visible .lyric-pop{animation:none;opacity:1;filter:none;transform:none}
+  #baitikochiLyricPopups .lyric-emoji{animation:none}
 }
 </style>
 <div id="baitikochiLyricPopups" aria-live="polite" aria-atomic="true" aria-hidden="true">
@@ -3952,6 +3962,14 @@ function showGhostFinale(){
       activeCue=next;
       emojiNode.textContent=cues[next][1];
       wordsNode.textContent=cues[next][2];
+      // Wander through different spots across the left side instead of staying fixed.
+      const spots=[
+        [7,18],[23,34],[11,52],[29,68],[5,78],[19,24],
+        [32,46],[9,64],[25,82],[14,40],[34,20],[6,57]
+      ];
+      const spot=spots[next%spots.length];
+      layer.style.setProperty('--lyric-x',spot[0]+'vw');
+      layer.style.setProperty('--lyric-y',spot[1]+'vh');
       layer.classList.remove('visible');
       void layer.offsetWidth;
       layer.classList.add('visible');
