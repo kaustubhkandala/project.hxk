@@ -1767,14 +1767,19 @@ body.horror-theme .fresh-start-wrap{display:none!important}
 #secretWorldDoor{bottom:88px!important;right:25px!important;z-index:910!important}
 .baby-memory-btn{bottom:22px!important;right:25px!important;z-index:900!important}
 @media(max-width:600px){#secretWorldDoor{bottom:86px!important;right:14px!important}.baby-memory-btn{bottom:18px!important;right:14px!important}}
-/* Quick, unpredictable Ghost Mode pop-ins while scrolling */
-#ghostSurprise{position:fixed;z-index:8800;left:50%;top:50%;width:min(290px,76vw);padding:12px;border:1px solid rgba(190,25,65,.8);background:rgba(8,5,9,.94);color:#f4dce5;box-shadow:0 0 35px rgba(190,0,45,.42),inset 0 0 24px rgba(110,0,30,.18);text-align:center;pointer-events:none;opacity:0;transform:translate(-50%,-46%) scale(.72) rotate(-2deg);transition:opacity .16s,transform .2s;font-family:monospace}
-#ghostSurprise.show{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(0)}
-#ghostSurprise img{display:block;width:100%;max-height:210px;object-fit:cover;margin:0 auto 8px;filter:grayscale(.55) contrast(1.2) sepia(.15);border:1px solid rgba(190,25,65,.5)}
-#ghostSurprise .ghost-surprise-big{font-size:38px;line-height:1.2;text-shadow:0 0 18px #c10b42}
-#ghostSurprise .ghost-surprise-caption{font-size:10px;letter-spacing:2px;color:#e7aabb;margin-top:6px}
-#ghostSurprise.glitch{animation:ghostSurpriseGlitch .42s steps(2,end) 1}
-@keyframes ghostSurpriseGlitch{0%{filter:none}25%{filter:hue-rotate(100deg) contrast(2);transform:translate(-52%,-50%) skewX(8deg)}50%{filter:invert(.8);transform:translate(-48%,-50%) skewX(-8deg)}100%{filter:none}}
+/* FULL-SCREEN HAUNTED PHOTO SWARM — memories drift, split and leave ghost trails. */
+#ghostPhotoLayer{position:fixed;inset:0;z-index:8800;overflow:hidden;pointer-events:none;opacity:0;transition:opacity .35s}
+body.horror-theme #ghostPhotoLayer{opacity:1}
+.ghost-floater{position:absolute;left:var(--sx);top:var(--sy);width:var(--size);height:var(--size);will-change:transform,opacity;animation:ghostFlight var(--duration) cubic-bezier(.18,.68,.24,1) forwards;filter:drop-shadow(0 0 14px rgba(230,0,55,.55));}
+.ghost-floater img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:1px solid rgba(255,35,80,.8);box-shadow:0 0 22px rgba(255,0,60,.35);filter:grayscale(.8) contrast(1.45) brightness(.72) sepia(.18);}
+.ghost-floater img:nth-child(2),.ghost-floater img:nth-child(3){opacity:.36;mix-blend-mode:screen;}
+.ghost-floater img:nth-child(2){transform:translate(-9px,5px);filter:grayscale(1) hue-rotate(125deg) contrast(1.8);}
+.ghost-floater img:nth-child(3){transform:translate(8px,-5px);filter:grayscale(1) hue-rotate(300deg) contrast(1.8);}
+.ghost-floater::after{content:"";position:absolute;inset:-8px;border:1px solid rgba(255,20,70,.35);animation:ghostPulse .55s steps(2,end) infinite;}
+@keyframes ghostFlight{0%{opacity:0;transform:translate3d(0,0,0) rotate(var(--rot)) scale(.48);clip-path:inset(45% 0 45% 0)}9%{opacity:.96;clip-path:inset(0)}22%{transform:translate3d(calc(var(--dx)*.2),calc(var(--dy)*.2),0) rotate(calc(var(--rot) + 8deg)) scale(1.08)}42%{transform:translate3d(calc(var(--dx)*.48),calc(var(--dy)*.48),0) rotate(calc(var(--rot) - 9deg)) scale(.94)}68%{opacity:.9;transform:translate3d(calc(var(--dx)*.78),calc(var(--dy)*.78),0) rotate(calc(var(--rot) + 4deg)) scale(1.02)}88%{opacity:.62;transform:translate3d(var(--dx),var(--dy),0) rotate(calc(var(--rot) - 5deg)) scale(.88)}100%{opacity:0;transform:translate3d(calc(var(--dx)*1.12),calc(var(--dy)*1.12),0) rotate(calc(var(--rot) + 12deg)) scale(.72);clip-path:inset(0 0 0 0)}}
+@keyframes ghostPulse{0%,100%{opacity:.08;transform:translate(0,0)}50%{opacity:.75;transform:translate(5px,-3px)}}
+@media(prefers-reduced-motion:reduce){.ghost-floater{animation-duration:1.5s!important}}
+
 
 </style>
 </head>
@@ -3664,77 +3669,58 @@ showLoveDetail=function(type,addOne=true){
 refreshLoveProgress();
 
 let ghostSurpriseTimer=null,ghostSurpriseHide=null,lastGhostSurprise=0;
-function ensureGhostSurprise(){
- let el=document.getElementById('ghostSurprise');
- if(el) return el;
- el=document.createElement('div');el.id='ghostSurprise';el.setAttribute('aria-hidden','true');document.body.appendChild(el);return el;
-}
-function ghostPhotoSources(){
- const seen=new Set();
- return [...document.querySelectorAll('.memory-card img,.gallery img,#babyPhoto,#worldMemoryGallery img,.photo img')]
-  .filter(img=>{
-   const src=img.getAttribute('src');
-   if(!src||seen.has(src)||src.startsWith('data:')) return false;
-   seen.add(src);return img.complete?img.naturalWidth>0:true;
-  }).map(img=>({src:img.getAttribute('src'),alt:img.alt||'A memory'}));
+function ensureGhostPhotoLayer(){
+ let layer=document.getElementById('ghostPhotoLayer');
+ if(!layer){layer=document.createElement('div');layer.id='ghostPhotoLayer';layer.setAttribute('aria-hidden','true');document.body.appendChild(layer);}
+ return layer;
 }
 function ghostRandomPhoto(){
- const photos=ghostPhotoSources();
- if(photos.length) return photos[Math.floor(Math.random()*photos.length)].src;
- return 'baby'+(1+Math.floor(Math.random()*10))+'.jpg';
+ const imgs=[...document.querySelectorAll('.memory-card img,.gallery img,#babyPhoto,#worldMemoryGallery img,.photo img')]
+  .filter(img=>img.getAttribute('src') && (img.complete?img.naturalWidth>0:true));
+ if(imgs.length) return imgs[Math.floor(Math.random()*imgs.length)].getAttribute('src');
+ return null;
 }
-function triggerGhostSurprise(){
+function triggerGhostSurprise(count=1){
  if(!document.body.classList.contains('horror-theme')) return;
- const el=ensureGhostSurprise();
- el.classList.remove('show','glitch');el.innerHTML='';
- const photos=ghostPhotoSources();
- if(!photos.length){
-  const fallback=document.createElement('img');fallback.src=ghostRandomPhoto();fallback.alt='A memory appeared';fallback.className='ghost-photo-card ghost-photo-anchor';el.appendChild(fallback);
- }else{
-  const shuffled=photos.slice().sort(()=>Math.random()-.5);
-  const count=Math.min(shuffled.length,3+Math.floor(Math.random()*3));
-  shuffled.slice(0,count).forEach((photo,index)=>{
-   const card=document.createElement('img');card.src=photo.src;card.alt=photo.alt;
-   card.className='ghost-photo-card'+(index===0?' ghost-photo-anchor':'');
-   // Keep the entire photo burst clustered around the centre of the screen.
-   // The first/anchor image is dead-centre; the others overlap around it.
-   card.style.left=(index===0?50:(50+(Math.random()*34-17)))+'%';
-   card.style.top=(index===0?50:(50+(Math.random()*30-15)))+'%';
-   card.style.setProperty('--tilt',(Math.random()*22-11)+'deg');
-   card.style.setProperty('--photo-delay',(index*.22)+'s');
-   card.style.setProperty('--photo-life',index===0?'4.8s':(2.1+Math.random()*1.7)+'s');
-   el.appendChild(card);
-  });
- }
- const caption=document.createElement('div');caption.className='ghost-surprise-caption';caption.textContent='MEMORY FILES FOUND // IMAGE CORRUPTION';el.appendChild(caption);
- requestAnimationFrame(()=>{el.classList.add('show','glitch');});
- clearTimeout(ghostSurpriseHide);
- ghostSurpriseHide=setTimeout(()=>{el.classList.remove('show','glitch');},5100);
+ const layer=ensureGhostPhotoLayer();
+ const sources=[...new Set(Array.from({length:Math.max(count,1)},ghostRandomPhoto).filter(Boolean))];
+ if(!sources.length) return;
+ sources.forEach((src,i)=>{
+  const el=document.createElement('div');el.className='ghost-floater';
+  const size=105+Math.random()*155;
+  const sx=Math.random()*Math.max(1,window.innerWidth-size);
+  const sy=Math.random()*Math.max(1,window.innerHeight-size);
+  const dx=(Math.random()-.5)*Math.min(window.innerWidth*.9,850);
+  const dy=(Math.random()-.5)*Math.min(window.innerHeight*.9,650);
+  el.style.cssText=`--sx:${sx}px;--sy:${sy}px;--size:${size}px;--dx:${dx}px;--dy:${dy}px;--rot:${(Math.random()-.5)*34}deg;--duration:${3.1+Math.random()*2.3}s;`;
+  for(let n=0;n<3;n++){const img=document.createElement('img');img.src=src;img.alt='';img.draggable=false;el.appendChild(img);}
+  layer.appendChild(el);
+  el.addEventListener('animationend',()=>el.remove(),{once:true});
+  setTimeout(()=>{if(el.isConnected)el.remove()},6200);
+ });
 }
 function scheduleGhostSurprise(){
  clearTimeout(ghostSurpriseTimer);
  if(!document.body.classList.contains('horror-theme')) return;
  ghostSurpriseTimer=setTimeout(()=>{
-  if(document.body.classList.contains('horror-theme')) triggerGhostSurprise();
+  if(document.body.classList.contains('horror-theme')) triggerGhostSurprise(2+Math.floor(Math.random()*3));
   scheduleGhostSurprise();
- },4200+Math.random()*5200);
+ },1500+Math.random()*1300);
 }
 let ghostScrollSurpriseLast=0;
 window.addEventListener('scroll',()=>{
  if(!document.body.classList.contains('horror-theme')) return;
  const now=Date.now();
- if(now-ghostScrollSurpriseLast>2100&&Math.random()<.42){
-  ghostScrollSurpriseLast=now;
-  triggerGhostSurprise();
- }
+ if(now-ghostScrollSurpriseLast>1700&&Math.random()<.5){ghostScrollSurpriseLast=now;triggerGhostSurprise(1+Math.floor(Math.random()*2));}
 },{passive:true});
 const previousGhostToggleForSurprises=window.toggleGhostTheme;
 window.toggleGhostTheme=function(){
  const wasGhost=document.body.classList.contains('horror-theme');
  previousGhostToggleForSurprises();
- if(!wasGhost) setTimeout(scheduleGhostSurprise,3200);
- else {clearTimeout(ghostSurpriseTimer);const pop=document.getElementById('ghostSurprise');if(pop)pop.classList.remove('show');}
+ if(!wasGhost){setTimeout(()=>{triggerGhostSurprise(7);scheduleGhostSurprise();},900);}
+ else{clearTimeout(ghostSurpriseTimer);const layer=document.getElementById('ghostPhotoLayer');if(layer)layer.innerHTML='';}
 };
+
 </script>
 
 <script>
@@ -3748,8 +3734,7 @@ function resetOurLittleWorld(){
     'ourLittleBucketList',
     'ourLittleWorldMovieWatchlist_v1',
     'ourLittleWorldMoojikLinks_v1',
-    'ourLittleWorld3Unlocked',
-    'ourLittleWorldGhostIntroDone_v1'
+    'ourLittleWorld3Unlocked'
   ];
   keys.forEach(key=>{try{localStorage.removeItem(key);}catch(e){}});
   try{sessionStorage.removeItem('world3_first_clue_seen');}catch(e){}
@@ -3771,128 +3756,48 @@ function resetOurLittleWorld(){
 #batEntryCurtain .flying-bat{position:absolute;font-size:clamp(22px,4vw,42px);filter:drop-shadow(0 0 12px #d00032);animation:batFly 2.7s ease-in-out both}
 @keyframes batFly{0%{transform:translate(-12vw,20vh) scale(.5) rotate(-12deg);opacity:0}18%{opacity:.9}100%{transform:translate(115vw,-18vh) scale(1.2) rotate(12deg);opacity:0}}
 body.ghost-opening #main{filter:brightness(.72)}
-/* Multi-photo Ghost Mode: overlapping memories with intermittent X-ray and signal tearing. */
-#ghostSurprise{position:fixed;inset:0;z-index:8800;overflow:hidden;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .25s ease;background:transparent}
-#ghostSurprise.show{opacity:1;visibility:visible}
-#ghostSurprise .ghost-photo-card{position:absolute;width:clamp(125px,24vw,310px);height:clamp(150px,30vw,350px);object-fit:cover;padding:5px;background:#090609;border:1px solid rgba(255,35,75,.72);box-shadow:0 0 28px rgba(220,0,50,.42);opacity:0;filter:grayscale(1) contrast(1.55) brightness(.78) sepia(.18);transform:translate(-50%,-50%) rotate(var(--tilt,0deg)) scale(.72);animation:ghostPhotoAppear var(--photo-life,3s) steps(1,end) var(--photo-delay,0s) forwards}
-#ghostSurprise .ghost-photo-card.ghost-photo-anchor{left:50%!important;top:50%!important;width:clamp(170px,30vw,390px);height:clamp(210px,38vw,440px);z-index:8}
-#ghostSurprise.show .ghost-photo-card{animation-name:ghostPhotoAppear,ghostPhotoXray;animation-duration:var(--photo-life,3s),.72s;animation-timing-function:steps(1,end),steps(2,end);animation-delay:var(--photo-delay,0s),calc(var(--photo-delay,0s) + .35s);animation-iteration-count:1,3;animation-fill-mode:forwards,none}
-#ghostSurprise .ghost-surprise-caption{position:absolute;left:50%;bottom:8%;transform:translateX(-50%);padding:9px 13px;background:rgba(5,0,5,.82);border:1px solid rgba(220,30,65,.65);color:#f3b5c5;font:10px monospace;letter-spacing:2px;text-align:center;white-space:nowrap;text-shadow:0 0 12px #d00032}
-#ghostSurprise.glitch .ghost-surprise-caption{animation:ghostCaptionFlicker .38s steps(2,end) infinite}
-@keyframes ghostPhotoAppear{0%{opacity:0;clip-path:inset(50% 0);transform:translate(-50%,-50%) rotate(var(--tilt,0deg)) scale(.65)}8%{opacity:.96;clip-path:inset(0);transform:translate(-50%,-50%) rotate(var(--tilt,0deg)) scale(1)}15%{opacity:.35;filter:invert(1) grayscale(1) contrast(2.5)}22%{opacity:1;filter:grayscale(1) contrast(1.8)}70%{opacity:.92}88%{opacity:.5;clip-path:inset(0 0 45%)}100%{opacity:0;clip-path:inset(50% 0)}}
-@keyframes ghostPhotoXray{0%,100%{filter:grayscale(1) contrast(1.5) brightness(.8)}25%{filter:invert(1) grayscale(1) contrast(2.5) hue-rotate(130deg)}50%{filter:invert(.85) sepia(1) hue-rotate(290deg) contrast(2.2)}75%{filter:grayscale(1) contrast(2.4) brightness(1.7)}}
-@keyframes ghostCaptionFlicker{0%,100%{opacity:1}50%{opacity:.28;transform:translateX(-48%) skewX(-8deg)}}
-/* The ten-second first-run curtain finale. */
-#ghostFinalCurtain{position:fixed;inset:0;z-index:100500;display:flex;align-items:center;justify-content:center;overflow:hidden;visibility:hidden;pointer-events:none;background:#050205;opacity:0}
-#ghostFinalCurtain.active{visibility:visible;opacity:1;pointer-events:auto}
-#ghostFinalCurtain .final-curtain-panel{position:absolute;top:0;bottom:0;width:52%;background:repeating-linear-gradient(90deg,#090307 0,#25000c 13%,#10040a 27%,#390012 42%,#0a0307 58%);box-shadow:inset 0 0 55px #000,0 0 45px #000;transition:transform 2.1s cubic-bezier(.7,0,.2,1)}
-#ghostFinalCurtain .final-curtain-left{left:0;transform:translateX(-102%);border-right:3px solid #5a1027}
-#ghostFinalCurtain .final-curtain-right{right:0;transform:translateX(102%);border-left:3px solid #5a1027}
-#ghostFinalCurtain.closing .final-curtain-left{transform:translateX(0)}
-#ghostFinalCurtain.closing .final-curtain-right{transform:translateX(0)}
-#ghostFinalCurtain.opening .final-curtain-left{transform:translateX(-102%)}
-#ghostFinalCurtain.opening .final-curtain-right{transform:translateX(102%)}
-#ghostFinalCurtain .final-curtain-message{position:relative;z-index:3;max-width:90vw;text-align:center;opacity:0;transform:scale(.88);transition:opacity .8s ease,transform .8s ease;color:#f8dbe4;text-shadow:0 0 18px #d0003a,0 0 45px #8d0026;padding:24px}
-#ghostFinalCurtain.message-on .final-curtain-message{opacity:1;transform:scale(1)}
-#ghostFinalCurtain .final-curtain-message strong{display:block;font:600 clamp(24px,5vw,48px) Georgia,serif;letter-spacing:.13em}
-#ghostFinalCurtain .final-curtain-message span{display:block;margin-top:16px;font:11px monospace;letter-spacing:.25em;color:#e8aabd}
-@media(prefers-reduced-motion:reduce){#ghostFinalCurtain .final-curtain-panel{transition-duration:.4s}#ghostSurprise .ghost-photo-card{animation-duration:1s!important}}
 </style>
 <div id="batEntryCurtain" aria-hidden="true"><div class="bat-title">WELCOME TO THE OTHER SIDE</div><div class="bat-sub">LOVE IS NOT THE ONLY THING THAT LIVES HERE</div></div>
-<div id="ghostFinalCurtain" aria-hidden="true">
- <div class="final-curtain-panel final-curtain-left"></div><div class="final-curtain-panel final-curtain-right"></div>
- <div class="final-curtain-message"><strong>I KNOW YOU'LL BE BACK...</strong><span>THE END... FOR NOW. ♡</span></div>
-</div>
 <script>
 (function(){
- const entryCurtain=document.getElementById('batEntryCurtain');
- const endingCurtain=document.getElementById('ghostFinalCurtain');
+ const curtain=document.getElementById('batEntryCurtain');
  const ghostButton=document.getElementById('ghostThemeToggle');
- const INTRO_KEY='ourLittleWorldGhostIntroDone_v1';
- const TOTAL_GHOST_MS=120000;
- const ENDING_MS=10000;
- let entryInProgress=false;
- let endingTimers=[];
- function clearEndingTimers(){endingTimers.forEach(clearTimeout);endingTimers=[];}
+ let openingPlayed=false;
  function showRedBatEntry(){
   return new Promise(resolve=>{
-   if(!entryCurtain){resolve();return;}
-   entryCurtain.classList.add('active');entryCurtain.setAttribute('aria-hidden','false');
+   if(!curtain){resolve();return;}
+   curtain.classList.add('active');curtain.setAttribute('aria-hidden','false');
    for(let i=0;i<18;i++){
     const bat=document.createElement('span');bat.className='flying-bat';bat.textContent='🦇';
     bat.style.top=(Math.random()*100)+'%';bat.style.left=(-15-Math.random()*30)+'%';
-    bat.style.animationDelay=(Math.random()*.75)+'s';entryCurtain.appendChild(bat);
+    bat.style.animationDelay=(Math.random()*.75)+'s';curtain.appendChild(bat);
     setTimeout(()=>bat.remove(),3600);
    }
-   setTimeout(()=>{entryCurtain.classList.remove('active');entryCurtain.setAttribute('aria-hidden','true');entryCurtain.querySelectorAll('.flying-bat').forEach(x=>x.remove());resolve();},2900);
+   setTimeout(()=>{curtain.classList.remove('active');curtain.setAttribute('aria-hidden','true');curtain.querySelectorAll('.flying-bat').forEach(x=>x.remove());resolve();},2900);
   });
  }
- function runFinalCurtain(){
-  if(!endingCurtain)return Promise.resolve();
-  clearEndingTimers();
-  endingCurtain.classList.remove('opening','message-on');
-  endingCurtain.classList.add('active','closing');endingCurtain.setAttribute('aria-hidden','false');
-  return new Promise(resolve=>{
-   endingTimers.push(setTimeout(()=>endingCurtain.classList.add('message-on'),2100));
-   endingTimers.push(setTimeout(()=>{
-    if(document.body.classList.contains('horror-theme')&&typeof window.toggleGhostTheme==='function') window.toggleGhostTheme();
-   },6500));
-   endingTimers.push(setTimeout(()=>{
-    endingCurtain.classList.remove('closing');endingCurtain.classList.add('opening');
-   },7600));
-   endingTimers.push(setTimeout(()=>{
-    endingCurtain.classList.remove('active','opening','message-on');endingCurtain.setAttribute('aria-hidden','true');
-    if(ghostButton)ghostButton.style.display='';
-    resolve();
-   },ENDING_MS));
-  });
- }
- async function startFirstGhostExperience(){
-  if(entryInProgress)return;
-  entryInProgress=true;
-  // Mark at launch: refreshing or reopening cannot replay the surprise. Main reset clears this flag.
-  try{localStorage.setItem(INTRO_KEY,'started');}catch(e){}
-  if(ghostButton)ghostButton.style.display='none';
-  document.body.classList.add('ghost-opening');
-  await showRedBatEntry();
-  document.body.classList.remove('ghost-opening');
-  if(!document.body.classList.contains('horror-theme')){
-   if(typeof window.toggleGhostTheme==='function')window.toggleGhostTheme();
-  }
-  // Wait until the theme takeover finishes, then start the exact 120-second Ghost Mode clock.
-  const waitForGhost=()=>new Promise(resolve=>{
-   const check=()=>document.body.classList.contains('horror-theme')?resolve():setTimeout(check,100);
-   check();
-  });
-  await waitForGhost();
-  const startedAt=Date.now();
-  const endAt=startedAt+TOTAL_GHOST_MS;
-  const endingAt=endAt-ENDING_MS;
-  setTimeout(()=>{
-   const remaining=Math.max(0,endingAt-Date.now());
-   setTimeout(()=>runFinalCurtain(),remaining);
-  },0);
-  // The ending curtain occupies the final 10 seconds; reveal manual control only when it is over.
-  setTimeout(()=>{
-   if(endingCurtain&&!endingCurtain.classList.contains('active')&&ghostButton)ghostButton.style.display='';
-   try{localStorage.setItem(INTRO_KEY,'done');}catch(e){}
-   entryInProgress=false;
-  },TOTAL_GHOST_MS);
- }
- const originalEnterWorld=window.enterWorld;
+ const previousEnter=window.enterWorld;
  window.enterWorld=function(){
-  if(typeof originalEnterWorld==='function')originalEnterWorld();
-  let introState='';try{introState=localStorage.getItem(INTRO_KEY)||'';}catch(e){}
-  if(introState==='started'||introState==='done'){
-   if(ghostButton)ghostButton.style.display='';
-   return;
-  }
-  startFirstGhostExperience();
+  if(typeof previousEnter==='function') previousEnter();
+  if(openingPlayed)return;
+  openingPlayed=true;
+  document.body.classList.add('ghost-opening');
+  showRedBatEntry().then(()=>{
+   document.body.classList.remove('ghost-opening');
+   if(!document.body.classList.contains('horror-theme')) window.toggleGhostTheme();
+   // One automatic return only. The button becomes available after the first two-minute experience.
+   setTimeout(()=>{
+    if(document.body.classList.contains('horror-theme')) window.toggleGhostTheme();
+    if(ghostButton) ghostButton.style.display='';
+   },120000);
+  });
  };
- // A returning visitor sees the normal Love Mode page and a usable manual Ghost toggle.
- let completedBefore=false;try{completedBefore=!!localStorage.getItem(INTRO_KEY);}catch(e){}
- if(completedBefore&&ghostButton)ghostButton.style.display='';
+ // If a user reloads after already entering, the control remains available as usual.
+ if(sessionStorage.getItem('ourLittleWorldEntered')==='yes' && ghostButton) ghostButton.style.display='';
+ const markEntered=window.enterWorld;
+ window.enterWorld=function(){sessionStorage.setItem('ourLittleWorldEntered','yes');markEntered();};
 })();
 </script>
+
 </body>
 </html>
