@@ -1844,7 +1844,20 @@ body.ghost-glitching #main{filter:brightness(.72) contrast(1.08) saturate(.62)!i
 body.ghost-hell-hit #main{filter:brightness(.28) contrast(1.75) grayscale(.75) sepia(.2)!important;transform:translate3d(1px,-1px,0)}
 body.ghost-hell-hit::after{opacity:.96!important;filter:contrast(1.8) brightness(.55)!important}
 body.horror-theme .ghost-floater{filter:drop-shadow(0 0 22px rgba(190,0,35,.72))!important}
-body.horror-theme .ghost-floater img{border-color:rgba(235,220,224,.68)!important;box-shadow:0 0 34px rgba(130,0,25,.65)!important}
+body.horror-theme .ghost-floater img{border-color:rgba(235,220,224,.82)!important;box-shadow:0 0 42px rgba(180,0,35,.8)!important}
+.ghost-floater.photo-tear img:nth-child(2){clip-path:inset(0 0 58% 0);transform:translate(13px,-7px) skewX(-5deg)!important;opacity:.72!important}
+.ghost-floater.photo-tear img:nth-child(3){clip-path:inset(48% 0 0 0);transform:translate(-12px,9px) skewX(4deg)!important;opacity:.68!important}
+.ghost-floater.photo-negative img:first-child{animation:photoNegative .22s steps(2,end) infinite alternate}
+.ghost-floater.photo-shake{animation-name:photoShakeFlight,ghostFlight;animation-duration:.16s,var(--duration);animation-timing-function:steps(2,end),cubic-bezier(.18,.68,.24,1);animation-iteration-count:5,1}
+.ghost-floater.photo-split img:nth-child(2){clip-path:inset(0 48% 0 0);transform:translate(-16px,0)!important;opacity:.8!important}
+.ghost-floater.photo-split img:nth-child(3){clip-path:inset(0 0 0 48%);transform:translate(16px,0)!important;opacity:.8!important}
+.ghost-floater.photo-slam{z-index:4!important;pointer-events:none;animation:photoSlam var(--duration) steps(5,end) forwards!important}
+.ghost-floater.photo-slam img{object-fit:contain!important;background:rgba(0,0,0,.92);border:0!important;box-shadow:0 0 90px rgba(210,0,45,.95)!important}
+.ghost-floater.photo-slam img:nth-child(2){transform:translate(-12px,0)!important;opacity:.52!important}
+.ghost-floater.photo-slam img:nth-child(3){transform:translate(12px,0)!important;opacity:.52!important}
+@keyframes photoNegative{0%{filter:grayscale(1) contrast(2.2) brightness(.4)}100%{filter:invert(1) grayscale(1) contrast(2.8) brightness(1.5)}}
+@keyframes photoShakeFlight{0%{transform:translate(0,0) rotate(0)}25%{transform:translate(12px,-8px) rotate(3deg)}50%{transform:translate(-14px,7px) rotate(-4deg)}75%{transform:translate(8px,5px) rotate(2deg)}100%{transform:translate(0,0) rotate(0)}}
+@keyframes photoSlam{0%{opacity:0;transform:scale(1.18);filter:blur(18px)}12%{opacity:1;transform:scale(1);filter:blur(0)}35%{opacity:.95;transform:scale(1.035) translateX(7px)}48%{opacity:.2;transform:scale(.98) translateX(-9px)}60%{opacity:1;transform:scale(1.015)}100%{opacity:0;transform:scale(.94);filter:blur(8px)}}
 @media(prefers-reduced-motion:reduce){.ghost-hell-word{animation-duration:1s!important}}
 
 </style>
@@ -3734,58 +3747,24 @@ refreshLoveProgress();
 
 let ghostSurpriseTimer=null,ghostSurpriseHide=null,lastGhostSurprise=0;
 let ghostHellTextTimer=null,ghostHellPulseTimer=null;
-const ghostHellPhrases=[
- 'DON’T LOOK BEHIND YOU',
- 'I LOVE YOU… EVEN HERE ♡',
- 'TILL DEATH… AND AFTER ☠️',
- 'LOVE NEVER DIES 🖤',
- 'OUR LITTLE WORLD IS WATCHING',
- 'I’M STILL HERE',
- 'FOREVER IS A LONG TIME 💀',
- '♡ I’LL FIND YOU IN EVERY LIFETIME ♡'
-];
+// Text overlays are intentionally disabled: the horror sequence is photo-led.
 function ensureGhostHellLayer(){
  let layer=document.getElementById('ghostHellLayer');
  if(!layer){layer=document.createElement('div');layer.id='ghostHellLayer';layer.setAttribute('aria-hidden','true');document.body.appendChild(layer);}
  return layer;
 }
 function throwGhostWords(){
- if(!document.body.classList.contains('horror-theme'))return;
  const layer=ensureGhostHellLayer();
- // Keep only one phrase on screen at a time to avoid visual clutter and lag.
  layer.innerHTML='';
- const word=document.createElement('div');word.className='ghost-hell-word';
- word.textContent=ghostHellPhrases[Math.floor(Math.random()*ghostHellPhrases.length)];
- word.style.left=(8+Math.random()*55)+'vw';
- word.style.top=(18+Math.random()*58)+'vh';
- word.style.setProperty('--word-tilt',((Math.random()-.5)*16)+'deg');
- word.style.setProperty('--word-life',(7+Math.random()*1.5)+'s');
- word.style.setProperty('--word-size',`clamp(20px,${2.5+Math.random()*2.2}vw,48px)`);
- word.style.setProperty('--word-color',['#fff0f3','#ff315c','#ff9bb2','#f4e2e7'][Math.floor(Math.random()*4)]);
- word.style.setProperty('--word-font',Math.random()<.5?'Georgia,serif':'Impact, Haettenschweiler, sans-serif');
- word.style.setProperty('--word-spacing',(Math.random()*.14+.04)+'em');
- layer.appendChild(word);
- setTimeout(()=>{if(word.isConnected)word.remove();},9000);
-}
-function scheduleGhostHellText(){
- clearTimeout(ghostHellTextTimer);
- if(!document.body.classList.contains('horror-theme'))return;
- ghostHellTextTimer=setTimeout(()=>{
-  if(!document.body.classList.contains('horror-theme'))return;
-  throwGhostWords();
-  scheduleGhostHellText();
- },8500+Math.random()*2500);
 }
 function startGhostHell(){
  stopGhostHell();
  const layer=ensureGhostHellLayer();layer.innerHTML='';
- throwGhostWords();
- scheduleGhostHellText();
  ghostHellPulseTimer=setInterval(()=>{
   if(!document.body.classList.contains('horror-theme'))return;
   document.body.classList.add('ghost-hell-hit');
-  setTimeout(()=>document.body.classList.remove('ghost-hell-hit'),300+Math.random()*520);
- },850+Math.random()*850);
+  setTimeout(()=>document.body.classList.remove('ghost-hell-hit'),220+Math.random()*420);
+ },700+Math.random()*700);
 }
 function stopGhostHell(){
  clearTimeout(ghostHellTextTimer);clearInterval(ghostHellPulseTimer);
@@ -3811,17 +3790,20 @@ function triggerGhostSurprise(count=1){
  const sources=[...new Set(Array.from({length:Math.max(count,1)},ghostRandomPhoto).filter(Boolean))];
  if(!sources.length) return;
  sources.forEach((src,i)=>{
-  const el=document.createElement('div');el.className='ghost-floater';
-  const size=175+Math.random()*310;
-  const sx=Math.random()*Math.max(1,window.innerWidth-size);
-  const sy=Math.random()*Math.max(1,window.innerHeight-size);
-  const dx=(Math.random()-.5)*Math.min(window.innerWidth*1.25,1250);
-  const dy=(Math.random()-.5)*Math.min(window.innerHeight*1.25,950);
-  el.style.cssText=`--sx:${sx}px;--sy:${sy}px;--size:${size}px;--dx:${dx}px;--dy:${dy}px;--rot:${(Math.random()-.5)*34}deg;--duration:${5.2+Math.random()*4.2}s;`;
+  const el=document.createElement('div');
+  const slam=Math.random()<.13;
+  const effect=['photo-tear','photo-negative','photo-shake','photo-split'][Math.floor(Math.random()*4)];
+  el.className='ghost-floater '+effect+(slam?' photo-slam':'');
+  const size=slam?Math.max(window.innerWidth,window.innerHeight):210+Math.random()*390;
+  const sx=slam?0:Math.random()*Math.max(1,window.innerWidth-size);
+  const sy=slam?0:Math.random()*Math.max(1,window.innerHeight-size);
+  const dx=slam?0:(Math.random()-.5)*Math.min(window.innerWidth*1.6,1550);
+  const dy=slam?0:(Math.random()-.5)*Math.min(window.innerHeight*1.6,1150);
+  el.style.cssText=`--sx:${sx}px;--sy:${sy}px;--size:${size}px;--dx:${dx}px;--dy:${dy}px;--rot:${(Math.random()-.5)*(slam?4:52)}deg;--duration:${slam?1.15+Math.random()*.7:3.8+Math.random()*4.8}s;`;
   for(let n=0;n<3;n++){const img=document.createElement('img');img.src=src;img.alt='';img.draggable=false;el.appendChild(img);}
   layer.appendChild(el);
   el.addEventListener('animationend',()=>el.remove(),{once:true});
-  setTimeout(()=>{if(el.isConnected)el.remove()},10000);
+  setTimeout(()=>{if(el.isConnected)el.remove()},9000);
  });
 }
 function scheduleGhostSurprise(){
