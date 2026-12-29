@@ -1929,7 +1929,7 @@ body.horror-theme #ghostPhotoLayer{opacity:1}
         <a href="#letter">LETTER</a>
         <a class="moojik-nav" href="#" onclick="openMoojik(); return false;" aria-label="Open Moojik music space">MOOJIK</a>
         <a href="#" onclick="openMovieNight(); return false;">MOVIE NIGHT ♡</a>
-        <a href="#" onclick="openLoveActions(); return false;">KISS · HUG · PROMISE</a>
+        <a class="love-actions-nav" href="#" onclick="openLoveActions(); return false;">KISS · HUG · PROMISE</a>
     </div>
 </nav>
 
@@ -4018,6 +4018,78 @@ function showGhostFinale(){
   hide();
 })();
 </script>
+
+
+<style id="love-actions-nav-romance">
+/* A gentle romantic highlight for the Kiss · Hug · Promise navigation link. */
+nav .nav-links a.love-actions-nav {
+    position:relative;
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+    margin-left:18px;
+    padding:9px 13px;
+    border:1px solid rgba(255,160,198,.58);
+    border-radius:999px;
+    color:#ffd3e5;
+    background:linear-gradient(135deg,rgba(255,105,180,.19),rgba(255,190,215,.08));
+    box-shadow:0 0 0 1px rgba(255,220,235,.04),0 0 18px rgba(255,105,180,.20),inset 0 0 14px rgba(255,170,205,.08);
+    text-shadow:0 0 10px rgba(255,135,190,.48);
+    letter-spacing:.45px;
+    font-weight:600;
+    transition:color .3s ease,background .3s ease,border-color .3s ease,box-shadow .3s ease,transform .3s ease;
+    animation:loveActionsGlow 3.2s ease-in-out infinite;
+}
+nav .nav-links a.love-actions-nav::after {
+    content:'♡';
+    display:inline-block;
+    color:#ff9fc7;
+    font-size:14px;
+    line-height:1;
+    text-shadow:0 0 9px rgba(255,105,180,.8);
+    animation:loveActionsHeart 2.4s ease-in-out infinite;
+}
+nav .nav-links a.love-actions-nav:hover {
+    color:#fff;
+    border-color:rgba(255,190,218,.95);
+    background:linear-gradient(135deg,rgba(255,105,180,.32),rgba(255,190,215,.16));
+    box-shadow:0 0 22px rgba(255,105,180,.38),inset 0 0 16px rgba(255,190,215,.12);
+    transform:translateY(-1px);
+}
+@keyframes loveActionsGlow {
+    0%,100% {box-shadow:0 0 0 1px rgba(255,220,235,.04),0 0 13px rgba(255,105,180,.15),inset 0 0 12px rgba(255,170,205,.06);}
+    50% {box-shadow:0 0 0 1px rgba(255,220,235,.10),0 0 23px rgba(255,105,180,.30),inset 0 0 17px rgba(255,170,205,.12);}
+}
+@keyframes loveActionsHeart {
+    0%,100% {transform:scale(1);opacity:.78;}
+    50% {transform:scale(1.22);opacity:1;}
+}
+body.horror-theme nav .nav-links a.love-actions-nav {
+    color:#d7c4cc;
+    border-color:rgba(155,115,130,.30);
+    background:rgba(45,25,34,.22);
+    box-shadow:none;
+    text-shadow:0 0 8px rgba(180,0,30,.25);
+    animation:none;
+}
+body.horror-theme nav .nav-links a.love-actions-nav::after {
+    color:#b58a9b;
+    animation:none;
+}
+@media(max-width:520px) {
+    nav .nav-links a.love-actions-nav {
+        margin-left:0;
+        padding:7px 10px;
+        gap:5px;
+        font-size:8px;
+    }
+    nav .nav-links a.love-actions-nav::after {font-size:12px;}
+}
+@media(prefers-reduced-motion:reduce) {
+    nav .nav-links a.love-actions-nav,
+    nav .nav-links a.love-actions-nav::after {animation:none;}
+}
+</style>
 
 </body>
 </html>
