@@ -3762,6 +3762,8 @@ body.ghost-opening #main{filter:brightness(.72)}
 (function(){
  const curtain=document.getElementById('batEntryCurtain');
  const ghostButton=document.getElementById('ghostThemeToggle');
+ // Keep the manual Ghost Mode switch hidden during the automatic first experience.
+ if(ghostButton) ghostButton.style.display='none';
  let openingPlayed=false;
  function showRedBatEntry(){
   return new Promise(resolve=>{
@@ -3804,8 +3806,7 @@ body.ghost-opening #main{filter:brightness(.72)}
    },110000);
   });
  };
- // If a user reloads after already entering, the control remains available as usual.
- if(sessionStorage.getItem('ourLittleWorldEntered')==='yes' && ghostButton) ghostButton.style.display='';
+ // Do not reveal the manual switch from the entered flag; the automatic first experience must finish first.
  const markEntered=window.enterWorld;
  window.enterWorld=function(){sessionStorage.setItem('ourLittleWorldEntered','yes');markEntered();};
 })();
