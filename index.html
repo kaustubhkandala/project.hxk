@@ -4290,6 +4290,63 @@ body.horror-theme nav .nav-links a.love-actions-nav::after {
     nav .nav-links a.love-actions-nav,
     nav .nav-links a.love-actions-nav::after {animation:none;}
 }
+
+
+/* COMPACT HEADER — room reserved for two future navigation links */
+nav {
+    padding:9px 3.5% !important;
+    gap:7px 14px !important;
+    min-height:0;
+    flex-wrap:wrap !important;
+}
+nav .logo {
+    font-size:12px !important;
+    gap:6px !important;
+    line-height:1.2;
+}
+nav .logo .logo-heart {font-size:12px !important;}
+nav .nav-links {
+    flex:1 1 100% !important;
+    width:100%;
+    justify-content:center !important;
+    align-items:center;
+    gap:5px 13px !important;
+    row-gap:6px !important;
+}
+nav .nav-links a {
+    margin:0 !important;
+    font-size:9px !important;
+    line-height:1.25;
+    white-space:nowrap;
+}
+nav .nav-links a.moojik-nav {
+    padding:6px 11px !important;
+    gap:5px !important;
+    letter-spacing:.7px !important;
+}
+nav .nav-links a.moojik-nav:before {font-size:12px !important;}
+nav .nav-links a.moojik-nav:after {font-size:10px !important;}
+nav .nav-links a.love-actions-nav {
+    padding:6px 10px !important;
+    font-size:8px !important;
+}
+@media(max-width:650px) {
+    nav {
+        padding:8px 3% !important;
+        gap:6px 8px !important;
+    }
+    nav .logo {
+        font-size:10px !important;
+        gap:4px !important;
+        flex-wrap:wrap;
+    }
+    nav .nav-links {
+        justify-content:center !important;
+        gap:5px 9px !important;
+    }
+    nav .nav-links a {font-size:8px !important;}
+    nav .nav-links a.moojik-nav {padding:5px 8px !important;}
+}
 </style>
 
 </body>
