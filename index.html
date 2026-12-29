@@ -3786,10 +3786,22 @@ body.ghost-opening #main{filter:brightness(.72)}
    document.body.classList.remove('ghost-opening');
    if(!document.body.classList.contains('horror-theme')) window.toggleGhostTheme();
    // One automatic return only. The button becomes available after the first two-minute experience.
-   setTimeout(()=>{
-    if(document.body.classList.contains('horror-theme')) window.toggleGhostTheme();
+   setTimeout(async ()=>{
+    if(document.body.classList.contains('horror-theme')) {
+     await showGhostFinale();
+     if(document.body.classList.contains('horror-theme')) window.toggleGhostTheme();
+     // Automatically resume romantic music after the horror finale.
+     setTimeout(()=>{
+      if(document.body.classList.contains('horror-theme')) return;
+      const loveTrack=document.getElementById('music');
+      if(!loveTrack) return;
+      stopGhostAmbience();
+      loveTrack.volume=0.35;
+      loveTrack.play().then(()=>setLoveMusicToggle(true)).catch(()=>setLoveMusicToggle(false));
+     },1750);
+    }
     if(ghostButton) ghostButton.style.display='';
-   },120000);
+   },110000);
   });
  };
  // If a user reloads after already entering, the control remains available as usual.
@@ -3797,6 +3809,36 @@ body.ghost-opening #main{filter:brightness(.72)}
  const markEntered=window.enterWorld;
  window.enterWorld=function(){sessionStorage.setItem('ourLittleWorldEntered','yes');markEntered();};
 })();
+</script>
+
+<style>
+#ghostFinale{position:fixed;inset:0;z-index:1000002;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:28px;text-align:center;background:radial-gradient(ellipse at center,#24000a 0%,#050204 72%);color:#f7e9ee;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .7s ease;overflow:hidden}
+#ghostFinale.active{opacity:1;visibility:visible}
+#ghostFinale .finale-kicker{font:11px monospace;letter-spacing:.42em;color:#df2448;text-shadow:0 0 15px #d00032;animation:finaleFlicker 1.1s steps(2) infinite}
+#ghostFinale .finale-message{font:700 clamp(25px,6vw,58px) monospace;letter-spacing:.08em;line-height:1.35;text-shadow:3px 0 #d00032,-3px 0 #7890b0,0 0 28px #a00024;animation:finaleGlitch .24s steps(2) infinite}
+#ghostFinale .finale-sub{font:10px monospace;letter-spacing:.3em;color:#c7b6c0;opacity:.8}
+#ghostFinale:before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(255,255,255,.07) 4px,transparent 5px);animation:finaleScan .18s steps(2) infinite}
+#ghostFinale .finale-curtain{position:absolute;top:0;bottom:0;width:51%;background:linear-gradient(90deg,#020102,#170008 75%,#3a0010);z-index:3;transition:transform 1.8s cubic-bezier(.7,0,.2,1)}
+#ghostFinale .finale-curtain.left{left:0;border-right:1px solid #8d001f}
+#ghostFinale .finale-curtain.right{right:0;border-left:1px solid #8d001f}
+#ghostFinale.closing .finale-curtain.left{transform:translateX(-105%)}
+#ghostFinale.closing .finale-curtain.right{transform:translateX(105%)}
+@keyframes finaleFlicker{0%,100%{opacity:1}45%{opacity:.35}52%{opacity:.9}}
+@keyframes finaleGlitch{0%{transform:translate(0)}25%{transform:translate(2px,-1px)}50%{transform:translate(-2px,1px)}75%{transform:translate(1px,1px)}}
+@keyframes finaleScan{to{transform:translateY(5px)}}
+</style>
+<div id="ghostFinale" aria-hidden="true"><div class="finale-kicker">SIGNAL LOST // SYSTEM FADING</div><div class="finale-message">I KNOW YOU'LL BE BACK.</div><div class="finale-sub">YOU CAN'T ESCAPE OUR LITTLE WORLD.</div><div class="finale-curtain left"></div><div class="finale-curtain right"></div></div>
+<script>
+function showGhostFinale(){
+ const finale=document.getElementById('ghostFinale');
+ if(!finale) return Promise.resolve();
+ finale.classList.remove('closing');finale.classList.add('active');finale.setAttribute('aria-hidden','false');
+ document.body.classList.add('ghost-glitching');
+ return new Promise(resolve=>{
+  setTimeout(()=>finale.classList.add('closing'),6500);
+  setTimeout(()=>{finale.classList.remove('active','closing');finale.setAttribute('aria-hidden','true');document.body.classList.remove('ghost-glitching');resolve();},10000);
+ });
+}
 </script>
 
 </body>
