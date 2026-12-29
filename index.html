@@ -3735,8 +3735,14 @@ refreshLoveProgress();
 let ghostSurpriseTimer=null,ghostSurpriseHide=null,lastGhostSurprise=0;
 let ghostHellTextTimer=null,ghostHellPulseTimer=null;
 const ghostHellPhrases=[
- 'DON’T LOOK BEHIND YOU','YOU MISSED SOMETHING','WHY IS IT STILL HERE?','THIS IS NOT YOUR PAGE','I SAW YOU','TURN AROUND','YOU CAME BACK','IT KNOWS YOUR NAME','STAY WITH ME','NO SIGNAL','HELP ME','ARE YOU ALONE?',
- 'I LOVE YOU… EVEN HERE ♡','I’LL FIND YOU IN EVERY LIFETIME','FOREVER IS A LONG TIME 💀','MY HEART STILL KNOWS YOU','TILL DEATH… AND AFTER ☠️','DON’T LEAVE ME, LOVE','YOU’RE MY LAST THOUGHT ♡','LOVE NEVER DIES 🖤','I MISS YOU IN THE DARK','♡ YOU ARE MINE ♡','I WOULD HAUNT EVERY LIFETIME FOR YOU','OUR LITTLE WORLD IS WATCHING','KISS ME GOODBYE 💋💀','I’M STILL RIGHT BESIDE YOU','DEAD OR ALIVE, ALWAYS YOURS','SWEET DREAMS, MY LOVE ☠️','I KEPT YOUR HEART','DO YOU STILL LOVE ME?','♡ FOREVER ♡','RUN… I’LL WAIT FOR YOU','DON’T FORGET US 🥀','YOU LOOK BEAUTIFUL IN THE DARK','🖤💀🖤','☠️ KISS ME ☠️','I LOVE YOU. I LOVE YOU. I LOVE YOU.'
+ 'DON’T LOOK BEHIND YOU',
+ 'I LOVE YOU… EVEN HERE ♡',
+ 'TILL DEATH… AND AFTER ☠️',
+ 'LOVE NEVER DIES 🖤',
+ 'OUR LITTLE WORLD IS WATCHING',
+ 'I’M STILL HERE',
+ 'FOREVER IS A LONG TIME 💀',
+ '♡ I’LL FIND YOU IN EVERY LIFETIME ♡'
 ];
 function ensureGhostHellLayer(){
  let layer=document.getElementById('ghostHellLayer');
@@ -3746,26 +3752,35 @@ function ensureGhostHellLayer(){
 function throwGhostWords(){
  if(!document.body.classList.contains('horror-theme'))return;
  const layer=ensureGhostHellLayer();
- const burst=2+Math.floor(Math.random()*3);
- for(let i=0;i<burst;i++){
-  const word=document.createElement('div');word.className='ghost-hell-word';
-  word.textContent=ghostHellPhrases[Math.floor(Math.random()*ghostHellPhrases.length)];
-  word.style.left=(2+Math.random()*76)+'vw';word.style.top=(4+Math.random()*84)+'vh';
-  word.style.setProperty('--word-tilt',((Math.random()-.5)*27)+'deg');
-  word.style.setProperty('--word-life',(5.8+Math.random()*3.8)+'s');
-  word.style.setProperty('--word-size',`clamp(${18+Math.random()*20}px,${2.5+Math.random()*3.4}vw,${34+Math.random()*42}px)`);
-  word.style.setProperty('--word-color',['#fff0f3','#ff315c','#ff9bb2','#f4e2e7','#ffffff'][Math.floor(Math.random()*5)]);
-  word.style.setProperty('--word-font',Math.random()<.5?'Georgia,serif':'Impact, Haettenschweiler, sans-serif');
-  word.style.setProperty('--word-spacing',(Math.random()*.2+.02)+'em');
-  layer.appendChild(word);setTimeout(()=>word.remove(),10000);
- }
- while(layer.children.length>48)layer.firstElementChild.remove();
+ // Keep only one phrase on screen at a time to avoid visual clutter and lag.
+ layer.innerHTML='';
+ const word=document.createElement('div');word.className='ghost-hell-word';
+ word.textContent=ghostHellPhrases[Math.floor(Math.random()*ghostHellPhrases.length)];
+ word.style.left=(8+Math.random()*55)+'vw';
+ word.style.top=(18+Math.random()*58)+'vh';
+ word.style.setProperty('--word-tilt',((Math.random()-.5)*16)+'deg');
+ word.style.setProperty('--word-life',(7+Math.random()*1.5)+'s');
+ word.style.setProperty('--word-size',`clamp(20px,${2.5+Math.random()*2.2}vw,48px)`);
+ word.style.setProperty('--word-color',['#fff0f3','#ff315c','#ff9bb2','#f4e2e7'][Math.floor(Math.random()*4)]);
+ word.style.setProperty('--word-font',Math.random()<.5?'Georgia,serif':'Impact, Haettenschweiler, sans-serif');
+ word.style.setProperty('--word-spacing',(Math.random()*.14+.04)+'em');
+ layer.appendChild(word);
+ setTimeout(()=>{if(word.isConnected)word.remove();},9000);
+}
+function scheduleGhostHellText(){
+ clearTimeout(ghostHellTextTimer);
+ if(!document.body.classList.contains('horror-theme'))return;
+ ghostHellTextTimer=setTimeout(()=>{
+  if(!document.body.classList.contains('horror-theme'))return;
+  throwGhostWords();
+  scheduleGhostHellText();
+ },8500+Math.random()*2500);
 }
 function startGhostHell(){
  stopGhostHell();
  const layer=ensureGhostHellLayer();layer.innerHTML='';
  throwGhostWords();
- ghostHellTextTimer=setInterval(()=>{if(document.body.classList.contains('horror-theme'))throwGhostWords();},430+Math.random()*220);
+ scheduleGhostHellText();
  ghostHellPulseTimer=setInterval(()=>{
   if(!document.body.classList.contains('horror-theme'))return;
   document.body.classList.add('ghost-hell-hit');
@@ -3773,7 +3788,7 @@ function startGhostHell(){
  },850+Math.random()*850);
 }
 function stopGhostHell(){
- clearInterval(ghostHellTextTimer);clearInterval(ghostHellPulseTimer);
+ clearTimeout(ghostHellTextTimer);clearInterval(ghostHellPulseTimer);
  ghostHellTextTimer=null;ghostHellPulseTimer=null;
  document.body.classList.remove('ghost-hell-hit');
  const layer=document.getElementById('ghostHellLayer');if(layer)layer.innerHTML='';
