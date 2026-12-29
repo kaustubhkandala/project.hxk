@@ -1758,7 +1758,6 @@ body.horror-theme .memory-card img,body.horror-theme .gallery img{animation:haun
 
 /* The complete reset control belongs to the normal Love Mode page only. */
 .fresh-start-wrap{display:block}
-body.horror-theme .fresh-start-wrap{display:none!important}
 
 /* LOVE COUNTERS + SECRET WORLD BUTTON SPACING */
 .love-action-item{min-width:0;text-align:center}.love-action-item .love-action-button{width:100%}.love-action-progress{display:block;margin-top:5px;font:9px 'DM Sans',sans-serif;letter-spacing:1.2px;color:#ffd1e4;opacity:.82}
@@ -2286,13 +2285,11 @@ body.horror-theme #ghostPhotoLayer{opacity:1}
     <p style="margin-top:20px">IN THIS WORLD AND EVERY LITTLE WORLD AFTER. ❤️</p>
     <p style="margin-top:25px;opacity:.7">Just us. Always.</p>
     <div style="font-size:25px;margin-top:15px">♡ ♥ ♡</div>
+    <div class="fresh-start-wrap" style="text-align:center;padding:0 20px 55px;margin-top:28px;">
+        <button id="storyActionButton" type="button" onclick="handleStoryActionButton()" style="border:1px solid rgba(255,170,195,.55);background:rgba(80,10,35,.16);color:inherit;border-radius:999px;padding:12px 28px;font:inherit;font-size:11px;letter-spacing:2px;cursor:pointer;box-shadow:0 0 22px rgba(255,90,145,.12);transition:transform .25s,background .25s;">↻ START OUR STORY AGAIN</button>
+        <div id="storyActionCaption" style="font-size:9px;letter-spacing:1.5px;opacity:.52;margin-top:10px;">A BRAND NEW LITTLE BEGINNING ♡</div>
+    </div>
 </footer>
-
-<!-- ONE COMPLETE FRESH-START BUTTON -->
-<div class="fresh-start-wrap" style="text-align:center;padding:0 20px 55px;margin-top:-12px;">
-    <button type="button" onclick="resetOurLittleWorld()" style="border:1px solid rgba(255,170,195,.55);background:rgba(80,10,35,.16);color:inherit;border-radius:999px;padding:12px 22px;font:inherit;font-size:11px;letter-spacing:2px;cursor:pointer;box-shadow:0 0 22px rgba(255,90,145,.12);transition:transform .25s,background .25s;">↻ START OUR STORY AGAIN</button>
-    <div style="font-size:9px;letter-spacing:1.5px;opacity:.52;margin-top:10px;">A BRAND NEW LITTLE BEGINNING ♡</div>
-</div>
 
 </div>
 
@@ -3745,6 +3742,31 @@ function resetOurLittleWorld(){
   });
   window.location.reload();
 }
+
+// The same footer control changes purpose with the active theme.
+function handleStoryActionButton(){
+  const inHorror = document.body.classList.contains('horror-theme') ||
+    document.body.classList.contains('ghost-opening') ||
+    document.body.classList.contains('ghost-freeze') ||
+    document.body.classList.contains('ghost-glitching');
+  if(inHorror) window.skipFirstHorrorExperience();
+  else resetOurLittleWorld();
+}
+function syncStoryActionButton(){
+  const button=document.getElementById('storyActionButton');
+  const caption=document.getElementById('storyActionCaption');
+  if(!button) return;
+  const inHorror = document.body.classList.contains('horror-theme') ||
+    document.body.classList.contains('ghost-opening') ||
+    document.body.classList.contains('ghost-freeze') ||
+    document.body.classList.contains('ghost-glitching');
+  button.textContent=inHorror?'SKIP → LOVE ♡':'↻ START OUR STORY AGAIN';
+  if(caption) caption.textContent=inHorror?'BACK TO LOVE MODE ♡':'A BRAND NEW LITTLE BEGINNING ♡';
+}
+const storyActionThemeObserver=new MutationObserver(syncStoryActionButton);
+storyActionThemeObserver.observe(document.body,{attributes:true,attributeFilter:['class']});
+document.addEventListener('DOMContentLoaded',syncStoryActionButton);
+syncStoryActionButton();
 </script>
 
 
@@ -3765,6 +3787,41 @@ body.ghost-opening #main{filter:brightness(.72)}
  // Keep the manual Ghost Mode switch hidden during the automatic first experience.
  if(ghostButton) ghostButton.style.display='none';
  let openingPlayed=false;
+ let skipRequested=false;
+ let automaticReturnTimer=null;
+ window.skipFirstHorrorExperience=function(){
+  // Stop the first automatic horror sequence without touching saved progress.
+  skipRequested=true;
+  if(automaticReturnTimer!==null){clearTimeout(automaticReturnTimer);automaticReturnTimer=null;}
+  document.body.classList.remove('ghost-opening','ghost-freeze','ghost-glitching','horror-theme');
+  const curtain=document.getElementById('batEntryCurtain');
+  if(curtain){curtain.classList.remove('active');curtain.setAttribute('aria-hidden','true');curtain.querySelectorAll('.flying-bat').forEach(x=>x.remove());}
+  const finale=document.getElementById('ghostFinale');
+  if(finale){finale.classList.remove('active','closing');finale.setAttribute('aria-hidden','true');}
+  const takeover=document.getElementById('ghostTakeover');
+  if(takeover){takeover.classList.remove('active');takeover.setAttribute('aria-hidden','true');}
+  ghostThemeOn=false;
+  clearTimeout(ghostGlitchTimer);
+  clearTimeout(ghostSurpriseTimer);
+  clearTimeout(ghostSurpriseHide);
+  ghostNavigationBusy=false;
+  stopGhostAmbience();
+  const photoLayer=document.getElementById('ghostPhotoLayer');
+  if(photoLayer)photoLayer.innerHTML='';
+  if(ghostButton){
+   ghostButton.style.display='';
+   ghostButton.dataset.busy='false';
+   ghostButton.setAttribute('aria-pressed','false');
+   ghostButton.setAttribute('aria-label','Turn ghost theme on');
+  }
+  const ghostLabel=document.getElementById('ghostThemeLabel');
+  if(ghostLabel)ghostLabel.textContent='👻 GHOST MODE OFF';
+  const loveTrack=document.getElementById('music');
+  if(loveTrack){
+   loveTrack.volume=0.35;
+   loveTrack.play().then(()=>setLoveMusicToggle(true)).catch(()=>setLoveMusicToggle(false));
+  }
+ };
  function showRedBatEntry(){
   return new Promise(resolve=>{
    if(!curtain){resolve();return;}
@@ -3785,10 +3842,11 @@ body.ghost-opening #main{filter:brightness(.72)}
   openingPlayed=true;
   document.body.classList.add('ghost-opening');
   showRedBatEntry().then(()=>{
+   if(skipRequested)return;
    document.body.classList.remove('ghost-opening');
    if(!document.body.classList.contains('horror-theme')) window.toggleGhostTheme();
-   // One automatic return only. The button becomes available after the first two-minute experience.
-   setTimeout(async ()=>{
+   // One automatic return only. The manual Ghost switch appears after the first experience.
+   automaticReturnTimer=setTimeout(async ()=>{
     if(document.body.classList.contains('horror-theme')) {
      await showGhostFinale();
      if(document.body.classList.contains('horror-theme')) window.toggleGhostTheme();
@@ -3844,49 +3902,22 @@ function showGhostFinale(){
 
 
 <style id="baitikochi-lyric-popups-style">
-#baitikochiLyricPopups{
-  position:fixed;inset:0;z-index:9998;pointer-events:none;overflow:hidden;
-}
+/* A quiet, editorial lyric treatment kept strictly inside the left margin. */
+#baitikochiLyricPopups{position:fixed;inset:0;z-index:9998;pointer-events:none;overflow:hidden}
 #baitikochiLyricPopups .lyric-pop{
-  position:absolute;left:var(--lyric-x,12vw);top:var(--lyric-y,50%);
-  display:flex;align-items:center;gap:12px;max-width:min(42vw,440px);
-  padding:0;border:0;border-radius:0;background:none;box-shadow:none;
-  backdrop-filter:none;-webkit-backdrop-filter:none;
-  opacity:0;transform:translate3d(-18px,18px,0) scale(.88);
-  filter:blur(5px);
-  will-change:transform,opacity,filter;
+  position:absolute;left:clamp(12px,var(--lyric-x,5vw),7vw);top:clamp(150px,var(--lyric-y,48vh),76vh);
+  width:min(25vw,285px);max-width:25vw;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:8px;padding:0;border:0;border-radius:0;background:none;box-shadow:none;text-align:center;opacity:0;
+  transform:translate3d(-12px,18px,0) scale(.94);filter:blur(5px);will-change:transform,opacity,filter;
 }
-#baitikochiLyricPopups.visible .lyric-pop{
-  animation:lyricDreamAppear 4.2s cubic-bezier(.2,.65,.25,1) both;
-}
-#baitikochiLyricPopups .lyric-emoji{
-  flex:0 0 auto;font-size:clamp(54px,7vw,92px);line-height:1;
-  filter:drop-shadow(0 8px 18px rgba(255,157,197,.32));
-  animation:lyricEmojiFloat 3.8s ease-in-out infinite;
-}
-#baitikochiLyricPopups .lyric-words{
-  color:#71324f;font:700 clamp(18px,2vw,27px)/1.2 Georgia,serif;
-  letter-spacing:.025em;text-shadow:0 2px 14px rgba(255,255,255,.95),0 0 24px rgba(255,190,215,.65);
-}
-@keyframes lyricDreamAppear{
-  0%{opacity:0;transform:translate3d(-22px,24px,0) scale(.86);filter:blur(7px)}
-  16%{opacity:1;transform:translate3d(0,0,0) scale(1);filter:blur(0)}
-  72%{opacity:1;transform:translate3d(12px,-10px,0) scale(1.025);filter:blur(0)}
-  100%{opacity:0;transform:translate3d(30px,-32px,0) scale(1.08);filter:blur(7px)}
-}
-@keyframes lyricEmojiFloat{
-  0%,100%{transform:translateY(0) rotate(-4deg)}
-  50%{transform:translateY(-12px) rotate(4deg)}
-}
-@media(max-width:700px){
-  #baitikochiLyricPopups .lyric-pop{max-width:72vw;gap:9px}
-  #baitikochiLyricPopups .lyric-emoji{font-size:58px}
-  #baitikochiLyricPopups .lyric-words{font-size:18px}
-}
-@media(prefers-reduced-motion:reduce){
-  #baitikochiLyricPopups.visible .lyric-pop{animation:none;opacity:1;filter:none;transform:none}
-  #baitikochiLyricPopups .lyric-emoji{animation:none}
-}
+#baitikochiLyricPopups .lyric-pop:after{content:"";display:block;width:42px;height:1px;margin-top:2px;background:linear-gradient(90deg,transparent,#f2b6cc,transparent);box-shadow:0 0 12px rgba(255,190,215,.5)}
+#baitikochiLyricPopups.visible .lyric-pop{animation:lyricDreamAppear 4.1s cubic-bezier(.2,.65,.25,1) both}
+#baitikochiLyricPopups .lyric-emoji{display:block;flex:0 0 auto;font-family:"Apple Color Emoji","Segoe UI Emoji",sans-serif;font-size:clamp(58px,6.5vw,82px);line-height:1.08;filter:drop-shadow(0 5px 15px rgba(255,185,211,.32));animation:lyricEmojiFloat 3.8s ease-in-out infinite}
+#baitikochiLyricPopups .lyric-words{display:block;max-width:100%;color:#fff0f4;font:italic 600 clamp(19px,2.15vw,28px)/1.08 "Cormorant Garamond",Georgia,serif;letter-spacing:.015em;text-shadow:0 2px 5px rgba(24,8,20,.9),0 0 17px rgba(255,166,201,.72);text-wrap:balance}
+@keyframes lyricDreamAppear{0%{opacity:0;transform:translate3d(-15px,20px,0) scale(.9);filter:blur(6px)}18%{opacity:1;transform:translate3d(0,0,0) scale(1);filter:blur(0)}72%{opacity:1;transform:translate3d(3px,-8px,0) scale(1.015);filter:blur(0)}100%{opacity:0;transform:translate3d(9px,-22px,0) scale(1.035);filter:blur(5px)}}
+@keyframes lyricEmojiFloat{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-8px) rotate(3deg)}}
+@media(max-width:700px){#baitikochiLyricPopups .lyric-pop{left:10px;width:min(34vw,150px);max-width:34vw;gap:6px}#baitikochiLyricPopups .lyric-emoji{font-size:clamp(42px,11vw,58px)}#baitikochiLyricPopups .lyric-words{font-size:clamp(15px,4vw,19px)}}
+@media(prefers-reduced-motion:reduce){#baitikochiLyricPopups.visible .lyric-pop{animation:none;opacity:1;filter:none;transform:none}#baitikochiLyricPopups .lyric-emoji{animation:none}}
 </style>
 <div id="baitikochiLyricPopups" aria-live="polite" aria-atomic="true" aria-hidden="true">
   <div class="lyric-pop"><span class="lyric-emoji" id="baitikochiLyricEmoji">📻</span><span class="lyric-words" id="baitikochiLyricWords">FM lo</span></div>
@@ -3963,9 +3994,10 @@ function showGhostFinale(){
       emojiNode.textContent=cues[next][1];
       wordsNode.textContent=cues[next][2];
       // Wander through different spots across the left side instead of staying fixed.
+      // Keep every lyric within the left-side visual rail, away from the hero copy.
       const spots=[
-        [7,18],[23,34],[11,52],[29,68],[5,78],[19,24],
-        [32,46],[9,64],[25,82],[14,40],[34,20],[6,57]
+        [4,24],[5,36],[3,49],[6,62],[4,73],[7,29],
+        [3,42],[6,55],[4,68],[5,32],[3,58],[6,76]
       ];
       const spot=spots[next%spots.length];
       layer.style.setProperty('--lyric-x',spot[0]+'vw');
