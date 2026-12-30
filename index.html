@@ -1957,6 +1957,48 @@ body.ghost-screen-hit::after{opacity:1!important;filter:brightness(.38) contrast
 }
 </style>
 
+<!-- Supabase browser client for shared lists (GitHub Pages; no npm build needed) -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(function(){
+  const SUPABASE_URL = 'https://csxmldvkhkgfkhcnejxo.supabase.co';
+  const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_ArOOeiYaS4VV4R45f8u6FQ_zfCDExKp';
+  if (!window.supabase || !window.supabase.createClient) return;
+  const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+  window.ourWorldSupabase = client;
+  window.ourWorldCloudUpsert = async function(row){
+    const {error} = await client.from('shared_items').upsert(row);
+    if(error) console.warn('Our Little World sync could not save an item:', error.message);
+  };
+  window.ourWorldCloudDelete = async function(id){
+    if(!id) return;
+    const {error} = await client.from('shared_items').delete().eq('id', id);
+    if(error) console.warn('Our Little World sync could not remove an item:', error.message);
+  };
+  window.ourWorldCloudFetch = async function(){
+    const {data,error} = await client.from('shared_items').select('*').order('created_at',{ascending:true});
+    if(error){ console.warn('Our Little World sync could not load shared items:', error.message); return null; }
+    return data || [];
+  };
+  let refreshTimer;
+  const refresh = async () => {
+    const rows = await window.ourWorldCloudFetch();
+    if(!rows) return;
+    if(window.applyOurWorldBucketRows) window.applyOurWorldBucketRows(rows.filter(r=>r.section==='bucket_list'));
+    if(window.applyOurWorldJournalRows) window.applyOurWorldJournalRows(rows.filter(r=>r.section==='suggestions' || r.section==='disagreements'));
+  };
+  window.refreshOurWorldCloud = refresh;
+  try {
+    client.channel('our-world-shared-items')
+      .on('postgres_changes',{event:'*',schema:'public',table:'shared_items'},()=>{
+        clearTimeout(refreshTimer); refreshTimer=setTimeout(refresh,450);
+      }).subscribe();
+  } catch(e) { console.warn('Live sync subscription unavailable; periodic refresh will still run.'); }
+  document.addEventListener('visibilitychange',()=>{ if(!document.hidden) refresh(); });
+  window.addEventListener('online',refresh);
+  setInterval(()=>{ if(!document.hidden) refresh(); },15000);
+})();
+</script>
 </head>
 
 <body>
@@ -3595,6 +3637,7 @@ try {
 } catch(error) {
     bucketItems = [];
 }
+bucketItems.forEach(item => { if(!item.id) item.id = (crypto.randomUUID ? crypto.randomUUID() : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{const r=Math.random()*16|0;return (c==='x'?r:(r&3|8)).toString(16)})); });
 
 function saveBucketList() {
     localStorage.setItem("ourLittleBucketList",JSON.stringify(bucketItems));
@@ -3627,6 +3670,8 @@ function renderBucketList() {
         checkbox.addEventListener("change",() => {
             bucketItems[index].completed = checkbox.checked;
             saveBucketList();
+            const changed = bucketItems[index];
+            if(window.ourWorldCloudUpsert) window.ourWorldCloudUpsert({id:changed.id,section:'bucket_list',created_by:'Him',title:changed.text,details:'',status:changed.completed?'completed':'pending'});
             renderBucketList();
             if(checkbox.checked) createBurst();
         });
@@ -3642,8 +3687,10 @@ function renderBucketList() {
         deleteButton.setAttribute("aria-label","Delete this dream");
 
         deleteButton.addEventListener("click",() => {
+            const removed = bucketItems[index];
             bucketItems.splice(index,1);
             saveBucketList();
+            if(removed && window.ourWorldCloudDelete) window.ourWorldCloudDelete(removed.id);
             renderBucketList();
         });
 
@@ -3662,12 +3709,11 @@ function addBucketItem() {
         return;
     }
 
-    bucketItems.push({
-        text:dream,
-        completed:false
-    });
+    const newDream = {id:(crypto.randomUUID ? crypto.randomUUID() : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{const r=Math.random()*16|0;return (c==='x'?r:(r&3|8)).toString(16)})),text:dream,completed:false};
+    bucketItems.push(newDream);
 
     saveBucketList();
+    if(window.ourWorldCloudUpsert) window.ourWorldCloudUpsert({id:newDream.id,section:'bucket_list',created_by:'Him',title:newDream.text,details:'',status:'pending'});
     renderBucketList();
 
     bucketInput.value = "";
@@ -3682,6 +3728,28 @@ bucketInput.addEventListener("keydown",(event) => {
 });
 
 renderBucketList();
+
+async function syncBucketListFromCloud(){
+    if(!window.ourWorldCloudFetch) return;
+    const alreadyMigrated = localStorage.getItem('ourWorldBucketMigrated_v1') === 'yes';
+    if(!alreadyMigrated && bucketItems.length){
+        for(const item of bucketItems){
+            if(!item.id) item.id = (crypto.randomUUID ? crypto.randomUUID() : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{const r=Math.random()*16|0;return (c==='x'?r:(r&3|8)).toString(16)}));
+            await window.ourWorldCloudUpsert({id:item.id,section:'bucket_list',created_by:'Him',title:item.text,details:'',status:item.completed?'completed':'pending'});
+        }
+    }
+    const rows = await window.ourWorldCloudFetch();
+    if(!rows) return;
+    bucketItems = rows.filter(row=>row.section==='bucket_list').map(row=>({id:row.id,text:row.title,completed:row.status==='completed'}));
+    localStorage.setItem('ourWorldBucketMigrated_v1','yes');
+    saveBucketList(); renderBucketList();
+}
+window.applyOurWorldBucketRows = function(rows){
+    if(localStorage.getItem('ourWorldBucketMigrated_v1')!=='yes') return;
+    bucketItems = rows.map(row=>({id:row.id,text:row.title,completed:row.status==='completed'}));
+    saveBucketList(); renderBucketList();
+};
+syncBucketListFromCloud();
 
 </script>
 
@@ -4428,7 +4496,7 @@ nav .nav-links a.love-actions-nav {
 
 
 <script>
-/* Suggestion Box and Our Disagreements — saved locally in this browser */
+/* Suggestion Box and Our Disagreements — local display + Supabase shared sync */
 (function(){
  const overlay=document.getElementById('heartJournalOverlay');
  if(!overlay)return;
@@ -4436,24 +4504,54 @@ nav .nav-links a.love-actions-nav {
  let current='suggestions'; let suggestions=[], disagreements=[];
  const read=(key)=>{try{const v=JSON.parse(localStorage.getItem(key)||'[]');return Array.isArray(v)?v:[]}catch(e){return[]}};
  suggestions=read(keys.suggestions);disagreements=read(keys.disagreements);
+ const makeId=()=>crypto.randomUUID?crypto.randomUUID():'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{const r=Math.random()*16|0;return (c==='x'?r:(r&3|8)).toString(16)});
+ [...suggestions,...disagreements].forEach(x=>{if(!x.id)x.id=makeId()});
  const esc=(v)=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const save=()=>{try{localStorage.setItem(keys.suggestions,JSON.stringify(suggestions));localStorage.setItem(keys.disagreements,JSON.stringify(disagreements))}catch(e){alert('Your browser storage is full. Please remove a few old entries and try again.')}};
+ const toCloudRow=(type,x)=>{
+   if(type==='suggestions') return {id:x.id,section:'suggestions',created_by:x.name==='her'?'Her':'Him',title:x.text,details:JSON.stringify({category:x.category||'Random little thoughts',date:x.date||''}),status:'pending'};
+   return {id:x.id,section:'disagreements',created_by:x.name==='her'?'Her':'Him',title:x.what,details:JSON.stringify({reason:x.reason||'',date:x.date||'',feelings:x.feelings||'',wish:x.wish||''}),status:x.resolved?'resolved':'pending'};
+ };
+ const fromCloudRow=row=>{
+   let extra={}; try{extra=JSON.parse(row.details||'{}')||{}}catch(e){}
+   if(row.section==='suggestions') return {id:row.id,text:row.title,name:row.created_by==='Her'?'her':'him',category:extra.category||'Random little thoughts',date:extra.date||new Date(row.created_at||Date.now()).toLocaleDateString()};
+   return {id:row.id,what:row.title,reason:extra.reason||'',feelings:extra.feelings||'',wish:extra.wish||'',name:row.created_by==='Her'?'her':'him',date:extra.date||new Date(row.created_at||Date.now()).toISOString().slice(0,10),resolved:row.status==='resolved'};
+ };
+ const pushCloud=(type,x)=>{if(window.ourWorldCloudUpsert)window.ourWorldCloudUpsert(toCloudRow(type,x));};
  window.openHeartJournal=(tab='suggestions')=>{switchHeartJournal(tab);overlay.classList.add('active');overlay.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';renderJournal()};
  window.closeHeartJournal=(event)=>{if(event&&event.target!==overlay)return;overlay.classList.remove('active');overlay.setAttribute('aria-hidden','true');document.body.style.overflow=''};
  window.switchHeartJournal=(tab)=>{current=tab==='disagreements'?'disagreements':'suggestions';document.getElementById('suggestionsView').hidden=current!=='suggestions';document.getElementById('disagreementsView').hidden=current!=='disagreements';document.getElementById('journalSuggestionsTab').classList.toggle('active',current==='suggestions');document.getElementById('journalDisagreementsTab').classList.toggle('active',current==='disagreements');document.getElementById('heartJournalTitle').textContent=current==='suggestions'?'A little thing to suggest ♡':'Even when we disagree, it’s us ♡';document.getElementById('heartJournalIntro').textContent=current==='suggestions'?'Little thoughts can make our world even better.':'A gentle place to understand what happened and how we can do better together.';renderJournal()};
  function renderJournal(){
   const s=document.getElementById('suggestionEntries');document.getElementById('suggestionCount').textContent=suggestions.length+' '+(suggestions.length===1?'idea':'ideas');
-  s.innerHTML=suggestions.length?suggestions.slice().reverse().map((x,rev)=>{const i=suggestions.length-1-rev;return `<article class="journal-entry"><div class="journal-entry-top"><span>${esc(x.category)} · ${esc(x.date)}</span><span>${esc(x.name==='him'?'Him':x.name==='her'?'Her':x.name||'A little thought')}</span></div><p>${esc(x.text)}</p><div class="journal-entry-actions"><button type="button" onclick="deleteJournalEntry('suggestions',${i})">Remove</button></div></article>`}).join(''):'<div class="journal-empty">Our little suggestion box is waiting for its first idea. ♡</div>';
+  s.innerHTML=suggestions.slice().reverse().map((x,rev)=>{const i=suggestions.length-1-rev;return `<article class="journal-entry"><div class="journal-entry-top"><span>${esc(x.category)} · ${esc(x.date)}</span><span>${esc(x.name==='him'?'Him':x.name==='her'?'Her':x.name||'A little thought')}</span></div><p>${esc(x.text)}</p><div class="journal-entry-actions"><button type="button" onclick="deleteJournalEntry('suggestions',${i})">Remove</button></div></article>`}).join('')||'<div class="journal-empty">Our little suggestion box is waiting for its first idea. ♡</div>';
   const d=document.getElementById('disagreementEntries');const resolved=disagreements.filter(x=>x.resolved).length;document.getElementById('disagreementTotal').textContent=disagreements.length;document.getElementById('disagreementResolved').textContent=resolved;document.getElementById('disagreementOpen').textContent=disagreements.length-resolved;
-  d.innerHTML=disagreements.length?disagreements.slice().reverse().map((x,rev)=>{const i=disagreements.length-1-rev;return `<article class="journal-entry"><div class="journal-entry-top"><span>${esc(x.date)} · ${x.resolved?'♡ RESOLVED':'STILL WORKING ON IT'}</span><span>${esc(x.name==='him'?'Him':x.name==='her'?'Her':x.name||'Us')}</span></div><p><b>What happened:</b> ${esc(x.what)}
-<b>Reason:</b> ${esc(x.reason)}${x.feelings||x.wish?'\n<b>Extra note:</b> '+esc([x.feelings,x.wish].filter(Boolean).join(' · ')):''}</p><div class="journal-entry-actions">${x.resolved?'':`<button class="resolve" type="button" onclick="resolveJournalEntry(${i})">Mark resolved ♡</button>`}<button type="button" onclick="deleteJournalEntry('disagreements',${i})">Remove</button></div></article>`}).join(''):'<div class="journal-empty">No disagreements recorded. Here’s to gentle conversations. ♡</div>';
+  d.innerHTML=disagreements.slice().reverse().map((x,rev)=>{const i=disagreements.length-1-rev;return `<article class="journal-entry"><div class="journal-entry-top"><span>${esc(x.date)} · ${x.resolved?'♡ RESOLVED':'STILL WORKING ON IT'}</span><span>${esc(x.name==='him'?'Him':x.name==='her'?'Her':x.name||'Us')}</span></div><p><b>What happened:</b> ${esc(x.what)}
+<b>Reason:</b> ${esc(x.reason)}${x.feelings||x.wish?'<br><b>Extra note:</b> '+esc([x.feelings,x.wish].filter(Boolean).join(' · ')):''}</p><div class="journal-entry-actions">${x.resolved?'':`<button class="resolve" type="button" onclick="resolveJournalEntry(${i})">Mark resolved ♡</button>`}<button type="button" onclick="deleteJournalEntry('disagreements',${i})">Remove</button></div></article>`}).join('')||'<div class="journal-empty">No disagreements recorded. Here’s to gentle conversations. ♡</div>';
  }
- document.getElementById('suggestionForm').addEventListener('submit',e=>{e.preventDefault();const text=document.getElementById('suggestionText').value.trim();if(!text)return;suggestions.push({text,name:document.getElementById('suggestionName').value,category:document.getElementById('suggestionCategory').value,date:new Date().toLocaleDateString()});save();e.target.reset();renderJournal()});
- document.getElementById('disagreementForm').addEventListener('submit',e=>{e.preventDefault();const get=id=>document.getElementById(id).value.trim();const date=get('disagreementDate')||new Date().toISOString().slice(0,10);disagreements.push({what:get('disagreementWhat'),reason:get('disagreementReason'),feelings:'',wish:'',name:get('disagreementName'),date,resolved:false});save();e.target.reset();document.getElementById('disagreementDate').value='';renderJournal()});
- window.resolveJournalEntry=i=>{if(!disagreements[i])return;disagreements[i].resolved=true;save();renderJournal()};
- window.deleteJournalEntry=(type,i)=>{const arr=type==='suggestions'?suggestions:disagreements;if(!arr[i]||!confirm('Remove this entry from this browser?'))return;arr.splice(i,1);save();renderJournal()};
+ document.getElementById('suggestionForm').addEventListener('submit',e=>{e.preventDefault();const text=document.getElementById('suggestionText').value.trim();if(!text)return;const item={id:makeId(),text,name:document.getElementById('suggestionName').value,category:document.getElementById('suggestionCategory').value,date:new Date().toLocaleDateString()};suggestions.push(item);save();pushCloud('suggestions',item);e.target.reset();renderJournal()});
+ document.getElementById('disagreementForm').addEventListener('submit',e=>{e.preventDefault();const get=id=>document.getElementById(id).value.trim();const date=get('disagreementDate')||new Date().toISOString().slice(0,10);const item={id:makeId(),what:get('disagreementWhat'),reason:get('disagreementReason'),feelings:'',wish:'',name:get('disagreementName'),date,resolved:false};disagreements.push(item);save();pushCloud('disagreements',item);e.target.reset();document.getElementById('disagreementDate').value='';renderJournal()});
+ window.resolveJournalEntry=i=>{if(!disagreements[i])return;disagreements[i].resolved=true;save();pushCloud('disagreements',disagreements[i]);renderJournal()};
+ window.deleteJournalEntry=(type,i)=>{const arr=type==='suggestions'?suggestions:disagreements;if(!arr[i]||!confirm('Remove this entry from our shared journal?'))return;const removed=arr[i];arr.splice(i,1);save();if(window.ourWorldCloudDelete)window.ourWorldCloudDelete(removed.id);renderJournal()};
+ window.applyOurWorldJournalRows=function(rows){
+   if(localStorage.getItem('ourWorldJournalMigrated_v1')!=='yes') return;
+   suggestions=rows.filter(r=>r.section==='suggestions').map(fromCloudRow);
+   disagreements=rows.filter(r=>r.section==='disagreements').map(fromCloudRow);
+   save();renderJournal();
+ };
+ async function syncJournalFromCloud(){
+   if(!window.ourWorldCloudFetch)return;
+   const alreadyMigrated=localStorage.getItem('ourWorldJournalMigrated_v1')==='yes';
+   if(!alreadyMigrated){
+     for(const item of suggestions) await window.ourWorldCloudUpsert(toCloudRow('suggestions',item));
+     for(const item of disagreements) await window.ourWorldCloudUpsert(toCloudRow('disagreements',item));
+   }
+   const rows=await window.ourWorldCloudFetch();if(!rows)return;
+   suggestions=rows.filter(r=>r.section==='suggestions').map(fromCloudRow);
+   disagreements=rows.filter(r=>r.section==='disagreements').map(fromCloudRow);
+   localStorage.setItem('ourWorldJournalMigrated_v1','yes');save();renderJournal();
+ }
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&overlay.classList.contains('active'))closeHeartJournal()});
- renderJournal();
+ save();renderJournal();syncJournalFromCloud();
 })();
 </script>
 
