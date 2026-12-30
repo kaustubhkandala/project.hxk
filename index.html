@@ -1777,6 +1777,40 @@ body.horror-theme #ghostPhotoLayer{opacity:1}
 @media(prefers-reduced-motion:reduce){.ghost-floater{animation-duration:1.5s!important}}
 
 
+
+/* SUGGESTION BOX + DISAGREEMENT JOURNAL */
+nav .logo{margin-right:auto;justify-content:flex-start;flex-shrink:0;font-size:12px;gap:6px}
+nav .logo a{font-size:11px;letter-spacing:-.2px}
+nav .nav-links{flex:0 1 auto!important;width:auto!important;justify-content:flex-end!important;gap:6px 9px!important}
+nav .nav-links a.heart-journal-nav{display:inline-flex;align-items:center;justify-content:center;margin:0!important;padding:7px 10px;border:1px solid rgba(255,178,211,.32);border-radius:999px;background:rgba(255,255,255,.055);color:#ffe4f0;font:600 8px 'DM Sans',sans-serif!important;letter-spacing:.45px;white-space:nowrap;box-shadow:0 0 13px rgba(255,120,180,.07)}
+nav .nav-links a.suggestion-nav{border-color:rgba(255,194,220,.42);background:linear-gradient(110deg,rgba(255,145,190,.16),rgba(255,255,255,.04))}
+nav .nav-links a.disagreements-nav{border-color:rgba(198,159,220,.35);background:linear-gradient(110deg,rgba(169,124,204,.15),rgba(255,255,255,.04))}
+nav .nav-links a.heart-journal-nav:hover{transform:translateY(-2px);color:#fff;box-shadow:0 0 18px rgba(255,140,190,.2)}
+.heart-journal-overlay{position:fixed;inset:0;z-index:10080;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(9,5,13,.82);backdrop-filter:blur(15px);overflow-y:auto}
+.heart-journal-overlay.active{display:flex;animation:journalFade .25s ease}@keyframes journalFade{from{opacity:0}to{opacity:1}}
+.heart-journal-panel{position:relative;width:min(760px,100%);max-height:92vh;overflow-y:auto;padding:clamp(23px,4vw,42px);border:1px solid rgba(255,190,220,.28);border-radius:26px;background:radial-gradient(circle at 10% 0,rgba(255,130,185,.15),transparent 38%),linear-gradient(145deg,rgba(49,25,46,.98),rgba(20,14,30,.99));box-shadow:0 25px 90px rgba(0,0,0,.55),0 0 35px rgba(255,120,180,.1);color:#fff0f7}
+.heart-journal-close{position:absolute;top:16px;right:17px;width:37px;height:37px;border:1px solid rgba(255,190,220,.28);border-radius:50%;background:rgba(255,255,255,.07);color:#fff;font-size:23px}
+.heart-journal-kicker{text-align:center;color:#efb8d2;font:600 9px 'DM Sans',sans-serif;letter-spacing:3px;padding:5px 40px 0}
+.heart-journal-panel h2{text-align:center;margin:12px 0 7px;color:#ffe1ef;font:500 clamp(27px,5vw,39px) 'Playfair Display',serif}
+.heart-journal-intro{text-align:center;color:#d6b6c8;font:12px/1.7 'DM Sans',sans-serif;margin:0 auto 20px;max-width:520px}
+.heart-journal-tabs{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:0 0 20px}
+.heart-journal-tabs button{padding:10px 15px;border:1px solid rgba(255,190,220,.22);border-radius:22px;background:rgba(255,255,255,.045);color:#eac8d9;font:600 10px 'DM Sans',sans-serif}
+.heart-journal-tabs button.active{background:linear-gradient(110deg,rgba(255,125,180,.24),rgba(173,120,220,.2));border-color:rgba(255,180,215,.6);color:#fff;box-shadow:0 0 16px rgba(255,120,180,.12)}
+.journal-soft-note{padding:14px 16px;margin-bottom:18px;border:1px solid rgba(255,190,220,.17);border-radius:15px;background:rgba(255,255,255,.045);color:#e8cddd;font:12px/1.8 'DM Sans',sans-serif;text-align:center}
+.heart-journal-form{display:grid;gap:13px;padding:18px;border:1px solid rgba(255,190,220,.16);border-radius:18px;background:rgba(8,5,13,.24)}
+.heart-journal-form label{display:grid;gap:7px;color:#f5d8e6;font:600 10px 'DM Sans',sans-serif;letter-spacing:.3px}
+.heart-journal-form input,.heart-journal-form textarea,.heart-journal-form select{width:100%;min-width:0;padding:12px 13px;border:1px solid rgba(255,190,220,.2);border-radius:11px;outline:none;background:rgba(255,255,255,.055);color:#fff0f7;font:12px/1.6 'DM Sans',sans-serif;resize:vertical}
+.heart-journal-form select{cursor:pointer}.heart-journal-form select option{background:#28182a;color:#fff}.heart-journal-form textarea{min-height:58px}.heart-journal-form{gap:11px}.journal-soft-note{padding:12px 14px}.heart-journal-form input::placeholder,.heart-journal-form textarea::placeholder{color:#ad91a2}.heart-journal-form input:focus,.heart-journal-form textarea:focus,.heart-journal-form select:focus{border-color:#e99abd;box-shadow:0 0 0 3px rgba(255,150,195,.09)}
+.journal-form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.journal-submit{justify-self:center;margin-top:3px;padding:12px 22px;border:1px solid rgba(255,190,220,.42);border-radius:25px;background:linear-gradient(110deg,rgba(255,115,175,.28),rgba(162,112,210,.24));color:#fff;font:700 10px 'DM Sans',sans-serif;letter-spacing:1px}
+.journal-list-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:22px 2px 10px;color:#ffe1ef;font:600 14px 'Playfair Display',serif}.journal-list-heading small{color:#bda1b2;font:10px 'DM Sans',sans-serif}
+.journal-entries{display:grid;gap:10px}.journal-entry{padding:14px 15px;border:1px solid rgba(255,190,220,.16);border-radius:14px;background:rgba(255,255,255,.045)}.journal-entry-top{display:flex;justify-content:space-between;gap:10px;align-items:center;color:#ffc9df;font:600 10px 'DM Sans',sans-serif}.journal-entry p{margin:8px 0 0;color:#ead4df;font:12px/1.7 'DM Sans',sans-serif;white-space:pre-wrap;overflow-wrap:anywhere}.journal-entry .journal-entry-meta{color:#bda2b2;font-size:10px}.journal-entry-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:11px}.journal-entry-actions button{padding:7px 10px;border:1px solid rgba(255,190,220,.2);border-radius:18px;background:rgba(255,255,255,.05);color:#f4d9e6;font:600 9px 'DM Sans',sans-serif}.journal-entry-actions button.resolve{border-color:rgba(157,214,180,.35);color:#c9f0d5}.journal-empty{text-align:center;padding:22px 12px;color:#c5aabb;font:12px/1.8 'DM Sans',sans-serif;border:1px dashed rgba(255,190,220,.17);border-radius:14px}
+.journal-stats{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:15px 0}.journal-stats span{padding:8px 11px;border:1px solid rgba(255,190,220,.15);border-radius:20px;background:rgba(255,255,255,.04);color:#d7bdcb;font:10px 'DM Sans',sans-serif}.journal-stats b{color:#ffe2ef}.heart-journal-footer{text-align:center;margin:20px 0 0;color:#e9bcd1;font:italic 12px 'DM Sans',sans-serif}
+body.horror-theme nav .nav-links a.heart-journal-nav{background:rgba(30,10,16,.55);border-color:rgba(170,35,60,.45);color:#e7d5dc;box-shadow:none}
+body.horror-theme .heart-journal-panel{border-color:rgba(170,30,50,.35);background:linear-gradient(145deg,rgba(25,10,16,.99),rgba(8,5,10,.99))}
+@media(max-width:900px){nav .logo{flex:0 1 auto!important;justify-content:flex-start!important}nav .nav-links{flex:1 1 100%!important;width:100%!important;justify-content:center!important}}
+@media(max-width:650px){nav .logo{width:100%;justify-content:center!important;font-size:9px!important}nav .logo a{font-size:9px!important}nav .nav-links{gap:5px 7px!important}.heart-journal-panel{max-height:95vh;padding:23px 15px;border-radius:19px}.journal-form-row{grid-template-columns:1fr}.heart-journal-tabs button{font-size:9px;padding:9px 11px}}
+
 </style>
 <style id="cinematic-horror-overrides">
 /* CINEMATIC HORROR PASS — natural camera-like dread, not an arcade glitch */
@@ -2072,6 +2106,8 @@ body.ghost-screen-hit::after{opacity:1!important;filter:brightness(.38) contrast
         <a class="moojik-nav" href="#" onclick="openMoojik(); return false;" aria-label="Open Moojik music space">MOOJIK</a>
         <a href="#" onclick="openMovieNight(); return false;">MOVIE NIGHT ♡</a>
         <a class="love-actions-nav" href="#" onclick="openLoveActions(); return false;">KISS · HUG · PROMISE</a>
+        <a class="heart-journal-nav suggestion-nav" href="#" onclick="openHeartJournal('suggestions'); return false;">✧ SUGGESTION BOX</a>
+        <a class="heart-journal-nav disagreements-nav" href="#" onclick="openHeartJournal('disagreements'); return false;">♡ OUR DISAGREEMENTS</a>
     </div>
 </nav>
 
@@ -2637,6 +2673,47 @@ function toggleGhostTheme(){
     </div>
 </div>
 
+
+
+<!-- TWO LITTLE PLACES TO COMMUNICATE -->
+<div class="heart-journal-overlay" id="heartJournalOverlay" onclick="closeHeartJournal(event)" aria-hidden="true">
+  <section class="heart-journal-panel" role="dialog" aria-modal="true" aria-labelledby="heartJournalTitle" onclick="event.stopPropagation()">
+    <button class="heart-journal-close" type="button" onclick="closeHeartJournal()" aria-label="Close">×</button>
+    <div class="heart-journal-kicker">A SAFE LITTLE CORNER FOR US ♡</div>
+    <h2 id="heartJournalTitle">A little space for us</h2>
+    <p class="heart-journal-intro" id="heartJournalIntro">Little thoughts can make our world even better.</p>
+    <div class="heart-journal-tabs" role="tablist" aria-label="Our communication spaces">
+      <button type="button" id="journalSuggestionsTab" onclick="switchHeartJournal('suggestions')">✧ Suggestion Box</button>
+      <button type="button" id="journalDisagreementsTab" onclick="switchHeartJournal('disagreements')">♡ Our Disagreements</button>
+    </div>
+    <div id="suggestionsView" class="heart-journal-view">
+      <div class="journal-soft-note">A little space for wishes, date ideas and tiny changes that could make us happier. Every thought is welcome. 💗</div>
+      <form id="suggestionForm" class="heart-journal-form">
+        <label>Your little idea<textarea id="suggestionText" required maxlength="500" placeholder="Maybe we could go on a late-night drive..." rows="3"></textarea></label>
+        <div class="journal-form-row">
+          <label>Added by<select id="suggestionName" required><option value="him">Him</option><option value="her">Her</option></select></label>
+          <label>Category <select id="suggestionCategory"><option>Date ideas</option><option>Things to improve</option><option>Things to try</option><option>More quality time</option><option>Random little thoughts</option></select></label>
+        </div>
+        <button class="journal-submit" type="submit">DROP A LITTLE IDEA ♡</button>
+      </form>
+      <div class="journal-list-heading"><span>Our suggestions</span><small id="suggestionCount">0 ideas</small></div>
+      <div id="suggestionEntries" class="journal-entries"><div class="journal-empty">Our little suggestion box is waiting for its first idea. ♡</div></div>
+    </div>
+    <div id="disagreementsView" class="heart-journal-view" hidden>
+      <div class="journal-soft-note">No blame, no scorekeeping. Just a small note to help us understand each other. 🫶</div>
+      <form id="disagreementForm" class="heart-journal-form">
+        <label>What happened? <textarea id="disagreementWhat" required maxlength="320" placeholder="A short note about what happened..." rows="2"></textarea></label>
+        <label>What was the reason? <textarea id="disagreementReason" required maxlength="320" placeholder="The reason, misunderstanding or trigger..." rows="2"></textarea></label>
+        <div class="journal-form-row"><label>Added by<select id="disagreementName" required><option value="him">Him</option><option value="her">Her</option></select></label><label>Date <input id="disagreementDate" type="date"></label></div>
+        <button class="journal-submit" type="submit">SAVE THIS NOTE ♡</button>
+      </form>
+      <div class="journal-stats"><span><b id="disagreementTotal">0</b> recorded</span><span><b id="disagreementResolved">0</b> resolved</span><span><b id="disagreementOpen">0</b> still working on</span></div>
+      <div class="journal-list-heading"><span>Our little reset journal</span><small>Saved on this device</small></div>
+      <div id="disagreementEntries" class="journal-entries"><div class="journal-empty">No disagreements recorded. Here's to gentle conversations. ♡</div></div>
+    </div>
+    <div class="heart-journal-footer">We're not against each other. We're against the problem. ❤️</div>
+  </section>
+</div>
 
 <!-- INDIVIDUAL LOVE ACTION POPUPS -->
 <div class="love-detail-overlay" id="loveDetailOverlay" onclick="closeLoveDetail(event)">
@@ -4348,6 +4425,37 @@ nav .nav-links a.love-actions-nav {
     nav .nav-links a.moojik-nav {padding:5px 8px !important;}
 }
 </style>
+
+
+<script>
+/* Suggestion Box and Our Disagreements — saved locally in this browser */
+(function(){
+ const overlay=document.getElementById('heartJournalOverlay');
+ if(!overlay)return;
+ const keys={suggestions:'ourLittleWorldSuggestions_v1',disagreements:'ourLittleWorldDisagreements_v1'};
+ let current='suggestions'; let suggestions=[], disagreements=[];
+ const read=(key)=>{try{const v=JSON.parse(localStorage.getItem(key)||'[]');return Array.isArray(v)?v:[]}catch(e){return[]}};
+ suggestions=read(keys.suggestions);disagreements=read(keys.disagreements);
+ const esc=(v)=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const save=()=>{try{localStorage.setItem(keys.suggestions,JSON.stringify(suggestions));localStorage.setItem(keys.disagreements,JSON.stringify(disagreements))}catch(e){alert('Your browser storage is full. Please remove a few old entries and try again.')}};
+ window.openHeartJournal=(tab='suggestions')=>{switchHeartJournal(tab);overlay.classList.add('active');overlay.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';renderJournal()};
+ window.closeHeartJournal=(event)=>{if(event&&event.target!==overlay)return;overlay.classList.remove('active');overlay.setAttribute('aria-hidden','true');document.body.style.overflow=''};
+ window.switchHeartJournal=(tab)=>{current=tab==='disagreements'?'disagreements':'suggestions';document.getElementById('suggestionsView').hidden=current!=='suggestions';document.getElementById('disagreementsView').hidden=current!=='disagreements';document.getElementById('journalSuggestionsTab').classList.toggle('active',current==='suggestions');document.getElementById('journalDisagreementsTab').classList.toggle('active',current==='disagreements');document.getElementById('heartJournalTitle').textContent=current==='suggestions'?'A little thing to suggest ♡':'Even when we disagree, it’s us ♡';document.getElementById('heartJournalIntro').textContent=current==='suggestions'?'Little thoughts can make our world even better.':'A gentle place to understand what happened and how we can do better together.';renderJournal()};
+ function renderJournal(){
+  const s=document.getElementById('suggestionEntries');document.getElementById('suggestionCount').textContent=suggestions.length+' '+(suggestions.length===1?'idea':'ideas');
+  s.innerHTML=suggestions.length?suggestions.slice().reverse().map((x,rev)=>{const i=suggestions.length-1-rev;return `<article class="journal-entry"><div class="journal-entry-top"><span>${esc(x.category)} · ${esc(x.date)}</span><span>${esc(x.name==='him'?'Him':x.name==='her'?'Her':x.name||'A little thought')}</span></div><p>${esc(x.text)}</p><div class="journal-entry-actions"><button type="button" onclick="deleteJournalEntry('suggestions',${i})">Remove</button></div></article>`}).join(''):'<div class="journal-empty">Our little suggestion box is waiting for its first idea. ♡</div>';
+  const d=document.getElementById('disagreementEntries');const resolved=disagreements.filter(x=>x.resolved).length;document.getElementById('disagreementTotal').textContent=disagreements.length;document.getElementById('disagreementResolved').textContent=resolved;document.getElementById('disagreementOpen').textContent=disagreements.length-resolved;
+  d.innerHTML=disagreements.length?disagreements.slice().reverse().map((x,rev)=>{const i=disagreements.length-1-rev;return `<article class="journal-entry"><div class="journal-entry-top"><span>${esc(x.date)} · ${x.resolved?'♡ RESOLVED':'STILL WORKING ON IT'}</span><span>${esc(x.name==='him'?'Him':x.name==='her'?'Her':x.name||'Us')}</span></div><p><b>What happened:</b> ${esc(x.what)}
+<b>Reason:</b> ${esc(x.reason)}${x.feelings||x.wish?'\n<b>Extra note:</b> '+esc([x.feelings,x.wish].filter(Boolean).join(' · ')):''}</p><div class="journal-entry-actions">${x.resolved?'':`<button class="resolve" type="button" onclick="resolveJournalEntry(${i})">Mark resolved ♡</button>`}<button type="button" onclick="deleteJournalEntry('disagreements',${i})">Remove</button></div></article>`}).join(''):'<div class="journal-empty">No disagreements recorded. Here’s to gentle conversations. ♡</div>';
+ }
+ document.getElementById('suggestionForm').addEventListener('submit',e=>{e.preventDefault();const text=document.getElementById('suggestionText').value.trim();if(!text)return;suggestions.push({text,name:document.getElementById('suggestionName').value,category:document.getElementById('suggestionCategory').value,date:new Date().toLocaleDateString()});save();e.target.reset();renderJournal()});
+ document.getElementById('disagreementForm').addEventListener('submit',e=>{e.preventDefault();const get=id=>document.getElementById(id).value.trim();const date=get('disagreementDate')||new Date().toISOString().slice(0,10);disagreements.push({what:get('disagreementWhat'),reason:get('disagreementReason'),feelings:'',wish:'',name:get('disagreementName'),date,resolved:false});save();e.target.reset();document.getElementById('disagreementDate').value='';renderJournal()});
+ window.resolveJournalEntry=i=>{if(!disagreements[i])return;disagreements[i].resolved=true;save();renderJournal()};
+ window.deleteJournalEntry=(type,i)=>{const arr=type==='suggestions'?suggestions:disagreements;if(!arr[i]||!confirm('Remove this entry from this browser?'))return;arr.splice(i,1);save();renderJournal()};
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&overlay.classList.contains('active'))closeHeartJournal()});
+ renderJournal();
+})();
+</script>
 
 </body>
 </html>
