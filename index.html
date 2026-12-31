@@ -2019,16 +2019,20 @@ body.ghost-screen-hit::after{opacity:1!important;filter:brightness(.38) contrast
 <section id="thirdWorld" aria-hidden="true">
  <div class="world-top"><span class="world-kicker">A PLACE THAT ONLY LOVE COULD UNLOCK</span><button class="world-close" onclick="closeThirdWorld()">← BACK TO OUR WORLD</button></div>
  <div class="world-wrap">
-  <header class="world-hero"><div class="world-kicker">WORLD 03 · BEYOND FOREVER</div><h1>Beyond Forever</h1><p>You sent a hundred kisses and a hundred hugs to find this place. This world was never on the map. It appeared because you kept choosing love, one little click at a time.</p></header>
-  <section class="world-section"><div class="world-kicker">02 / A HUNDRED LITTLE TRUTHS</div><h2>100 reasons I love you</h2><p>One reason at a time. Keep opening the jar whenever you need a reminder.</p><div class="world-reason" id="worldReason">You make ordinary days feel like something worth remembering.</div><div class="world-counter" id="worldReasonCount">REASON 01 / 100</div><button class="world-button" onclick="nextWorldReason()">OPEN ANOTHER REASON ♡</button></section>
-  <section class="world-section"><div class="world-kicker">03 / READ WHEN YOU NEED ME</div><h2>Midnight letters</h2><p>Little letters for the moments when I can't be right beside you.</p><div class="world-grid">
+
+  <nav class="w3-nav" aria-label="Explore Beyond Forever">
+   <a href="#w3-home">HOME</a><a href="#w3-truths">100 TRUTHS</a><a href="#w3-letters">LETTERS</a><a href="#w3-heart">HEART</a><a href="#w3-universe">UNIVERSE</a><a href="#w3-planet">PLANET</a><a href="#w3-timeline">OUR STORY</a><a href="#w3-promise">PROMISE</a>
+  </nav>
+  <header class="world-hero" id="w3-home"><div class="world-kicker">WORLD 03 · BEYOND FOREVER</div><h1>Beyond Forever</h1><p>You sent a hundred kisses and a hundred hugs to find this place. This world was never on the map. It appeared because you kept choosing love, one little click at a time.</p></header>
+  <section class="world-section" id="w3-truths"><div class="world-kicker">02 / A HUNDRED LITTLE TRUTHS</div><h2>100 reasons I love you</h2><p>One reason at a time. Keep opening the jar whenever you need a reminder.</p><div class="world-reason" id="worldReason">You make ordinary days feel like something worth remembering.</div><div class="world-counter" id="worldReasonCount">REASON 01 / 100</div><button class="world-button" onclick="nextWorldReason()">OPEN ANOTHER REASON ♡</button></section>
+  <section class="world-section" id="w3-letters"><div class="world-kicker">03 / READ WHEN YOU NEED ME</div><h2>Midnight letters</h2><p>Little letters for the moments when I can't be right beside you.</p><div class="world-grid">
    <div class="world-tile" onclick="openWorldLetter(0)"><strong>When you miss me</strong><span>For the days that feel a little too long.</span></div>
    <div class="world-tile" onclick="openWorldLetter(1)"><strong>When you're upset</strong><span>Even on the difficult days, it's still us.</span></div>
    <div class="world-tile" onclick="openWorldLetter(2)"><strong>When you can't sleep</strong><span>A little piece of me to keep you company.</span></div>
    <div class="world-tile" onclick="openWorldLetter(3)"><strong>When you need a hug</strong><span>Imagine the tightest one, delivered instantly.</span></div>
   </div><div class="world-note" id="worldLetterNote"></div></section>
-  <section class="world-section" style="text-align:center"><div class="world-kicker">04 / STILL BEATING FOR YOU</div><h2>The heartbeat room</h2><div class="world-heart">♥</div><p style="margin:15px auto;max-width:520px">A tiny reminder: somewhere in this noisy world, there's a heart that is always rooting for you.</p><button class="world-button" onclick="heartbeatMessage()">TOUCH MY HEART ♡</button><div class="world-note" id="heartbeatNote">If I could choose one place to be, it would always be wherever you are. ❤️</div></section>
-  <section class="world-section universe-section">
+  <section class="world-section" id="w3-heart" style="text-align:center"><div class="world-kicker">04 / STILL BEATING FOR YOU</div><h2>The heartbeat room</h2><div class="world-heart">♥</div><p style="margin:15px auto;max-width:520px">A tiny reminder: somewhere in this noisy world, there's a heart that is always rooting for you.</p><button class="world-button" onclick="heartbeatMessage()">TOUCH MY HEART ♡</button><div class="world-note" id="heartbeatNote">If I could choose one place to be, it would always be wherever you are. ❤️</div></section>
+  <section class="world-section universe-section" id="w3-universe">
     <div class="world-kicker">05 / OUR LITTLE UNIVERSE</div>
     <h2>Every star is a memory</h2>
     <p>Tap a star and let it remind you of something beautiful about us.</p>
@@ -2062,7 +2066,7 @@ body.ghost-screen-hit::after{opacity:1!important;filter:brightness(.38) contrast
      <div class="world-note future-note" id="futureNote" aria-live="polite">I hope we keep finding reasons to laugh, places to explore, and little ways to make ordinary days feel like ours. Whatever comes next, I hope we meet it side by side. ❤️</div>
     </section>
    </section>
-   <section class="world-section">
+   <section class="world-section" id="w3-timeline">
     <div class="world-kicker">06 / OUR STORY IN TIME</div>
     <h2>A little timeline of us</h2>
     <p>One beginning, countless little moments, and a future still waiting for us.</p>
@@ -2072,14 +2076,41 @@ body.ghost-screen-hit::after{opacity:1!important;filter:brightness(.38) contrast
      <div class="timeline-entry"><span class="timeline-date">STILL TO COME</span><strong>All the places we'll go</strong><span>More firsts, more adventures, more pictures, and more of us.</span></div>
     </div>
    </section>
-   <section class="world-section promise-section">
+   <section class="world-section promise-section" id="w3-promise">
     <div class="world-kicker">07 / A PROMISE BEYOND EVERY WORLD</div>
     <h2>One last promise</h2>
     <p>Press the little seal when you're ready. This promise is yours to keep.</p>
     <button class="world-button" id="worldPromiseButton" onclick="revealWorldPromise()">SEAL OUR PROMISE ♡</button>
     <div class="world-note world-promise-reveal" id="worldPromiseReveal" aria-live="polite">No matter how many worlds there are, I'll keep finding my way back to you. Just us. Always. ❤️</div>
    </section>
-  <footer class="world-final"><div class="world-kicker">THE LAST LITTLE SECRET</div><h2>Even if there were a thousand worlds,<br>I'd still find you in every one.</h2><p>In this world, the next one, and every little world after.<br>Just us. Always. ♡</p><button class="world-button" onclick="closeThirdWorld()">TAKE ME HOME ♡</button></footer>
+
+   <section class="world-section w3-planet-section" id="w3-planet">
+    <div class="world-kicker">A PLACE OF OUR OWN</div><h2>Our little planet</h2>
+    <p>Somewhere in all this endless space, there's a world that feels like us.</p>
+    <button class="w3-planet-button" type="button" onclick="w3ExplorePlanet()" aria-label="Explore our planet">
+     <span class="w3-planet-orbit orbit-a"></span><span class="w3-planet-orbit orbit-b"></span><span class="w3-planet-core">♡</span><span class="w3-planet-moon">✦</span>
+    </button>
+    <div class="world-note w3-planet-note" id="w3PlanetNote" aria-live="polite">Touch our planet. There's a little piece of us inside.</div>
+   </section>
+   <section class="world-section w3-capsule-section" id="w3-capsule">
+    <div class="world-kicker">OPEN WHEN THE MOMENT FINDS YOU</div><h2>A little time capsule</h2>
+    <p>Choose what your heart needs right now.</p>
+    <div class="w3-capsule-choices"><button type="button" onclick="w3OpenCapsule(0)">WHEN YOU MISS ME</button><button type="button" onclick="w3OpenCapsule(1)">WHEN IT'S A HARD DAY</button><button type="button" onclick="w3OpenCapsule(2)">WHEN YOU NEED A SMILE</button><button type="button" onclick="w3OpenCapsule(3)">WHEN YOU NEED COURAGE</button></div>
+    <div class="world-note w3-capsule-note" id="w3CapsuleNote" aria-live="polite">A message will be waiting here, whenever you need it. ♡</div>
+   </section>
+   <section class="world-section w3-wish-section" id="w3-wish">
+    <div class="world-kicker">A WISH BETWEEN THE STARS</div><h2>Make a little wish</h2>
+    <p>Keep it close. Send it into our universe.</p>
+    <div class="w3-wish-row"><input id="w3WishInput" maxlength="100" type="text" placeholder="A little wish..." aria-label="Write a wish"><button class="world-button" type="button" onclick="w3SendWish()">SEND IT INTO THE STARS ✦</button></div>
+    <div class="w3-wish-result" id="w3WishResult" aria-live="polite"></div>
+   </section>
+   <section class="world-section w3-secret-section" id="w3-secret">
+    <div class="world-kicker">ONLY THE CURIOUS WILL FIND THIS</div><h2>The hidden door</h2>
+    <p>Keep exploring. Some things reveal themselves when the time is right.</p>
+    <div class="w3-secret-door-wrap"><button type="button" class="w3-secret-door" id="w3SecretDoor" onclick="w3OpenSecretDoor()" aria-label="Open the hidden door"><span>✧</span></button></div>
+    <div class="world-note" id="w3SecretNote" aria-live="polite">A quiet little secret is waiting beyond the stars.</div>
+   </section>
+  <footer class="world-final" id="w3-final"><div class="world-kicker">THE LAST LITTLE SECRET</div><h2>Even if there were a thousand worlds,<br>I'd still find you in every one.</h2><p>In this world, the next one, and every little world after.<br>Just us. Always. ♡</p><button class="world-button" id="w3FinalButton" onclick="w3RevealFinal()">REVEAL OUR LAST LITTLE SECRET ✦</button><div class="w3-final-heart" id="w3FinalHeart" aria-live="polite">♡</div><button class="world-button" onclick="closeThirdWorld()">TAKE ME HOME ♡</button></footer>
  </div>
 </section>
 
@@ -4749,6 +4780,94 @@ nav .nav-links a.love-actions-nav {
 .future-note-room .world-button{margin-top:16px}
 #thirdWorld .world-button:disabled{opacity:.78;cursor:default}
 @media(prefers-reduced-motion:reduce){#thirdWorld:before,.universe-lines path,.shooting-star,.universe-star{animation:none!important;transition:none!important}}
+
+/* WORLD 03 cinematic navigation + interactive discoveries */
+#thirdWorld{scroll-behavior:smooth;overscroll-behavior:contain}
+#thirdWorld .w3-nav{position:sticky;top:0;z-index:20;display:flex;gap:7px;align-items:center;max-width:980px;margin:0 auto 34px;padding:10px 8px;overflow-x:auto;white-space:nowrap;background:rgba(9,5,18,.82);border:1px solid rgba(220,190,255,.15);border-radius:999px;backdrop-filter:blur(16px);scrollbar-width:none}
+#thirdWorld .w3-nav::-webkit-scrollbar{display:none}
+#thirdWorld .w3-nav a{flex:0 0 auto;padding:9px 13px;border-radius:999px;color:#dfcce9;text-decoration:none;font:9px monospace;letter-spacing:.12em;transition:background .25s,color .25s,box-shadow .25s}
+#thirdWorld .w3-nav a:hover,#thirdWorld .w3-nav a:focus-visible{background:rgba(190,145,240,.18);color:#fff;box-shadow:0 0 18px rgba(190,145,240,.14);outline:none}
+#thirdWorld .world-section{scroll-margin-top:82px}
+.w3-planet-button{position:relative;display:block;width:min(260px,70vw);aspect-ratio:1;margin:28px auto 18px;border:0;border-radius:50%;background:radial-gradient(circle at 34% 28%,rgba(255,230,255,.24),transparent 20%),radial-gradient(circle at 50% 50%,#9b6ac4 0,#51316f 38%,#17102c 72%);box-shadow:inset -22px -25px 42px rgba(0,0,0,.58),inset 10px 8px 24px rgba(255,230,255,.22),0 0 55px rgba(166,112,220,.22);cursor:pointer;isolation:isolate;transition:transform .7s cubic-bezier(.2,.8,.2,1),box-shadow .7s}
+.w3-planet-button:hover{transform:scale(1.045);box-shadow:inset -22px -25px 42px rgba(0,0,0,.5),0 0 85px rgba(184,130,240,.4)}
+.w3-planet-button:focus-visible{outline:2px solid #ead4ff;outline-offset:8px}
+.w3-planet-core{position:absolute;inset:0;display:grid;place-items:center;color:#ffe8ff;font:72px Georgia,serif;text-shadow:0 0 25px #fff,0 0 55px #d59aff;animation:w3PlanetPulse 4s ease-in-out infinite}
+.w3-planet-orbit{position:absolute;left:50%;top:50%;width:130%;height:42%;border:1px solid rgba(235,211,255,.45);border-radius:50%;transform:translate(-50%,-50%) rotate(-25deg);box-shadow:0 0 15px rgba(202,164,255,.2)}.w3-planet-orbit.orbit-b{width:145%;height:55%;transform:translate(-50%,-50%) rotate(58deg);opacity:.45}
+.w3-planet-moon{position:absolute;right:4%;top:18%;font-size:22px;color:#fff;text-shadow:0 0 15px white;animation:w3MoonOrbit 8s linear infinite}
+@keyframes w3PlanetPulse{50%{transform:scale(1.09);filter:brightness(1.25)}}@keyframes w3MoonOrbit{to{transform:rotate(360deg) translateX(5px)}}
+.w3-planet-note,.w3-capsule-note{display:none}.w3-planet-note.show,.w3-capsule-note.show{display:block;animation:promiseBloom .8s ease both}
+.w3-capsule-choices{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:25px auto 12px;max-width:760px}
+.w3-capsule-choices button{padding:13px 17px;border:1px solid rgba(220,190,255,.25);border-radius:999px;background:rgba(160,120,200,.08);color:#f3e6ff;font:9px monospace;letter-spacing:.1em;cursor:pointer;transition:transform .25s,background .25s,border-color .25s}
+.w3-capsule-choices button:hover{transform:translateY(-3px);background:rgba(180,130,230,.2);border-color:rgba(240,220,255,.6)}
+.w3-wish-row{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;margin:22px auto;max-width:650px}
+.w3-wish-row input{min-width:min(260px,100%);flex:1;padding:14px 17px;border:1px solid rgba(220,190,255,.3);border-radius:999px;background:rgba(12,7,24,.7);color:#fff;font:14px Georgia,serif;outline:none}.w3-wish-row input:focus{border-color:#dcbaff;box-shadow:0 0 22px rgba(190,140,255,.18)}
+.w3-wish-result{min-height:30px;color:#f4dcff;font:16px Georgia,serif;text-shadow:0 0 16px #bd8bff}
+.w3-wish-result.sent{animation:w3WishRise 2.6s ease both}@keyframes w3WishRise{0%{opacity:0;transform:translateY(20px) scale(.8)}18%,65%{opacity:1}100%{opacity:0;transform:translateY(-55px) scale(1.1)}}
+.w3-secret-door-wrap{display:grid;place-items:center;margin:25px auto 12px;perspective:700px}
+.w3-secret-door{width:84px;height:116px;border:1px solid rgba(231,201,255,.6);border-radius:44px 44px 5px 5px;background:linear-gradient(135deg,rgba(185,140,230,.2),rgba(20,12,40,.95));color:#f5e4ff;font-size:32px;box-shadow:0 0 35px rgba(190,140,255,.18),inset 0 0 22px rgba(210,170,255,.12);cursor:pointer;transition:transform .7s,box-shadow .7s;transform-origin:left center}.w3-secret-door:hover{transform:rotateY(-18deg);box-shadow:0 0 55px rgba(210,170,255,.42)}.w3-secret-door.unlocked{transform:rotateY(-75deg);box-shadow:0 0 75px rgba(220,180,255,.6)}
+.w3-final-heart{display:none;margin:25px auto;color:#ffe2fb;font:clamp(70px,15vw,130px) Georgia,serif;text-shadow:0 0 18px #fff,0 0 55px #d48bff,0 0 100px #a45aff}.w3-final-heart.show{display:block;animation:w3FinalBloom 2s cubic-bezier(.16,1,.3,1) both}@keyframes w3FinalBloom{0%{opacity:0;transform:scale(.05) rotate(-25deg);filter:blur(12px)}65%{opacity:1;transform:scale(1.2) rotate(5deg);filter:blur(0)}100%{transform:scale(1)}}
+#thirdWorld.w3-universe-complete{background-image:radial-gradient(ellipse at 50% 45%,rgba(116,55,155,.38),transparent 45%),radial-gradient(ellipse at 12% 12%,rgba(135,0,43,.22),transparent 38%),linear-gradient(145deg,#08050c,#160711 55%,#050409)}
+@media(max-width:600px){#thirdWorld .w3-nav{border-radius:16px;margin-bottom:24px}.w3-wish-row{flex-direction:column}.w3-wish-row input,.w3-wish-row .world-button{width:100%}.w3-planet-button{width:min(210px,65vw)}}
+@media(prefers-reduced-motion:reduce){.w3-planet-core,.w3-planet-moon,.w3-wish-result.sent,.w3-final-heart.show{animation:none!important}}
+/* WORLD 03 palette: midnight blue, lavender glow, and restrained blush accents. */
+#thirdWorldGate{background:radial-gradient(ellipse at 50% 38%,rgba(76,72,145,.42),transparent 48%),radial-gradient(circle at center,#151b3b 0,#080d20 60%,#030611 100%);color:#f2f0ff}
+#thirdWorldGate .gate-card{border-color:rgba(177,170,255,.34);background:linear-gradient(145deg,rgba(18,25,55,.94),rgba(9,13,32,.94));box-shadow:0 0 80px rgba(105,119,220,.18),inset 0 0 40px rgba(160,170,255,.06)}
+#thirdWorldGate .gate-kicker,.world-kicker{color:#b9b8ef}
+#thirdWorldGate .gate-card h2{color:#f1edff;text-shadow:0 0 28px rgba(171,165,255,.5)}
+#thirdWorldGate .gate-card p{color:#d0d3ed}
+#thirdWorldGate .gate-enter,#thirdWorld .world-button{border-color:rgba(180,174,255,.48);background:linear-gradient(135deg,#34396f,#171d42 72%,#251d48);color:#f5f1ff}
+#thirdWorldGate .gate-enter:hover,#thirdWorld .world-button:hover{box-shadow:0 0 28px rgba(155,155,255,.35)}
+#thirdWorld{background-color:#070d20;background-image:radial-gradient(ellipse at 12% 12%,rgba(87,104,190,.28),transparent 40%),radial-gradient(ellipse at 88% 70%,rgba(132,102,190,.22),transparent 44%),radial-gradient(ellipse at 50% 110%,rgba(82,104,164,.15),transparent 48%),linear-gradient(145deg,#070d20,#111a38 55%,#080d20);color:#f0efff}
+#thirdWorld .world-close{border-color:rgba(170,176,244,.4);color:#e8e7ff;background:rgba(21,29,62,.55)}
+#thirdWorld .world-hero{border-bottom-color:rgba(170,174,245,.2)}
+#thirdWorld .world-hero h1{color:#f2efff;text-shadow:0 0 38px rgba(154,157,255,.38)}
+#thirdWorld .world-hero p,#thirdWorld .world-section>p{color:#c4c9e5}
+#thirdWorld .world-section{border-bottom-color:rgba(170,174,245,.15)}
+#thirdWorld .world-section h2{color:#e9e7ff}
+#thirdWorld .world-grid .world-tile{border-color:rgba(170,174,245,.23);background:linear-gradient(145deg,rgba(38,48,91,.42),rgba(19,25,54,.48))}
+#thirdWorld .world-grid .world-tile:hover{border-color:rgba(198,190,255,.65);box-shadow:0 10px 35px rgba(83,98,190,.18)}
+#thirdWorld .world-tile strong{color:#f0edff}
+#thirdWorld .world-tile span{color:#c4c8e2}
+#thirdWorld .world-note{border-left-color:#aaa7f4;background:rgba(74,79,139,.2);color:#eeeaff}
+#thirdWorld .world-counter{color:#c4c2f4}
+#thirdWorld .world-reason{color:#f0edff}
+#thirdWorld .world-heart{filter:drop-shadow(0 0 24px rgba(206,158,225,.7));color:#f1c9ec}
+#thirdWorld .world-timeline:before{background:linear-gradient(#b9b5f4,rgba(185,181,244,.12))}
+#thirdWorld .timeline-entry:before{background:#d7c5ff;box-shadow:0 0 13px #b5a8ff}
+#thirdWorld .timeline-date{color:#bdbcf0}
+#thirdWorld .timeline-entry strong{color:#f0edff}
+#thirdWorld .timeline-entry span:last-child{color:#c9cce5}
+#thirdWorld .world-promise-reveal{border-color:rgba(190,181,255,.3);background:rgba(129,116,190,.1)}
+#thirdWorld .w3-nav{background:rgba(7,12,31,.86);border-color:rgba(177,177,244,.2)}
+#thirdWorld .w3-nav a{color:#d0d0f0}
+#thirdWorld .w3-nav a:hover,#thirdWorld .w3-nav a:focus-visible{background:rgba(154,150,238,.2);color:#fff;box-shadow:0 0 18px rgba(155,150,238,.18)}
+#thirdWorld .universe-sky{border-color:rgba(174,181,255,.25);background:radial-gradient(ellipse at 50% 55%,rgba(91,105,183,.42),rgba(8,15,39,.97) 72%),linear-gradient(135deg,#0a1029,#1a214b);box-shadow:inset 0 0 55px rgba(154,163,255,.12),0 12px 38px rgba(0,0,0,.22)}
+#thirdWorld .universe-star{border-color:rgba(222,220,255,.38);color:#f3efff;text-shadow:0 0 15px #d7d0ff,0 0 28px #9997ff}
+#thirdWorld .universe-star.star-found{background:rgba(205,201,255,.28);box-shadow:0 0 18px #d9d1ff,0 0 42px rgba(151,157,255,.75)}
+#thirdWorld .universe-constellation{color:#e2ddff;text-shadow:0 0 15px #a9a5ff}
+#thirdWorld .universe-lines path{stroke:rgba(200,201,255,.28)}
+#thirdWorld .universe-sky.constellation-complete{box-shadow:inset 0 0 75px rgba(164,170,255,.25),0 0 34px rgba(144,153,255,.22)}
+#thirdWorld .moon-room,#thirdWorld .future-note-room{border-color:rgba(174,181,255,.18);background:linear-gradient(145deg,rgba(69,80,145,.16),rgba(255,255,255,.025))}
+#thirdWorld .moon-room h3,#thirdWorld .future-note-room h3{color:#f0edff}
+#thirdWorld .moon-room>p,#thirdWorld .future-note-room>p{color:#c8cbe4}
+#thirdWorld .moon-phase{color:#e9e6ff;text-shadow:0 0 16px #a9a8ff}
+#thirdWorld .moon-phase span{color:#c5c5e8}
+#thirdWorld .w3-planet-button{background:radial-gradient(circle at 34% 28%,rgba(255,240,255,.28),transparent 20%),radial-gradient(circle at 50% 50%,#9a91df 0,#4d568f 38%,#151c3d 72%);box-shadow:inset -22px -25px 42px rgba(0,0,0,.58),inset 10px 8px 24px rgba(255,240,255,.22),0 0 55px rgba(136,151,238,.25)}
+#thirdWorld .w3-planet-button:hover{box-shadow:inset -22px -25px 42px rgba(0,0,0,.5),0 0 85px rgba(160,169,255,.42)}
+#thirdWorld .w3-planet-core{color:#f7eaff;text-shadow:0 0 25px #fff,0 0 55px #c9aaff}
+#thirdWorld .w3-planet-orbit{border-color:rgba(220,221,255,.5);box-shadow:0 0 15px rgba(174,180,255,.24)}
+#thirdWorld .w3-capsule-choices button{border-color:rgba(183,184,255,.27);background:rgba(117,124,199,.1);color:#f0efff}
+#thirdWorld .w3-capsule-choices button:hover{background:rgba(137,143,221,.22);border-color:rgba(220,220,255,.62)}
+#thirdWorld .w3-wish-row input{border-color:rgba(180,184,255,.32);background:rgba(8,14,35,.78);color:#fff}
+#thirdWorld .w3-wish-row input:focus{border-color:#c5c1ff;box-shadow:0 0 22px rgba(154,157,255,.2)}
+#thirdWorld .w3-wish-result{color:#eeeaff;text-shadow:0 0 16px #aaa4ff}
+#thirdWorld .w3-secret-door{border-color:rgba(202,195,255,.62);background:linear-gradient(135deg,rgba(135,133,211,.24),rgba(14,20,47,.96));color:#f5efff;box-shadow:0 0 35px rgba(145,150,235,.2),inset 0 0 22px rgba(210,205,255,.12)}
+#thirdWorld .w3-secret-door:hover{box-shadow:0 0 55px rgba(180,180,255,.42)}
+#thirdWorld .w3-secret-door.unlocked{box-shadow:0 0 75px rgba(193,184,255,.6)}
+#thirdWorld .w3-final-heart{color:#f5e5ff;text-shadow:0 0 18px #fff,0 0 55px #d4b2ff,0 0 100px #8b91ff}
+#thirdWorld.w3-universe-complete{background-image:radial-gradient(ellipse at 50% 45%,rgba(105,113,190,.36),transparent 45%),radial-gradient(ellipse at 12% 12%,rgba(131,122,209,.2),transparent 38%),linear-gradient(145deg,#070d20,#151d40 55%,#050a1a)}
+#secretWorldDoor{border-color:rgba(180,181,255,.42);background:#111a38;color:#eeeaff;box-shadow:0 0 22px rgba(130,145,230,.25)}
+
 </style>
 <script id="world03-and-forbidden-door-upgrades-script">
 (function(){
@@ -4766,6 +4885,7 @@ nav .nav-links a.love-actions-nav {
   const stars=document.querySelectorAll('#thirdWorld .universe-star');
   if(stars[index])stars[index].classList.add('star-found');
   discoveredUniverseStars.add(index);
+  try{const saved=JSON.parse(localStorage.getItem('w3StarsFound')||'[]');if(!saved.includes(index))saved.push(index);localStorage.setItem('w3StarsFound',JSON.stringify(saved));}catch(e){}
   if(discoveredUniverseStars.size===5){
    const discovery=document.getElementById('universeDiscovery');if(discovery)discovery.classList.add('show');
    const sky=document.querySelector('#thirdWorld .universe-sky');if(sky)sky.classList.add('constellation-complete');
@@ -4777,6 +4897,7 @@ nav .nav-links a.love-actions-nav {
   "The little things between us keep making life feel fuller. 🌔",
   "If I could make one wish under this moon, it would be for a thousand more ordinary days with you. 🌕"
  ];
+ try{const saved=JSON.parse(localStorage.getItem('w3StarsFound')||'[]');saved.forEach(i=>{const star=document.querySelectorAll('#thirdWorld .universe-star')[i];if(star){star.classList.add('star-found');discoveredUniverseStars.add(i);}});if(discoveredUniverseStars.size===5){document.getElementById('universeDiscovery')?.classList.add('show');document.querySelector('#thirdWorld .universe-sky')?.classList.add('constellation-complete');}}catch(e){}
  window.showMoonMessage=function(index){
   const note=document.getElementById('moonMessage');
   document.querySelectorAll('#thirdWorld .moon-phase').forEach((phase,i)=>phase.classList.toggle('moon-selected',i===index));
@@ -4792,6 +4913,40 @@ nav .nav-links a.love-actions-nav {
   const button=document.getElementById('worldPromiseButton');
   if(reveal) reveal.classList.add('revealed');
   if(button){button.textContent='PROMISE SEALED ♡';button.disabled=true;}
+ };
+
+ const w3Capsules=[
+  "If you miss me, look up for a second. Somewhere under the same sky, I'm thinking of you too. Close the distance in your mind and imagine the longest hug. ❤️",
+  "You don't have to be okay every second. Take a breath, be gentle with yourself, and remember that one difficult day can never change how loved you are.",
+  "Remember that your laugh is one of my favourite sounds. I hope something tiny and silly finds you today and makes you smile exactly like that.",
+  "You've made it through every hard day so far. Keep going at your own pace. I'm always cheering for you, even from far away. ♡"
+ ];
+ const w3Progress={planet:false,capsule:false,wish:false,door:false};
+ window.w3ExplorePlanet=function(){
+  w3Progress.planet=true;const n=document.getElementById('w3PlanetNote');
+  if(n){n.textContent='This is our little planet: imperfect, a little wild, and always worth coming home to. Every orbit brings me back to you. ♡';n.classList.add('show');}
+  document.querySelector('.w3-planet-button')?.classList.add('explored');
+ };
+ window.w3OpenCapsule=function(i){
+  const n=document.getElementById('w3CapsuleNote');if(!n)return;
+  n.textContent=w3Capsules[i]||w3Capsules[0];n.classList.remove('show');void n.offsetWidth;n.classList.add('show');w3Progress.capsule=true;
+ };
+ window.w3SendWish=function(){
+  const input=document.getElementById('w3WishInput'),out=document.getElementById('w3WishResult');if(!input||!out)return;
+  const wish=input.value.trim();if(!wish){input.focus();return;}
+  out.textContent='✦  '+wish+'  ✦';out.classList.remove('sent');void out.offsetWidth;out.classList.add('sent');
+  input.value='';w3Progress.wish=true;
+ };
+ window.w3OpenSecretDoor=function(){
+  const door=document.getElementById('w3SecretDoor'),note=document.getElementById('w3SecretNote');
+  if(door)door.classList.add('unlocked');if(note){note.textContent="The best part of every world isn't the stars or the distance. It's having someone you would choose in every one. And I'd choose you. ❤️";note.classList.add('show');}
+  w3Progress.door=true;
+ };
+ window.w3RevealFinal=function(){
+  const heart=document.getElementById('w3FinalHeart'),button=document.getElementById('w3FinalButton');
+  if(heart){heart.textContent='♥';heart.classList.remove('show');void heart.offsetWidth;heart.classList.add('show');}
+  document.getElementById('thirdWorld')?.classList.add('w3-universe-complete');
+  if(button){button.textContent='FOUND IN EVERY UNIVERSE ♡';button.disabled=true;}
  };
  const door=document.getElementById('ghostForbiddenDoor');
  const overlay=document.getElementById('ghostDoorOverlay');
