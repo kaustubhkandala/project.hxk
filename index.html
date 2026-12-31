@@ -4703,6 +4703,9 @@ nav .nav-links a.love-actions-nav {
   else{clearDoorTimers();if(door)door.classList.remove('visible');if(overlay){overlay.classList.remove('active');overlay.setAttribute('aria-hidden','true');}}
  });
  observer.observe(document.body,{attributes:true,attributeFilter:['class']});
+ // The first horror opening can already be active before this observer is attached.
+ // Check the current theme once so the Forbidden Door is scheduled on that first visit too.
+ if(document.body.classList.contains('horror-theme')) scheduleDoor();
 })();
 </script>
 
