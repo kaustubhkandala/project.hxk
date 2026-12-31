@@ -1812,6 +1812,76 @@ body.horror-theme .heart-journal-panel{border-color:rgba(170,30,50,.35);backgrou
 @media(max-width:900px){nav .logo{flex:0 1 auto!important;justify-content:flex-start!important}nav .nav-links{flex:1 1 100%!important;width:100%!important;justify-content:center!important}}
 @media(max-width:650px){nav .logo{width:100%;justify-content:center!important;font-size:9px!important}nav .logo a{font-size:9px!important}nav .nav-links{gap:5px 7px!important}.heart-journal-panel{max-height:95vh;padding:23px 15px;border-radius:19px}.journal-form-row{grid-template-columns:1fr}.heart-journal-tabs button{font-size:9px;padding:9px 11px}}
 
+/* WORLD 03 — LIVING GALAXY: gentle motion + responsive discoveries */
+#thirdWorld .w3-planet-button{
+  animation:w3PlanetFloat 6.8s ease-in-out infinite;
+  transform-origin:50% 50%;
+  overflow:visible;
+}
+#thirdWorld .w3-planet-button:before{
+  content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;
+  background:linear-gradient(112deg,transparent 28%,rgba(210,225,255,.18) 43%,transparent 58%),
+    radial-gradient(ellipse at 27% 62%,rgba(105,194,255,.18),transparent 27%),
+    radial-gradient(ellipse at 67% 35%,rgba(203,150,255,.2),transparent 31%);
+  background-size:220% 100%,100% 100%,100% 100%;
+  animation:w3PlanetWeather 9s ease-in-out infinite alternate;
+}
+#thirdWorld .w3-planet-button:after{
+  content:"";position:absolute;inset:-13px;border:1px solid rgba(152,190,255,.22);border-radius:50%;
+  box-shadow:0 0 24px rgba(115,165,255,.12);pointer-events:none;
+  animation:w3PlanetPulse 3.8s ease-in-out infinite;
+}
+#thirdWorld .w3-planet-orbit{animation:w3OrbitSpin 13s linear infinite}
+#thirdWorld .w3-planet-orbit.orbit-b{animation:w3OrbitSpinBack 19s linear infinite}
+#thirdWorld .w3-planet-core{position:relative;z-index:2;display:inline-block;animation:w3HeartBeat 2.4s ease-in-out infinite}
+#thirdWorld .w3-planet-moon{animation:w3MoonBob 3s ease-in-out infinite alternate;filter:drop-shadow(0 0 9px #b8d8ff)}
+#thirdWorld .w3-planet-button.explored{animation:w3PlanetAwaken 1s ease both,w3PlanetFloat 6.8s 1s ease-in-out infinite}
+#thirdWorld .w3-planet-button.explored:after{border-color:rgba(212,197,255,.65);box-shadow:0 0 35px rgba(157,170,255,.45);animation:w3PlanetPulse 1.4s ease-in-out infinite}
+#thirdWorld .w3-secret-door-wrap{position:relative;isolation:isolate}
+#thirdWorld .w3-secret-door-wrap:before{
+  content:"";position:absolute;width:145px;height:145px;border-radius:50%;z-index:-1;
+  background:radial-gradient(circle,rgba(100,145,255,.25),rgba(133,92,220,.12) 42%,transparent 70%);
+  animation:w3PortalBreath 3.2s ease-in-out infinite;
+}
+#thirdWorld .w3-secret-door{position:relative;z-index:1;animation:w3DoorIdle 4.5s ease-in-out infinite;overflow:visible}
+#thirdWorld .w3-secret-door:before{
+  content:"";position:absolute;inset:7px;border:1px solid rgba(199,213,255,.25);border-radius:inherit;pointer-events:none;
+  box-shadow:inset 0 0 18px rgba(146,167,255,.15);
+}
+#thirdWorld .w3-secret-door:after{
+  content:"";position:absolute;left:50%;top:13px;bottom:13px;width:2px;transform:translateX(-50%);
+  background:linear-gradient(transparent,rgba(216,226,255,.75),transparent);opacity:.55;filter:blur(1px);pointer-events:none;
+}
+#thirdWorld .w3-secret-door.unlocked{animation:w3DoorOpen 1s cubic-bezier(.2,.8,.2,1) both}
+#thirdWorld .universe-star{animation:universeTwinkle 2.8s ease-in-out infinite,w3StarDrift 5s ease-in-out infinite alternate;will-change:transform,filter}
+#thirdWorld .universe-star:nth-of-type(2n){animation-delay:-1.2s,-2.1s}
+#thirdWorld .universe-star:nth-of-type(3n){animation-delay:-2s,-.8s}
+#thirdWorld .universe-star.star-found{animation:w3StarFound .75s ease both}
+#thirdWorld .w3-capsule-choices button{position:relative;overflow:hidden}
+#thirdWorld .w3-capsule-choices button:after{
+  content:"";position:absolute;top:-60%;left:-35%;width:24%;height:220%;transform:rotate(25deg);
+  background:linear-gradient(90deg,transparent,rgba(220,230,255,.16),transparent);transition:left .65s ease;
+}
+#thirdWorld .w3-capsule-choices button:hover:after{left:125%}
+@keyframes w3PlanetFloat{0%,100%{translate:0 0}50%{translate:0 -9px}}
+@keyframes w3PlanetWeather{0%{background-position:120% 0,0 0,0 0}100%{background-position:-120% 0,0 0,0 0}}
+@keyframes w3PlanetPulse{0%,100%{transform:scale(.98);opacity:.42}50%{transform:scale(1.045);opacity:.9}}
+@keyframes w3OrbitSpin{from{rotate:0deg}to{rotate:360deg}}
+@keyframes w3OrbitSpinBack{from{rotate:360deg}to{rotate:0deg}}
+@keyframes w3HeartBeat{0%,100%{scale:1}14%{scale:1.13}28%{scale:1}42%{scale:1.08}58%{scale:1}}
+@keyframes w3MoonBob{from{translate:-3px 5px}to{translate:4px -7px}}
+@keyframes w3PlanetAwaken{0%{filter:brightness(1)}45%{filter:brightness(1.65)}100%{filter:brightness(1.12)}}
+@keyframes w3PortalBreath{0%,100%{transform:scale(.82);opacity:.55}50%{transform:scale(1.18);opacity:1}}
+@keyframes w3DoorIdle{0%,100%{filter:brightness(1);box-shadow:0 0 30px rgba(105,139,255,.2),inset 0 0 24px rgba(190,207,255,.14)}50%{filter:brightness(1.22);box-shadow:0 0 52px rgba(125,159,255,.42),inset 0 0 30px rgba(190,207,255,.2)}}
+@keyframes w3DoorOpen{0%{transform:rotateY(0)}65%{transform:rotateY(-88deg)}100%{transform:rotateY(-75deg)}}
+@keyframes w3StarDrift{from{translate:0 0}to{translate:0 -5px}}
+@keyframes w3StarFound{0%{transform:scale(1)}45%{transform:scale(1.55);filter:brightness(2)}100%{transform:scale(1.16);filter:brightness(1)}}
+@media(prefers-reduced-motion:reduce){
+ #thirdWorld .w3-planet-button,#thirdWorld .w3-planet-button:before,#thirdWorld .w3-planet-button:after,
+ #thirdWorld .w3-planet-orbit,#thirdWorld .w3-planet-core,#thirdWorld .w3-planet-moon,
+ #thirdWorld .w3-secret-door-wrap:before,#thirdWorld .w3-secret-door,#thirdWorld .universe-star{animation:none!important}
+}
+
 </style>
 <style id="cinematic-horror-overrides">
 /* CINEMATIC HORROR PASS — natural camera-like dread, not an arcade glitch */
@@ -2000,6 +2070,31 @@ body.ghost-screen-hit::after{opacity:1!important;filter:brightness(.38) contrast
   setInterval(()=>{ if(!document.hidden) refresh(); },15000);
 })();
 </script>
+
+<style id="world03-useful-galaxy-upgrade">
+#thirdWorld .w3-mini-kicker{display:block;margin:4px 0 12px;color:#cdb6f5;font:9px/1.5 monospace;letter-spacing:.2em}
+#thirdWorld .w3-mood-check,#thirdWorld .w3-meteor-station,#thirdWorld .w3-planet-explorer{max-width:720px;margin:24px auto 0;padding:20px;border:1px solid rgba(184,165,255,.2);border-radius:20px;background:linear-gradient(145deg,rgba(79,70,145,.17),rgba(16,14,42,.58));box-shadow:inset 0 1px rgba(255,255,255,.04),0 12px 45px rgba(3,2,18,.16)}
+#thirdWorld .w3-mood-options{display:flex;flex-wrap:wrap;justify-content:center;gap:9px}
+#thirdWorld .w3-mood-options button,#thirdWorld .w3-meteor-button{padding:11px 15px;border:1px solid rgba(205,183,255,.28);border-radius:999px;background:rgba(148,121,210,.12);color:#f5edff;font:10px monospace;letter-spacing:.04em;cursor:pointer;transition:transform .25s,border-color .25s,background .25s,box-shadow .25s}
+#thirdWorld .w3-mood-options button:hover,#thirdWorld .w3-mood-options button.selected,#thirdWorld .w3-meteor-button:hover{transform:translateY(-3px);background:rgba(160,128,230,.24);border-color:rgba(232,211,255,.7);box-shadow:0 0 22px rgba(174,140,255,.18)}
+#thirdWorld .w3-mood-response,#thirdWorld .w3-meteor-result,#thirdWorld .w3-planet-destination-note{display:none;margin:15px auto 0}
+#thirdWorld .w3-mood-response.show,#thirdWorld .w3-meteor-result.show,#thirdWorld .w3-planet-destination-note.show{display:block;animation:promiseBloom .65s ease both}
+#thirdWorld .w3-meteor-station p{margin:0 auto 15px;color:#d9cbe9;font-size:13px;line-height:1.7}
+#thirdWorld .w3-meteor-button:disabled{opacity:.55;cursor:default;filter:saturate(.6)}#thirdWorld .w3-meteor-button span{display:inline-block;margin-right:7px;font-size:18px;vertical-align:middle}
+#thirdWorld .w3-meteor-button.meteor-ready{animation:w3MeteorReady 1.8s ease-in-out infinite}
+@keyframes w3MeteorReady{0%,100%{box-shadow:0 0 8px rgba(181,154,255,.12)}50%{box-shadow:0 0 28px rgba(181,154,255,.42);border-color:#e4d4ff}}
+#thirdWorld .w3-planet-destinations{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#thirdWorld .w3-planet-destinations button{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-height:105px;padding:15px;border:1px solid rgba(193,170,255,.2);border-radius:15px;background:linear-gradient(145deg,rgba(113,92,173,.16),rgba(20,17,48,.5));color:#f4eaff;text-align:left;cursor:pointer;transition:transform .25s,border-color .25s,background .25s}
+#thirdWorld .w3-planet-destinations button:hover{transform:translateY(-4px);border-color:rgba(226,205,255,.65);background:rgba(126,95,184,.22)}
+#thirdWorld .w3-planet-destinations button>span{font-size:20px;color:#e6caff;text-shadow:0 0 12px #a77bff}
+#thirdWorld .w3-planet-destinations b{font:16px Georgia,serif}#thirdWorld .w3-planet-destinations small{color:#cdbedc;font-size:11px;line-height:1.5}
+#thirdWorld .w3-planet-explorer{display:none}#thirdWorld .w3-planet-explorer.show{display:block;animation:promiseBloom .7s ease both}
+#thirdWorld .w3-secret-door.unlocked{transform-origin:left center}
+#thirdWorld .universe-star.star-found:after{content:'✓';position:absolute;right:-5px;top:-7px;width:15px;height:15px;border-radius:50%;background:#e8d8ff;color:#281640;font:10px/15px monospace}
+@media(max-width:520px){#thirdWorld .w3-planet-destinations{grid-template-columns:1fr 1fr}#thirdWorld .w3-planet-destinations button{padding:12px;min-height:100px}#thirdWorld .w3-mood-check,#thirdWorld .w3-meteor-station,#thirdWorld .w3-planet-explorer{padding:16px}}
+@media(prefers-reduced-motion:reduce){#thirdWorld .w3-mood-options button,#thirdWorld .w3-planet-destinations button,#thirdWorld .w3-meteor-button{transition:none!important;animation:none!important}}
+</style>
+
 </head>
 
 <body>
@@ -2048,6 +2143,12 @@ body.ghost-screen-hit::after{opacity:1!important;filter:brightness(.38) contrast
     </div>
     <div class="world-note universe-note" id="universeMemoryNote">Our little universe is made of moments only we understand. ♡</div>
     <div class="world-note universe-discovery" id="universeDiscovery" aria-live="polite">You found every little light. Together, they make our own constellation. ✨</div>
+    <div class="w3-meteor-station">
+     <span class="w3-mini-kicker">A RARE VISITOR IS PASSING BY</span>
+     <p>Catch a meteor for a tiny challenge, a silly dare or a little reminder.</p>
+     <button type="button" class="w3-meteor-button" id="w3MeteorButton" onclick="w3CatchMeteor()" disabled><span aria-hidden="true">☄</span> CATCH A METEOR</button>
+     <div class="world-note w3-meteor-result" id="w3MeteorResult" aria-live="polite">The next little surprise is waiting in the sky. ✦</div>
+    </div>
     <div class="moon-room">
      <div class="world-kicker">A LITTLE LIGHT FOR EVERY NIGHT</div><h3>Our moon phases</h3>
      <p>Choose a moon. There's a little reminder waiting in every phase.</p>
@@ -2058,6 +2159,16 @@ body.ghost-screen-hit::after{opacity:1!important;filter:brightness(.38) contrast
       <button class="moon-phase" type="button" onclick="showMoonMessage(3)" aria-label="Full moon">○<span>FULL</span></button>
      </div>
      <div class="world-note moon-note" id="moonMessage" aria-live="polite">Even on the quietest nights, you're never far from my thoughts. ♡</div>
+     <div class="w3-mood-check" aria-label="Daily mood check-in">
+      <span class="w3-mini-kicker">HOW IS YOUR HEART TODAY?</span>
+      <div class="w3-mood-options">
+       <button type="button" onclick="w3ChooseMood('happy')">☀️ Happy</button>
+       <button type="button" onclick="w3ChooseMood('tired')">🌙 Tired</button>
+       <button type="button" onclick="w3ChooseMood('low')">☁️ A little low</button>
+       <button type="button" onclick="w3ChooseMood('anxious')">✨ Need comfort</button>
+      </div>
+      <div class="world-note w3-mood-response" id="w3MoodResponse" aria-live="polite">Pick the little sky that feels like you right now. ♡</div>
+     </div>
     </div>
     <section class="future-note-room">
      <div class="world-kicker">A NOTE FROM TOMORROW</div><h3>Open a little piece of our future</h3>
@@ -2091,6 +2202,16 @@ body.ghost-screen-hit::after{opacity:1!important;filter:brightness(.38) contrast
      <span class="w3-planet-orbit orbit-a"></span><span class="w3-planet-orbit orbit-b"></span><span class="w3-planet-core">♡</span><span class="w3-planet-moon">✦</span>
     </button>
     <div class="world-note w3-planet-note" id="w3PlanetNote" aria-live="polite">Touch our planet. There's a little piece of us inside.</div>
+    <div class="w3-planet-explorer" id="w3PlanetExplorer" aria-label="Explore our planet's places">
+     <span class="w3-mini-kicker">CHOOSE A PLACE ON OUR WORLD</span>
+     <div class="w3-planet-destinations">
+      <button type="button" onclick="w3PlanetDestination('memories')"><span>✧</span><b>Memory Bay</b><small>Little moments worth keeping</small></button>
+      <button type="button" onclick="w3PlanetDestination('dates')"><span>♡</span><b>Dream Garden</b><small>Dates and adventures to plan</small></button>
+      <button type="button" onclick="w3PlanetDestination('traditions')"><span>☾</span><b>Our Rituals</b><small>Small things that feel like us</small></button>
+      <button type="button" onclick="w3PlanetDestination('dreams')"><span>✦</span><b>Future Shore</b><small>Things we still want to do</small></button>
+     </div>
+     <div class="world-note w3-planet-destination-note" id="w3PlanetDestinationNote" aria-live="polite">A whole little world is waiting to be explored. ♡</div>
+    </div>
    </section>
    <section class="world-section w3-capsule-section" id="w3-capsule">
     <div class="world-kicker">OPEN WHEN THE MOMENT FINDS YOU</div><h2>A little time capsule</h2>
@@ -4868,6 +4989,160 @@ nav .nav-links a.love-actions-nav {
 #thirdWorld.w3-universe-complete{background-image:radial-gradient(ellipse at 50% 45%,rgba(105,113,190,.36),transparent 45%),radial-gradient(ellipse at 12% 12%,rgba(131,122,209,.2),transparent 38%),linear-gradient(145deg,#070d20,#151d40 55%,#050a1a)}
 #secretWorldDoor{border-color:rgba(180,181,255,.42);background:#111a38;color:#eeeaff;box-shadow:0 0 22px rgba(130,145,230,.25)}
 
+
+/* WORLD 03 — GALAXY / DEEP SPACE VISUAL PASS */
+#thirdWorld{
+  background-color:#030615;
+  background-image:
+    radial-gradient(ellipse at 14% 18%,rgba(83,74,190,.24),transparent 34%),
+    radial-gradient(ellipse at 83% 34%,rgba(111,54,168,.20),transparent 36%),
+    radial-gradient(ellipse at 52% 82%,rgba(38,92,165,.18),transparent 42%),
+    linear-gradient(150deg,#02040e 0%,#080d25 48%,#030615 100%);
+}
+#thirdWorld:before{
+  opacity:.48;
+  background-image:
+    radial-gradient(2px 2px at 12% 18%,rgba(255,255,255,.95) 45%,transparent 100%),
+    radial-gradient(1px 1px at 28% 73%,rgba(205,216,255,.9) 45%,transparent 100%),
+    radial-gradient(1.5px 1.5px at 72% 22%,rgba(255,255,255,.9) 45%,transparent 100%),
+    radial-gradient(1px 1px at 88% 68%,rgba(207,190,255,.9) 45%,transparent 100%),
+    radial-gradient(#fff 1px,transparent 1.5px),
+    radial-gradient(rgba(173,190,255,.85) 1px,transparent 1.5px);
+  background-size: 211px 197px,263px 229px,307px 271px,353px 311px,91px 103px,147px 139px;
+  background-position:0 0,38px 71px,91px 19px,120px 98px,12px 18px,47px 63px;
+  animation:galaxyStarDrift 150s linear infinite;
+}
+#thirdWorld:after{
+  content:"";
+  position:fixed;
+  inset:-18%;
+  z-index:0;
+  pointer-events:none;
+  opacity:.78;
+  background:
+    radial-gradient(ellipse at 17% 24%,rgba(92,72,220,.17),transparent 24%),
+    radial-gradient(ellipse at 78% 19%,rgba(177,93,219,.13),transparent 25%),
+    radial-gradient(ellipse at 61% 72%,rgba(49,122,208,.13),transparent 28%),
+    radial-gradient(ellipse at 34% 88%,rgba(115,75,193,.11),transparent 25%);
+  filter:blur(24px);
+  animation:nebulaFloat 32s ease-in-out infinite alternate;
+}
+@keyframes galaxyStarDrift{from{transform:translate3d(0,0,0)}to{transform:translate3d(-34px,22px,0)}}
+@keyframes nebulaFloat{0%{transform:translate3d(-1.5%,0,0) scale(1)}100%{transform:translate3d(1.5%,1%,0) scale(1.06)}}
+#thirdWorld .world-top,#thirdWorld .world-wrap{position:relative;z-index:1}
+#thirdWorld .world-hero{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  border:1px solid rgba(173,185,255,.16);
+  border-radius:30px;
+  background:
+    radial-gradient(ellipse at 50% 115%,rgba(111,91,220,.19),transparent 58%),
+    linear-gradient(145deg,rgba(11,19,48,.56),rgba(8,10,29,.28));
+  box-shadow:inset 0 1px rgba(255,255,255,.05),0 24px 70px rgba(0,0,0,.16);
+}
+#thirdWorld .world-hero:before{
+  content:"✦     ·       ✧       ·      ✦";
+  position:absolute;
+  inset:14px 18px auto;
+  z-index:-1;
+  color:rgba(221,226,255,.32);
+  font:12px monospace;
+  letter-spacing:1.3em;
+  white-space:nowrap;
+  animation:galaxyGlimmer 5s ease-in-out infinite alternate;
+}
+@keyframes galaxyGlimmer{from{opacity:.25;transform:translateX(-5px)}to{opacity:.8;transform:translateX(8px)}}
+#thirdWorld .world-section{
+  position:relative;
+  border-top-color:rgba(157,174,255,.14);
+}
+#thirdWorld .world-section:not(.universe-section){
+  background:linear-gradient(135deg,rgba(15,23,57,.19),rgba(8,12,32,.08));
+  border-radius:22px;
+  padding-left:clamp(14px,2vw,28px);
+  padding-right:clamp(14px,2vw,28px);
+  margin-top:16px;
+  margin-bottom:16px;
+}
+#thirdWorld .world-tile,
+#thirdWorld .moon-room,
+#thirdWorld .future-note-room{
+  background:linear-gradient(145deg,rgba(24,34,75,.48),rgba(8,13,35,.5));
+  border-color:rgba(164,180,255,.2);
+  box-shadow:inset 0 1px rgba(255,255,255,.035),0 12px 35px rgba(0,0,0,.12);
+}
+#thirdWorld .w3-nav{
+  background:rgba(4,9,27,.82);
+  border-color:rgba(169,183,255,.23);
+  box-shadow:0 10px 35px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.04);
+}
+#thirdWorld .w3-nav a:hover,#thirdWorld .w3-nav a:focus-visible{
+  background:rgba(114,130,232,.2);
+  box-shadow:0 0 22px rgba(119,142,255,.2);
+}
+#thirdWorld .universe-sky{
+  min-height:290px;
+  border-radius:28px;
+  background:
+    radial-gradient(ellipse at 50% 55%,rgba(106,92,211,.36),transparent 44%),
+    radial-gradient(ellipse at 78% 24%,rgba(68,125,205,.2),transparent 32%),
+    linear-gradient(145deg,#030817,#10183d 58%,#050a1d);
+  box-shadow:inset 0 0 75px rgba(133,151,255,.15),0 18px 55px rgba(0,0,0,.28);
+}
+#thirdWorld .universe-sky:before{
+  opacity:.68;
+  background-size:31px 37px,59px 71px;
+}
+#thirdWorld .universe-sky:after{opacity:.38;background-size:97px 83px}
+#thirdWorld .universe-lines path{stroke:rgba(171,190,255,.34);filter:drop-shadow(0 0 4px rgba(151,169,255,.35))}
+#thirdWorld .universe-star{
+  background:radial-gradient(circle,rgba(171,190,255,.22),rgba(16,26,62,.52));
+  box-shadow:0 0 18px rgba(170,190,255,.12);
+}
+#thirdWorld .w3-planet-button{
+  background:
+    radial-gradient(ellipse at 30% 24%,rgba(255,255,255,.42),transparent 14%),
+    radial-gradient(ellipse at 67% 73%,rgba(38,65,142,.7),transparent 38%),
+    repeating-linear-gradient(155deg,transparent 0 12px,rgba(169,174,255,.13) 13px 16px,transparent 17px 29px),
+    radial-gradient(circle at 42% 38%,#a7a2f0 0,#6266bd 26%,#263a7d 55%,#09142f 78%);
+  box-shadow:inset -28px -30px 52px rgba(0,0,0,.68),inset 12px 10px 25px rgba(255,255,255,.23),0 0 70px rgba(105,132,255,.32);
+}
+#thirdWorld .w3-planet-orbit{border-color:rgba(177,203,255,.65);box-shadow:0 0 17px rgba(125,166,255,.3)}
+#thirdWorld .w3-planet-orbit.orbit-b{border-color:rgba(214,181,255,.44)}
+#thirdWorld .w3-capsule-choices button{
+  background:linear-gradient(145deg,rgba(37,54,111,.42),rgba(12,19,49,.55));
+  border-color:rgba(160,183,255,.28);
+}
+#thirdWorld .w3-secret-door{
+  background:linear-gradient(145deg,rgba(55,76,145,.55),rgba(7,14,37,.96));
+  border-color:rgba(184,200,255,.68);
+  box-shadow:0 0 42px rgba(105,139,255,.2),inset 0 0 24px rgba(190,207,255,.14);
+}
+#thirdWorld .w3-final-heart{ text-shadow:0 0 20px #fff,0 0 60px #b9a8ff,0 0 110px #667dff}
+#thirdWorld.w3-universe-complete{
+  background-image:
+    radial-gradient(ellipse at 50% 45%,rgba(104,112,220,.3),transparent 45%),
+    radial-gradient(ellipse at 12% 12%,rgba(119,88,210,.18),transparent 38%),
+    linear-gradient(145deg,#02040d,#111b43 55%,#030615);
+}
+#thirdWorldGate{
+  background:
+    radial-gradient(ellipse at 50% 35%,rgba(90,104,211,.27),transparent 48%),
+    radial-gradient(circle at center,#111a3d 0,#070d24 60%,#02040d 100%);
+}
+#thirdWorldGate .gate-card{
+  background:linear-gradient(145deg,rgba(17,27,66,.95),rgba(5,10,29,.96));
+  border-color:rgba(174,190,255,.34);
+}
+@media(max-width:600px){
+  #thirdWorld .universe-sky{min-height:245px}
+  #thirdWorld .world-section:not(.universe-section){padding-left:12px;padding-right:12px}
+}
+@media(prefers-reduced-motion:reduce){
+  #thirdWorld:before,#thirdWorld:after,#thirdWorld .world-hero:before{animation:none!important}
+}
+
 </style>
 <script id="world03-and-forbidden-door-upgrades-script">
 (function(){
@@ -4939,9 +5214,73 @@ nav .nav-links a.love-actions-nav {
  };
  window.w3OpenSecretDoor=function(){
   const door=document.getElementById('w3SecretDoor'),note=document.getElementById('w3SecretNote');
-  if(door)door.classList.add('unlocked');if(note){note.textContent="The best part of every world isn't the stars or the distance. It's having someone you would choose in every one. And I'd choose you. ❤️";note.classList.add('show');}
+  if(door)door.classList.add('unlocked');
+  const doorSurprises=[
+   "SECRET LOVE NOTE ♡\nThe best part of every world isn't the stars or the distance. It's having someone you would choose in every one. And I'd choose you. ❤️",
+   "A LITTLE QUESTION ✨\nWhat is one moment with us that you wish you could relive for five minutes? Tell me when we talk.",
+   "A MINI MISSION ☄\nSend me a voice note saying the first random thought that comes to your mind. No retakes. I want the real you. 😭❤️",
+   "A SOFT REMINDER 🌙\nYou never have to earn your place in my heart by being perfect. You are loved on the loud days and the quiet ones too."
+  ];
+  let doorPick=Math.floor(Math.random()*doorSurprises.length);try{const prev=Number(sessionStorage.getItem('w3DoorSurprise'));if(doorSurprises.length>1&&doorPick===prev)doorPick=(doorPick+1)%doorSurprises.length;sessionStorage.setItem('w3DoorSurprise',String(doorPick));}catch(e){}
+  if(note){note.textContent=doorSurprises[doorPick];note.classList.remove('show');void note.offsetWidth;note.classList.add('show');}
   w3Progress.door=true;
  };
+ window.w3ChooseMood=function(mood){
+  const responses={
+   happy:'Keep that smile, Bangarammm. I hope today gives you ten more reasons to wear it. Tell me the best part of your day when we talk. ☀️',
+   tired:'No need to do everything right now. Drink some water, loosen your shoulders and take a little rest. You deserve a soft moment too. 🌙',
+   low:'Come here for a second. You do not have to explain everything or pretend to be okay. One slow breath, one tiny step. I am on your side. 🫂',
+   anxious:'Pause with me. Breathe in slowly, then let it out. You only need to handle this moment, not every possibility at once. You are not alone. ✨'
+  };
+  document.querySelectorAll('#thirdWorld .w3-mood-options button').forEach(b=>b.classList.toggle('selected',b.getAttribute('onclick')===`w3ChooseMood('${mood}')`));
+  const n=document.getElementById('w3MoodResponse');if(n){n.textContent=responses[mood]||responses.low;n.classList.remove('show');void n.offsetWidth;n.classList.add('show');}
+  try{localStorage.setItem('w3LastMood',mood);localStorage.setItem('w3LastMoodDate',new Date().toISOString().slice(0,10));}catch(e){}
+ };
+ window.w3PlanetDestination=function(place){
+  const copy={
+   memories:'MEMORY BAY ✧\nThis is where the little moments belong: the firsts, the random laughs, the calls that ran late and the ordinary days that became special. Add the real moments to your shared Memories space so they stay part of your story. ❤️',
+   dates:'DREAM GARDEN ♡\nPick one tiny plan for your next time together: a walk, a favourite snack, a movie night or somewhere neither of you has been. The best adventures can start very small. 🌷',
+   traditions:'OUR RITUALS ☾\nKeep a few little traditions alive: a proper goodnight, a random check-in, a song of the week, or a silly phrase only you two understand. Small rituals make a place feel like home.',
+   dreams:'FUTURE SHORE ✦\nThink of one thing you both want to experience: a place to visit, a food to try, a photo to recreate or a milestone to celebrate. One day, this can become a real memory.'
+  };
+  const n=document.getElementById('w3PlanetDestinationNote');if(n){n.textContent=copy[place]||copy.memories;n.classList.remove('show');void n.offsetWidth;n.classList.add('show');}
+  try{const done=JSON.parse(localStorage.getItem('w3PlanetPlaces')||'[]');if(!done.includes(place)){done.push(place);localStorage.setItem('w3PlanetPlaces',JSON.stringify(done));}}catch(e){}
+ };
+ const meteorSurprises=[
+  'TINY CHALLENGE ✦ Tell each other one thing you appreciated today. No big speech needed.',
+  'SILLY DARE ☄ Send the other person your funniest selfie face. The more ridiculous, the better.',
+  'LOVE CHECK-IN ♡ Ask: what is one little thing I could do this week to make you feel extra loved?',
+  'MEMORY QUEST ✨ Each of you name one tiny moment together that you wish you could replay.',
+  'QUICK DATE IDEA 🌙 Pick a snack, a song and a time. That is your mini date plan.',
+  'COMPLIMENT DROP 💫 Give each other a compliment that has nothing to do with appearance.'
+ ];
+ window.w3CatchMeteor=function(){
+  const n=document.getElementById('w3MeteorResult'),b=document.getElementById('w3MeteorButton');if(!n||!b||b.disabled)return;
+  let pick=Math.floor(Math.random()*meteorSurprises.length);
+  try{const last=Number(sessionStorage.getItem('w3LastMeteor'));if(meteorSurprises.length>1&&pick===last)pick=(pick+1+Math.floor(Math.random()*(meteorSurprises.length-1)))%meteorSurprises.length;sessionStorage.setItem('w3LastMeteor',String(pick));}catch(e){}
+  n.textContent=meteorSurprises[pick];n.classList.remove('show');void n.offsetWidth;n.classList.add('show');
+  if(b){b.classList.remove('meteor-ready');b.disabled=true;b.innerHTML='<span aria-hidden="true">☄</span> WAIT FOR THE NEXT METEOR';}
+  try{localStorage.setItem('w3MeteorCaught','yes');}catch(e){}
+ };
+ // Make the planet reveal its destinations, not just a decorative message.
+ const originalPlanetExplore=window.w3ExplorePlanet;
+ window.w3ExplorePlanet=function(){
+  if(typeof originalPlanetExplore==='function')originalPlanetExplore();
+  const panel=document.getElementById('w3PlanetExplorer');if(panel)panel.classList.add('show');
+  const note=document.getElementById('w3PlanetNote');if(note)note.textContent='Planet unlocked. Choose a place below and explore a little piece of our world. ♡';
+ };
+ // Meteors arrive occasionally while World 03 is open, then disappear if missed.
+ let nextMeteorAt=Date.now()+18000,meteorVisibleUntil=0,meteorWasReady=false;
+ setInterval(()=>{
+  const world=document.getElementById('thirdWorld'),button=document.getElementById('w3MeteorButton');
+  if(!world||!world.classList.contains('show')||!button)return;
+  const now=Date.now();
+  if(!meteorWasReady&&now>=nextMeteorAt){meteorWasReady=true;meteorVisibleUntil=now+11000;button.disabled=false;button.classList.add('meteor-ready');button.innerHTML='<span aria-hidden="true">☄</span> A METEOR! CATCH IT';}
+  if(meteorWasReady&&now>meteorVisibleUntil){meteorWasReady=false;button.disabled=true;button.classList.remove('meteor-ready');button.innerHTML='<span aria-hidden="true">☄</span> WAIT FOR THE NEXT METEOR';nextMeteorAt=now+28000+Math.random()*22000;}
+ },1000);
+ // Restore the last mood selection on this device without auto-opening its message.
+ try{const lastMood=localStorage.getItem('w3LastMood');if(lastMood){document.querySelectorAll('#thirdWorld .w3-mood-options button').forEach(b=>b.classList.toggle('selected',b.getAttribute('onclick')===`w3ChooseMood('${lastMood}')`));}}catch(e){}
+
  window.w3RevealFinal=function(){
   const heart=document.getElementById('w3FinalHeart'),button=document.getElementById('w3FinalButton');
   if(heart){heart.textContent='♥';heart.classList.remove('show');void heart.offsetWidth;heart.classList.add('show');}
