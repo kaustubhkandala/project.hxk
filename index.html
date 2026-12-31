@@ -1748,8 +1748,6 @@ body.horror-theme nav a,body.horror-theme .logo a{ text-shadow:0 0 9px rgba(180,
 .world-final p{color:#d1aebc;line-height:2}
 #secretWorldDoor{position:fixed;right:16px;bottom:18px;z-index:9990;display:none;border:1px solid #a72c50;background:#160711;color:#f7dce5;padding:11px 14px;font:10px monospace;letter-spacing:.12em;box-shadow:0 0 22px rgba(180,0,55,.3);cursor:pointer}
 #secretWorldDoor.show{display:block}
-#worldMemoryGallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:20px}
-#worldMemoryGallery img{width:100%;height:180px;object-fit:cover;filter:sepia(.25) saturate(.75);border:1px solid #713047}
 body.horror-theme #main{filter:saturate(.58) contrast(1.12)}
 body.horror-theme .memory-card img,body.horror-theme .gallery img{animation:hauntedPhoto 7s infinite;}
 @keyframes hauntedPhoto{0%,93%,100%{filter:grayscale(.2) contrast(1)}94%{filter:grayscale(1) contrast(2) brightness(.45);transform:translateX(2px)}96%{filter:hue-rotate(130deg) contrast(1.6)}}
@@ -2022,7 +2020,6 @@ body.ghost-screen-hit::after{opacity:1!important;filter:brightness(.38) contrast
  <div class="world-top"><span class="world-kicker">A PLACE THAT ONLY LOVE COULD UNLOCK</span><button class="world-close" onclick="closeThirdWorld()">← BACK TO OUR WORLD</button></div>
  <div class="world-wrap">
   <header class="world-hero"><div class="world-kicker">WORLD 03 · BEYOND FOREVER</div><h1>Beyond Forever</h1><p>You sent a hundred kisses and a hundred hugs to find this place. This world was never on the map. It appeared because you kept choosing love, one little click at a time.</p></header>
-  <section class="world-section"><div class="world-kicker">01 / THE THINGS WE KEEP</div><h2>The memory graveyard</h2><p>Little pieces of us, kept safe in this secret corner. Tap through the memories you have already placed in our world.</p><div id="worldMemoryGallery"></div><div class="world-note" id="memoryEmptyNote">Our memories are waiting in the main Memories section. Add your favourite pictures there and they'll find their way here. ♡</div></section>
   <section class="world-section"><div class="world-kicker">02 / A HUNDRED LITTLE TRUTHS</div><h2>100 reasons I love you</h2><p>One reason at a time. Keep opening the jar whenever you need a reminder.</p><div class="world-reason" id="worldReason">You make ordinary days feel like something worth remembering.</div><div class="world-counter" id="worldReasonCount">REASON 01 / 100</div><button class="world-button" onclick="nextWorldReason()">OPEN ANOTHER REASON ♡</button></section>
   <section class="world-section"><div class="world-kicker">03 / READ WHEN YOU NEED ME</div><h2>Midnight letters</h2><p>Little letters for the moments when I can't be right beside you.</p><div class="world-grid">
    <div class="world-tile" onclick="openWorldLetter(0)"><strong>When you miss me</strong><span>For the days that feel a little too long.</span></div>
@@ -2036,6 +2033,8 @@ body.ghost-screen-hit::after{opacity:1!important;filter:brightness(.38) contrast
     <h2>Every star is a memory</h2>
     <p>Tap a star and let it remind you of something beautiful about us.</p>
     <div class="universe-sky" aria-label="Interactive memory stars">
+     <svg class="universe-lines" viewBox="0 0 680 245" preserveAspectRatio="none" aria-hidden="true"><path d="M105 75 L265 45 L535 82 L475 190 L205 190 Z M105 75 L475 190 M265 45 L205 190"/></svg>
+     <span class="shooting-star" aria-hidden="true"></span>
      <button class="universe-star star-one" onclick="showUniverseMemory(0)" aria-label="Memory star one">✦</button>
      <button class="universe-star star-two" onclick="showUniverseMemory(1)" aria-label="Memory star two">✧</button>
      <button class="universe-star star-three" onclick="showUniverseMemory(2)" aria-label="Memory star three">✦</button>
@@ -2044,6 +2043,24 @@ body.ghost-screen-hit::after{opacity:1!important;filter:brightness(.38) contrast
      <span class="universe-constellation">YOU + ME · FOREVER</span>
     </div>
     <div class="world-note universe-note" id="universeMemoryNote">Our little universe is made of moments only we understand. ♡</div>
+    <div class="world-note universe-discovery" id="universeDiscovery" aria-live="polite">You found every little light. Together, they make our own constellation. ✨</div>
+    <div class="moon-room">
+     <div class="world-kicker">A LITTLE LIGHT FOR EVERY NIGHT</div><h3>Our moon phases</h3>
+     <p>Choose a moon. There's a little reminder waiting in every phase.</p>
+     <div class="moon-phases" role="group" aria-label="Choose a moon phase">
+      <button class="moon-phase" type="button" onclick="showMoonMessage(0)" aria-label="New moon">●<span>NEW</span></button>
+      <button class="moon-phase" type="button" onclick="showMoonMessage(1)" aria-label="Half moon">◐<span>HALF</span></button>
+      <button class="moon-phase" type="button" onclick="showMoonMessage(2)" aria-label="Gibbous moon">◕<span>GIBBOUS</span></button>
+      <button class="moon-phase" type="button" onclick="showMoonMessage(3)" aria-label="Full moon">○<span>FULL</span></button>
+     </div>
+     <div class="world-note moon-note" id="moonMessage" aria-live="polite">Even on the quietest nights, you're never far from my thoughts. ♡</div>
+    </div>
+    <section class="future-note-room">
+     <div class="world-kicker">A NOTE FROM TOMORROW</div><h3>Open a little piece of our future</h3>
+     <p>Not a prediction. Just a wish I want us to keep choosing.</p>
+     <button class="world-button" type="button" id="futureNoteButton" onclick="openFutureNote()">OPEN OUR FUTURE NOTE ✨</button>
+     <div class="world-note future-note" id="futureNote" aria-live="polite">I hope we keep finding reasons to laugh, places to explore, and little ways to make ordinary days feel like ours. Whatever comes next, I hope we meet it side by side. ❤️</div>
+    </section>
    </section>
    <section class="world-section">
     <div class="world-kicker">06 / OUR STORY IN TIME</div>
@@ -3914,7 +3931,7 @@ function enterThirdWorld(){
  if(localStorage.getItem(WORLD3_UNLOCK_KEY)!=='yes') return;
  const gate=document.getElementById('thirdWorldGate'); gate.classList.remove('show'); gate.setAttribute('aria-hidden','true');
  const world=document.getElementById('thirdWorld'); world.classList.add('show'); world.setAttribute('aria-hidden','false');
- document.body.style.overflow='hidden'; populateWorldMemories();
+ document.body.style.overflow='hidden';
 }
 function closeThirdWorld(){
  document.getElementById('thirdWorld').classList.remove('show');
@@ -3923,6 +3940,21 @@ function closeThirdWorld(){
  document.getElementById('thirdWorldGate').setAttribute('aria-hidden','true');
  document.body.style.overflow='';
 }
+
+/* Private keyboard shortcut for direct access to World 03. */
+document.addEventListener('keydown',function(event){
+ if(event.repeat || !event.ctrlKey || !event.shiftKey || event.code!=='Digit3') return;
+ if(event.altKey || event.metaKey) return;
+ const target=event.target;
+ if(target && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName))) return;
+ event.preventDefault();
+ const gate=document.getElementById('thirdWorldGate');
+ const world=document.getElementById('thirdWorld');
+ if(gate){gate.classList.remove('show');gate.setAttribute('aria-hidden','true');}
+ if(world){world.classList.add('show');world.setAttribute('aria-hidden','false');}
+ document.body.style.overflow='hidden';
+});
+
 function nextWorldReason(){
  worldReasonIndex=(worldReasonIndex+1)%worldReasons.length;
  document.getElementById('worldReason').textContent=worldReasons[worldReasonIndex];
@@ -3930,13 +3962,7 @@ function nextWorldReason(){
 }
 function openWorldLetter(i){const n=document.getElementById('worldLetterNote');n.textContent=worldLetters[i];n.classList.add('show');}
 function heartbeatMessage(){const n=document.getElementById('heartbeatNote');n.classList.toggle('show');}
-function populateWorldMemories(){
- const box=document.getElementById('worldMemoryGallery'); if(box.dataset.ready==='yes') return;
- const imgs=[...document.querySelectorAll('#main img, main img, .memory-gallery img, .memories img')].filter(x=>x.getAttribute('src') && !x.src.startsWith('data:'));
- imgs.slice(0,18).forEach(img=>{const copy=document.createElement('img');copy.src=img.src;copy.alt=img.alt||'A little memory';box.appendChild(copy);});
- if(!box.children.length) document.getElementById('memoryEmptyNote').classList.add('show');
- box.dataset.ready='yes';
-}
+
 
 /* The first clue appears unexpectedly in Love Mode and stays for five seconds. */
 function scheduleFirstSecretClue(){
@@ -4339,10 +4365,6 @@ function showGhostFinale(){
 </style>
 <div id="baitikochiLyricPopups" aria-live="polite" aria-atomic="true" aria-hidden="true">
   <div class="lyric-pop"><span class="lyric-emoji" id="baitikochiLyricEmoji">📻</span><span class="lyric-words" id="baitikochiLyricWords">FM lo</span></div>
-  <div class="lyric-memory-wrap" id="baitikochiLyricMemoryWrap" aria-hidden="true">
-    <img id="baitikochiLyricMemory" alt="A memory from our little world">
-    <span id="baitikochiLyricMemoryCaption">a little piece of us ♡</span>
-  </div>
   <span class="lyric-love-spark" id="baitikochiLyricLoveSpark" aria-hidden="true"></span>
 </div>
 <script id="baitikochi-lyric-popups-script">
@@ -4351,9 +4373,6 @@ function showGhostFinale(){
   const layer=document.getElementById('baitikochiLyricPopups');
   const emojiNode=document.getElementById('baitikochiLyricEmoji');
   const wordsNode=document.getElementById('baitikochiLyricWords');
-  const memoryWrap=document.getElementById('baitikochiLyricMemoryWrap');
-  const memoryNode=document.getElementById('baitikochiLyricMemory');
-  const memoryCaption=document.getElementById('baitikochiLyricMemoryCaption');
   const loveSpark=document.getElementById('baitikochiLyricLoveSpark');
   if(!audio||!layer||!emojiNode||!wordsNode)return;
 
@@ -4404,7 +4423,6 @@ function showGhostFinale(){
   function hide(){
     layer.classList.remove('visible');
     layer.setAttribute('aria-hidden','true');
-    if(memoryWrap)memoryWrap.classList.remove('show');
     if(loveSpark){loveSpark.classList.remove('spark');loveSpark.textContent='';}
     activeCue=-1;
   }
@@ -4430,16 +4448,6 @@ function showGhostFinale(){
         part.style.setProperty('--word-index',index);
         wordsNode.appendChild(part);
       });
-      // A few existing album photos surface on the matching story beats.
-      const memoryBeats={0:[1,'our beginning'],4:[2,'my favourite'],6:[3,'little moments'],10:[4,'my happiness'],16:[5,'my Bangaram'],19:[6,'just us'],22:[7,'my favourite day'],24:[8,'forever vibes'],30:[9,'my Kanna'],34:[10,'to many more']};
-      const memory=memoryBeats[next];
-      if(memory && memoryWrap && memoryNode){
-        memoryNode.onload=()=>memoryWrap.classList.add('show');
-        memoryNode.onerror=()=>memoryWrap.classList.remove('show');
-        memoryCaption.textContent=memory[1]+' ♡';
-        memoryNode.src='memory'+memory[0]+'.jpg';
-        memoryWrap.classList.remove('show');
-      }else if(memoryWrap){memoryWrap.classList.remove('show');}
       // Tiny kiss/hug accents land on the softer, affectionate moments.
       if(loveSpark){
         loveSpark.textContent=next===23?'💋':(next===37?'🫂':'');
@@ -4482,17 +4490,13 @@ function showGhostFinale(){
 #baitikochiLyricPopups .lyric-word{display:inline-block;opacity:0;transform:translateY(9px) rotate(-2deg);animation:lyricWordIn .42s cubic-bezier(.2,.75,.25,1) forwards;animation-delay:calc(var(--word-index,0)*.13s);}
 #baitikochiLyricPopups .lyric-big-beat{font-size:clamp(25px,3vw,39px);letter-spacing:.025em;text-shadow:0 0 24px rgba(255,170,205,.9),0 3px 8px rgba(20,0,12,.95)}
 #baitikochiLyricPopups.lyric-impact .lyric-emoji{animation:lyricBeatPop .62s cubic-bezier(.18,.8,.22,1)}
-#baitikochiLyricPopups .lyric-memory-wrap{position:absolute;right:clamp(14px,5vw,76px);top:50%;width:clamp(118px,16vw,225px);padding:7px 7px 10px;background:rgba(255,244,248,.94);border:1px solid rgba(255,220,232,.9);box-shadow:0 14px 45px rgba(0,0,0,.34),0 0 30px rgba(255,160,195,.2);opacity:0;transform:translate3d(18px,-44%,0) rotate(5deg) scale(.88);transition:opacity .55s ease,transform .7s cubic-bezier(.2,.8,.2,1);}
-#baitikochiLyricPopups .lyric-memory-wrap.show{opacity:1;transform:translate3d(0,-50%,0) rotate(-2deg) scale(1)}
-#baitikochiLyricPopups .lyric-memory-wrap img{display:block;width:100%;height:clamp(112px,15vw,205px);object-fit:cover;background:#eadce2}
-#baitikochiLyricPopups .lyric-memory-wrap span{display:block;padding-top:7px;color:#6b4052;text-align:center;font:italic 600 13px 'Cormorant Garamond',Georgia,serif;letter-spacing:.04em}
 #baitikochiLyricPopups .lyric-love-spark{position:absolute;left:50%;top:50%;font:clamp(46px,7vw,88px) 'Apple Color Emoji','Segoe UI Emoji',sans-serif;opacity:0;pointer-events:none;filter:drop-shadow(0 5px 18px rgba(255,120,170,.55))}
 #baitikochiLyricPopups .lyric-love-spark.spark{animation:lyricLoveSpark 1.65s cubic-bezier(.16,.75,.25,1) both}
 @keyframes lyricWordIn{to{opacity:1;transform:translateY(0) rotate(0)}}
 @keyframes lyricBeatPop{0%{transform:scale(.72) rotate(-12deg)}55%{transform:scale(1.2) rotate(5deg)}100%{transform:scale(1) rotate(0)}}
 @keyframes lyricLoveSpark{0%{opacity:0;transform:translate(-50%,-40%) scale(.35) rotate(-18deg)}24%{opacity:1;transform:translate(-50%,-58%) scale(1.12) rotate(8deg)}72%{opacity:1;transform:translate(-50%,-70%) scale(1) rotate(-4deg)}100%{opacity:0;transform:translate(-50%,-95%) scale(.8) rotate(12deg)}}
-@media(max-width:700px){#baitikochiLyricPopups .lyric-memory-wrap{right:8px;top:78%;width:clamp(92px,27vw,135px);padding:5px 5px 7px}#baitikochiLyricPopups .lyric-memory-wrap img{height:clamp(90px,25vw,130px)}#baitikochiLyricPopups .lyric-memory-wrap span{font-size:10px}#baitikochiLyricPopups .lyric-big-beat{font-size:clamp(19px,5vw,25px)}}
-@media(prefers-reduced-motion:reduce){#baitikochiLyricPopups .lyric-word,#baitikochiLyricPopups .lyric-love-spark{animation:none;opacity:1}#baitikochiLyricPopups .lyric-memory-wrap{transition:none}}
+@media(max-width:700px){#baitikochiLyricPopups .lyric-big-beat{font-size:clamp(19px,5vw,25px)}}
+@media(prefers-reduced-motion:reduce){#baitikochiLyricPopups .lyric-word,#baitikochiLyricPopups .lyric-love-spark{animation:none;opacity:1}#baitikochiLyricPopups }
 </style>
 
 <style id="love-actions-nav-romance">
@@ -4716,6 +4720,35 @@ nav .nav-links a.love-actions-nav {
 .ghost-door-count{margin:20px;font:700 54px monospace;color:#f2dce2;text-shadow:0 0 22px #b0002b}
 .ghost-door-card button{padding:12px 17px;border:1px solid #7e1730;background:transparent;color:#f0dce4;font:10px monospace;letter-spacing:.15em;cursor:pointer}
 @media(max-width:520px){.universe-sky{min-height:210px}.universe-star{width:39px;height:39px;font-size:23px}#ghostForbiddenDoor{right:10px;bottom:18%;font-size:9px;padding:11px}}
+/* WORLD 03: a quiet, lightweight living universe. */
+#thirdWorld:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.22;background-image:radial-gradient(#fff 1px,transparent 1.4px),radial-gradient(rgba(214,174,255,.8) 1px,transparent 1.5px);background-size:91px 103px,147px 139px;background-position:12px 18px,47px 63px;animation:worldStarDrift 95s linear infinite}
+#thirdWorld .world-top,#thirdWorld .world-wrap{position:relative;z-index:1}
+@keyframes worldStarDrift{from{background-position:12px 18px,47px 63px}to{background-position:125px 190px,-110px 240px}}
+.universe-sky{isolation:isolate;background:radial-gradient(ellipse at 50% 55%,rgba(113,72,163,.42),rgba(15,10,35,.96) 72%),linear-gradient(135deg,#0a081a,#1c1031)}
+.universe-lines{position:absolute;inset:0;width:100%;height:100%;z-index:0;overflow:visible;pointer-events:none}
+.universe-lines path{fill:none;stroke:rgba(223,190,255,.25);stroke-width:1.1;stroke-dasharray:5 8;animation:constellationDraw 12s linear infinite}
+@keyframes constellationDraw{to{stroke-dashoffset:-104}}
+.universe-star{transition:transform .35s ease,background .35s ease,box-shadow .35s ease}
+.universe-star.star-found{background:rgba(239,205,255,.28);border-color:rgba(255,240,255,.9);box-shadow:0 0 18px #e6bdff,0 0 42px rgba(192,135,255,.75);transform:scale(1.16)}
+.universe-sky.constellation-complete{box-shadow:inset 0 0 75px rgba(207,163,255,.28),0 0 34px rgba(190,140,255,.2)}
+.shooting-star{position:absolute;z-index:0;top:16%;left:-20%;width:100px;height:1px;opacity:0;transform:rotate(-25deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.95),transparent);box-shadow:0 0 9px #fff;animation:shootingStar 8s ease-in-out infinite}
+@keyframes shootingStar{0%,68%,100%{opacity:0;transform:translate(0,0) rotate(-25deg)}72%{opacity:1}82%{opacity:0;transform:translate(850px,180px) rotate(-25deg)}}
+.universe-note,.universe-discovery,.moon-note,.future-note{max-width:680px;margin-left:auto;margin-right:auto}
+.universe-discovery{display:none;border-color:rgba(220,190,255,.4);background:rgba(150,100,210,.1);font-family:Georgia,serif}
+.universe-discovery.show{display:block;animation:promiseBloom .9s ease both}
+.moon-room,.future-note-room{max-width:680px;margin:28px auto 0;padding:25px 18px;border:1px solid rgba(210,180,245,.16);border-radius:22px;background:linear-gradient(145deg,rgba(112,72,150,.12),rgba(255,255,255,.025))}
+.moon-room h3,.future-note-room h3{margin:10px 0;font:clamp(22px,4vw,30px) Georgia,serif;color:#f8e8ff}
+.moon-room>p,.future-note-room>p{font-size:13px;color:#d8c7e5;line-height:1.8}
+.moon-phases{display:flex;justify-content:center;gap:clamp(12px,4vw,32px);margin:22px auto 8px;flex-wrap:wrap}
+.moon-phase{display:flex;flex-direction:column;align-items:center;gap:7px;min-width:48px;border:0;background:transparent;color:#f5e6ff;font-size:36px;text-shadow:0 0 16px #c89cff;cursor:pointer;transition:transform .25s ease,color .25s ease}
+.moon-phase span{font:9px monospace;letter-spacing:.13em;color:#cdb9df}
+.moon-phase:hover,.moon-phase.moon-selected{transform:translateY(-5px) scale(1.13);color:#fff;filter:drop-shadow(0 0 10px #d8aaff)}
+.moon-note,.future-note{display:none}
+.moon-note.show,.future-note.show{display:block;animation:promiseBloom .7s ease both}
+.future-note-room{margin-top:18px}
+.future-note-room .world-button{margin-top:16px}
+#thirdWorld .world-button:disabled{opacity:.78;cursor:default}
+@media(prefers-reduced-motion:reduce){#thirdWorld:before,.universe-lines path,.shooting-star,.universe-star{animation:none!important;transition:none!important}}
 </style>
 <script id="world03-and-forbidden-door-upgrades-script">
 (function(){
@@ -4726,9 +4759,33 @@ nav .nav-links a.love-actions-nav {
   "Even an ordinary day feels golden when I get to share it with you.",
   "No distance can make the little universe we made feel smaller. ♡"
  ];
+ const discoveredUniverseStars=new Set();
  window.showUniverseMemory=function(index){
   const note=document.getElementById('universeMemoryNote');
-  if(note) note.textContent=universeMessages[index]||universeMessages[0];
+  if(note){note.textContent=universeMessages[index]||universeMessages[0];note.classList.remove('show');void note.offsetWidth;note.classList.add('show');}
+  const stars=document.querySelectorAll('#thirdWorld .universe-star');
+  if(stars[index])stars[index].classList.add('star-found');
+  discoveredUniverseStars.add(index);
+  if(discoveredUniverseStars.size===5){
+   const discovery=document.getElementById('universeDiscovery');if(discovery)discovery.classList.add('show');
+   const sky=document.querySelector('#thirdWorld .universe-sky');if(sky)sky.classList.add('constellation-complete');
+  }
+ };
+ const moonMessages=[
+  "Even when the sky is dark, my love for you doesn't disappear. 🌑",
+  "We don't have to be perfect halves. We just have to keep choosing each other. 🌓",
+  "The little things between us keep making life feel fuller. 🌔",
+  "If I could make one wish under this moon, it would be for a thousand more ordinary days with you. 🌕"
+ ];
+ window.showMoonMessage=function(index){
+  const note=document.getElementById('moonMessage');
+  document.querySelectorAll('#thirdWorld .moon-phase').forEach((phase,i)=>phase.classList.toggle('moon-selected',i===index));
+  if(note){note.textContent=moonMessages[index]||moonMessages[0];note.classList.remove('show');void note.offsetWidth;note.classList.add('show');}
+ };
+ window.openFutureNote=function(){
+  const note=document.getElementById('futureNote'),button=document.getElementById('futureNoteButton');
+  if(note)note.classList.add('show');
+  if(button){button.textContent='A LITTLE PROMISE FOR TOMORROW ♡';button.disabled=true;}
  };
  window.revealWorldPromise=function(){
   const reveal=document.getElementById('worldPromiseReveal');
