@@ -2028,10 +2028,51 @@ body.ghost-screen-hit::after{opacity:1!important;filter:brightness(.38) contrast
    <div class="world-tile" onclick="openWorldLetter(3)"><strong>When you need a hug</strong><span>Imagine the tightest one, delivered instantly.</span></div>
   </div><div class="world-note" id="worldLetterNote"></div></section>
   <section class="world-section" style="text-align:center"><div class="world-kicker">04 / STILL BEATING FOR YOU</div><h2>The heartbeat room</h2><div class="world-heart">♥</div><p style="margin:15px auto;max-width:520px">A tiny reminder: somewhere in this noisy world, there's a heart that is always rooting for you.</p><button class="world-button" onclick="heartbeatMessage()">TOUCH MY HEART ♡</button><div class="world-note" id="heartbeatNote">If I could choose one place to be, it would always be wherever you are. ❤️</div></section>
+  <section class="world-section universe-section">
+    <div class="world-kicker">05 / OUR LITTLE UNIVERSE</div>
+    <h2>Every star is a memory</h2>
+    <p>Tap a star and let it remind you of something beautiful about us.</p>
+    <div class="universe-sky" aria-label="Interactive memory stars">
+     <button class="universe-star star-one" onclick="showUniverseMemory(0)" aria-label="Memory star one">✦</button>
+     <button class="universe-star star-two" onclick="showUniverseMemory(1)" aria-label="Memory star two">✧</button>
+     <button class="universe-star star-three" onclick="showUniverseMemory(2)" aria-label="Memory star three">✦</button>
+     <button class="universe-star star-four" onclick="showUniverseMemory(3)" aria-label="Memory star four">✧</button>
+     <button class="universe-star star-five" onclick="showUniverseMemory(4)" aria-label="Memory star five">✦</button>
+     <span class="universe-constellation">YOU + ME · FOREVER</span>
+    </div>
+    <div class="world-note universe-note" id="universeMemoryNote">Our little universe is made of moments only we understand. ♡</div>
+   </section>
+   <section class="world-section">
+    <div class="world-kicker">06 / OUR STORY IN TIME</div>
+    <h2>A little timeline of us</h2>
+    <p>One beginning, countless little moments, and a future still waiting for us.</p>
+    <div class="world-timeline">
+     <div class="timeline-entry"><span class="timeline-date">29 AUGUST 2026</span><strong>The day our story began</strong><span>One date. A million memories waiting to happen. ❤️</span></div>
+     <div class="timeline-entry"><span class="timeline-date">OUR LITTLE NOW</span><strong>Choosing each other</strong><span>Every laugh, every silly fight, every call and every ordinary day that became special.</span></div>
+     <div class="timeline-entry"><span class="timeline-date">STILL TO COME</span><strong>All the places we'll go</strong><span>More firsts, more adventures, more pictures, and more of us.</span></div>
+    </div>
+   </section>
+   <section class="world-section promise-section">
+    <div class="world-kicker">07 / A PROMISE BEYOND EVERY WORLD</div>
+    <h2>One last promise</h2>
+    <p>Press the little seal when you're ready. This promise is yours to keep.</p>
+    <button class="world-button" id="worldPromiseButton" onclick="revealWorldPromise()">SEAL OUR PROMISE ♡</button>
+    <div class="world-note world-promise-reveal" id="worldPromiseReveal" aria-live="polite">No matter how many worlds there are, I'll keep finding my way back to you. Just us. Always. ❤️</div>
+   </section>
   <footer class="world-final"><div class="world-kicker">THE LAST LITTLE SECRET</div><h2>Even if there were a thousand worlds,<br>I'd still find you in every one.</h2><p>In this world, the next one, and every little world after.<br>Just us. Always. ♡</p><button class="world-button" onclick="closeThirdWorld()">TAKE ME HOME ♡</button></footer>
  </div>
 </section>
 
+<button id="ghostForbiddenDoor" type="button" aria-label="A forbidden door has appeared">THE FORBIDDEN DOOR</button>
+<div id="ghostDoorOverlay" aria-hidden="true">
+ <div class="ghost-door-card">
+  <div class="ghost-door-kicker">UNAUTHORISED MEMORY ACCESS</div>
+  <h2>YOU FOUND IT.</h2>
+  <p id="ghostDoorMessage">Some memories were never meant to be opened.</p>
+  <div class="ghost-door-count" id="ghostDoorCount">13</div>
+  <button type="button" onclick="closeGhostForbiddenDoor()">LEAVE IT CLOSED</button>
+ </div>
+</div>
 <div id="cursor">♥</div>
 <div id="particles"></div>
 
@@ -4074,7 +4115,7 @@ window.toggleGhostTheme=function(){
 <script>
 /* A full, site-specific reset. Photos, letters, audio files and page content are never deleted. */
 function resetOurLittleWorld(){
-  const sure=window.confirm('Start our little world from the beginning?\n\nThis resets kisses, hugs, bucket-list progress, saved watchlist and playlist links, and locks World 03 again. Your photos, letters, music files and website content will stay safe.');
+  const sure=window.confirm('Start our little world from the beginning?\n\nThis resets kisses, hugs, bucket-list progress, saved watchlist and playlist links, locks World 03 again, and replays the first-visit pee break and horror opening. Your photos, letters, music files and website content will stay safe.');
   if(!sure) return;
   const keys=[
     'ourLove_kiss',
@@ -4082,10 +4123,12 @@ function resetOurLittleWorld(){
     'ourLittleBucketList',
     'ourLittleWorldMovieWatchlist_v1',
     'ourLittleWorldMoojikLinks_v1',
-    'ourLittleWorld3Unlocked'
+    'ourLittleWorld3Unlocked',
+    'ourLittleWorldHorrorSeen_v1',
+    'ourLittleWorldPeeSeen_v1'
   ];
   keys.forEach(key=>{try{localStorage.removeItem(key);}catch(e){}});
-  try{sessionStorage.removeItem('world3_first_clue_seen');}catch(e){}
+  try{sessionStorage.removeItem('world3_first_clue_seen');sessionStorage.removeItem('ourLittleWorldEntered');}catch(e){}
   // Clear any temporary mode state and return to the very first screen in Love Mode.
   document.body.classList.remove('horror-theme');
   document.querySelectorAll('.active,.show').forEach(el=>{
@@ -4568,6 +4611,98 @@ nav .nav-links a.love-actions-nav {
  }
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&overlay.classList.contains('active'))closeHeartJournal()});
  save();renderJournal();syncJournalFromCloud();
+})();
+</script>
+
+
+<style id="world03-and-forbidden-door-upgrades">
+.universe-sky{position:relative;min-height:245px;margin:22px auto 12px;max-width:680px;overflow:hidden;border:1px solid rgba(210,190,255,.22);border-radius:24px;background:radial-gradient(ellipse at 50% 55%,rgba(92,57,132,.38),rgba(15,10,35,.96) 72%);box-shadow:inset 0 0 55px rgba(177,128,255,.12),0 12px 38px rgba(0,0,0,.18)}
+.universe-sky:before,.universe-sky:after{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(#fff 1px,transparent 1.5px),radial-gradient(rgba(220,190,255,.8) 1px,transparent 1.5px);background-size:47px 53px,73px 67px;background-position:4px 9px,22px 31px;opacity:.42}
+.universe-sky:after{background-size:113px 97px;opacity:.25}
+.universe-star{position:absolute;z-index:1;width:44px;height:44px;border:1px solid rgba(255,225,255,.32);border-radius:50%;background:rgba(255,255,255,.08);color:#fff0ff;font-size:27px;text-shadow:0 0 15px #e8bfff,0 0 28px #a67aff;cursor:pointer;animation:universeTwinkle 2.8s ease-in-out infinite}
+.universe-star:hover{transform:scale(1.22);background:rgba(216,175,255,.22)}
+.star-one{left:13%;top:22%}.star-two{left:38%;top:13%;animation-delay:.5s}.star-three{right:17%;top:25%;animation-delay:1s}.star-four{left:27%;bottom:17%;animation-delay:1.4s}.star-five{right:28%;bottom:15%;animation-delay:.8s}
+.universe-constellation{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:11px monospace;letter-spacing:.2em;color:#ead7ff;text-shadow:0 0 15px #b78bff;white-space:nowrap}
+@keyframes universeTwinkle{0%,100%{opacity:.68;filter:brightness(.85)}50%{opacity:1;filter:brightness(1.55)}}
+.world-timeline{position:relative;max-width:650px;margin:25px auto 4px;padding-left:24px;text-align:left}
+.world-timeline:before{content:"";position:absolute;left:6px;top:8px;bottom:12px;width:1px;background:linear-gradient(#d9a6e9,rgba(217,166,233,.12))}
+.timeline-entry{position:relative;display:flex;flex-direction:column;gap:7px;margin:0 0 23px;padding:3px 0 3px 18px}
+.timeline-entry:before{content:"";position:absolute;left:-22px;top:8px;width:9px;height:9px;border-radius:50%;background:#f0c4e7;box-shadow:0 0 13px #e8a6df}
+.timeline-date{font:10px monospace;letter-spacing:.18em;color:#dcaedc}
+.timeline-entry strong{font-family:Georgia,serif;font-size:18px;color:#ffe4f2}
+.timeline-entry span:last-child{font-size:13px;line-height:1.8;color:#e7d5e7}
+.world-promise-reveal{display:none;margin-top:20px;padding:22px;border:1px solid rgba(244,190,226,.25);border-radius:18px;background:rgba(255,220,240,.07);font-family:Georgia,serif;font-size:17px}
+.world-promise-reveal.revealed{display:block;animation:promiseBloom .8s ease both}
+@keyframes promiseBloom{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+#ghostForbiddenDoor{position:fixed;z-index:99990;right:18px;bottom:22%;display:none;padding:13px 16px;border:1px solid rgba(170,0,35,.8);border-radius:5px;background:rgba(8,0,3,.88);color:#f3dce3;font:10px monospace;letter-spacing:.2em;box-shadow:0 0 25px rgba(180,0,40,.28);cursor:pointer;animation:forbiddenPulse 2.4s ease-in-out infinite}
+#ghostForbiddenDoor.visible{display:block}
+@keyframes forbiddenPulse{0%,100%{opacity:.65;box-shadow:0 0 12px rgba(180,0,40,.2)}50%{opacity:1;box-shadow:0 0 26px rgba(180,0,40,.55)}}
+#ghostDoorOverlay{position:fixed;inset:0;z-index:1000005;display:flex;align-items:center;justify-content:center;padding:22px;background:rgba(0,0,0,.94);color:#f2e5e9;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .35s ease,visibility .35s ease}
+#ghostDoorOverlay.active{opacity:1;visibility:visible;pointer-events:auto}
+.ghost-door-card{width:min(460px,100%);padding:35px 24px;text-align:center;border:1px solid rgba(170,0,35,.55);background:radial-gradient(ellipse at center,rgba(54,0,13,.9),#050204 75%);box-shadow:0 0 55px rgba(170,0,35,.2)}
+.ghost-door-kicker{font:10px monospace;letter-spacing:.24em;color:#c83a58}
+.ghost-door-card h2{margin:20px 0;font:700 clamp(24px,6vw,40px) monospace;letter-spacing:.1em;text-shadow:2px 0 #8d0024,-2px 0 #526477}
+.ghost-door-card p{font:14px/1.8 Georgia,serif;color:#d7c5cd}
+.ghost-door-count{margin:20px;font:700 54px monospace;color:#f2dce2;text-shadow:0 0 22px #b0002b}
+.ghost-door-card button{padding:12px 17px;border:1px solid #7e1730;background:transparent;color:#f0dce4;font:10px monospace;letter-spacing:.15em;cursor:pointer}
+@media(max-width:520px){.universe-sky{min-height:210px}.universe-star{width:39px;height:39px;font-size:23px}#ghostForbiddenDoor{right:10px;bottom:18%;font-size:9px;padding:11px}}
+</style>
+<script id="world03-and-forbidden-door-upgrades-script">
+(function(){
+ const universeMessages=[
+  "The first time our story began, the whole universe quietly changed. ❤️",
+  "Somewhere between the little talks and the long calls, you became my favourite place.",
+  "Every silly laugh is a star I want to keep forever.",
+  "Even an ordinary day feels golden when I get to share it with you.",
+  "No distance can make the little universe we made feel smaller. ♡"
+ ];
+ window.showUniverseMemory=function(index){
+  const note=document.getElementById('universeMemoryNote');
+  if(note) note.textContent=universeMessages[index]||universeMessages[0];
+ };
+ window.revealWorldPromise=function(){
+  const reveal=document.getElementById('worldPromiseReveal');
+  const button=document.getElementById('worldPromiseButton');
+  if(reveal) reveal.classList.add('revealed');
+  if(button){button.textContent='PROMISE SEALED ♡';button.disabled=true;}
+ };
+ const door=document.getElementById('ghostForbiddenDoor');
+ const overlay=document.getElementById('ghostDoorOverlay');
+ const countNode=document.getElementById('ghostDoorCount');
+ const message=document.getElementById('ghostDoorMessage');
+ let appearanceTimer=null,countdownTimer=null,hideTimer=null,doorShownThisSession=false;
+ function clearDoorTimers(){clearTimeout(appearanceTimer);clearInterval(countdownTimer);clearTimeout(hideTimer);appearanceTimer=countdownTimer=hideTimer=null;}
+ function scheduleDoor(){
+  clearTimeout(appearanceTimer);
+  if(!document.body.classList.contains('horror-theme')||doorShownThisSession)return;
+  appearanceTimer=setTimeout(()=>{
+   if(!document.body.classList.contains('horror-theme'))return;
+   doorShownThisSession=true;if(door)door.classList.add('visible');
+  },22000+Math.random()*9000);
+ }
+ window.closeGhostForbiddenDoor=function(){
+  clearInterval(countdownTimer);
+  if(overlay){overlay.classList.remove('active');overlay.setAttribute('aria-hidden','true');}
+  if(door)door.classList.remove('visible');
+ };
+ if(door)door.addEventListener('click',()=>{
+  if(!document.body.classList.contains('horror-theme'))return;
+  door.classList.remove('visible');
+  if(message)message.textContent='A memory is trying to get out. Do not let it.';
+  if(overlay){overlay.classList.add('active');overlay.setAttribute('aria-hidden','false');}
+  let n=13;if(countNode)countNode.textContent=n;
+  clearInterval(countdownTimer);
+  countdownTimer=setInterval(()=>{
+   n--;if(countNode)countNode.textContent=n;
+   if(n<=0){clearInterval(countdownTimer);if(message)message.textContent='SIGNAL SEALED. SOME DOORS ARE BETTER LEFT UNOPENED.';if(countNode)countNode.textContent='—';hideTimer=setTimeout(()=>window.closeGhostForbiddenDoor(),2600);}
+  },1000);
+ });
+ const observer=new MutationObserver(()=>{
+  const active=document.body.classList.contains('horror-theme');
+  if(active)scheduleDoor();
+  else{clearDoorTimers();if(door)door.classList.remove('visible');if(overlay){overlay.classList.remove('active');overlay.setAttribute('aria-hidden','true');}}
+ });
+ observer.observe(document.body,{attributes:true,attributeFilter:['class']});
 })();
 </script>
 
