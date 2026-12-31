@@ -2661,6 +2661,16 @@ function initGhostNavigationGlitches(){
             if(!ghostThemeOn || ghostNavigationBusy) return;
             const href=link.getAttribute('href');
             const intended=href && document.querySelector(href);
+            /* During the automatic first horror sequence, keep navigation direct and smooth.
+               Save the random corrupted-destination effect for manually activated Ghost Mode. */
+            if(document.body.classList.contains('first-horror-scroll-lock')){
+                if(!intended) return;
+                event.preventDefault();
+                const navBar=document.querySelector('nav');
+                const top=intended.getBoundingClientRect().top + window.scrollY - ((navBar?.offsetHeight || 0) + 12);
+                window.scrollTo({top:Math.max(0,top),behavior:'smooth'});
+                return;
+            }
             const choices=[...nav.querySelectorAll('a[href^="#"]')].filter(a=>{
                 const target=a.getAttribute('href');
                 return a!==link && target && target.length>1 && document.querySelector(target);
@@ -4781,6 +4791,20 @@ body.first-horror-scroll-lock nav button{
   position:relative;
   z-index:1;
 }
+/* Keep the custom heart cursor above the floating navigation and all its controls. */
+body.first-horror-scroll-lock #cursor{
+  z-index:1000006!important;
+  position:fixed!important;
+  pointer-events:none!important;
+}
+body.first-horror-scroll-lock nav,
+body.first-horror-scroll-lock nav *{
+  cursor:none!important;
+}
+body.first-horror-scroll-lock nav .nav-links a{
+  transition:color .22s ease,background-color .22s ease,text-shadow .22s ease;
+}
+html{scroll-behavior:smooth;}
 </style>
 
 <script id="first-horror-scroll-lock-script">
