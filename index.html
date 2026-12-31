@@ -2223,6 +2223,165 @@ body.ghost-screen-hit::after{opacity:1!important;filter:brightness(.38) contrast
 @media(prefers-reduced-motion:reduce){#thirdWorld .w3-nav a,#thirdWorld .world-button,#thirdWorld .world-close{transition:none!important}}
 </style>
 
+<style id="world03-lavender-galaxy-deluxe">
+
+/* WORLD 03 — FINAL LAVENDER GALAXY ART DIRECTION
+   A single visual system: velvet-plum space, pearl-lilac light, and soft rose accents. */
+#thirdWorld{
+  --w3-ink:#f8f1ff;
+  --w3-muted:#d5c5e8;
+  --w3-lilac:#d8b8ff;
+  --w3-violet:#a77be8;
+  --w3-rose:#f0b9e6;
+  --w3-glass:rgba(32,18,54,.64);
+  --w3-line:rgba(218,190,255,.22);
+  color:var(--w3-ink);
+  background-color:#090511;
+  background-image:
+    radial-gradient(ellipse at 12% 9%,rgba(151,93,211,.26),transparent 34%),
+    radial-gradient(ellipse at 86% 22%,rgba(197,126,218,.17),transparent 32%),
+    radial-gradient(ellipse at 53% 66%,rgba(91,57,145,.22),transparent 40%),
+    radial-gradient(ellipse at 8% 88%,rgba(118,77,175,.16),transparent 32%),
+    linear-gradient(155deg,#090511 0%,#160b27 46%,#0b0718 100%);
+  scroll-padding-top:110px;
+}
+#thirdWorld:before{
+  opacity:.58;
+  background-image:
+    radial-gradient(1.7px 1.7px at 13% 17%,rgba(255,245,255,.95) 45%,transparent 100%),
+    radial-gradient(1.3px 1.3px at 72% 28%,rgba(232,204,255,.9) 45%,transparent 100%),
+    radial-gradient(1.2px 1.2px at 41% 82%,rgba(255,220,250,.9) 45%,transparent 100%),
+    radial-gradient(1px 1px at 88% 71%,rgba(206,179,255,.9) 45%,transparent 100%),
+    radial-gradient(rgba(244,224,255,.72) 1px,transparent 1.5px),
+    radial-gradient(rgba(190,154,239,.62) 1px,transparent 1.5px);
+  background-size:197px 181px,263px 229px,311px 277px,347px 319px,83px 97px,139px 151px;
+  animation:w3VelvetStarDrift 165s linear infinite;
+}
+#thirdWorld:after{
+  content:"";position:fixed;inset:-20%;z-index:0;pointer-events:none;opacity:.78;
+  background:
+    radial-gradient(ellipse at 18% 28%,rgba(169,105,225,.18),transparent 25%),
+    radial-gradient(ellipse at 76% 18%,rgba(229,153,218,.13),transparent 24%),
+    radial-gradient(ellipse at 62% 76%,rgba(119,83,187,.16),transparent 28%),
+    radial-gradient(ellipse at 29% 83%,rgba(190,126,216,.1),transparent 23%);
+  filter:blur(30px);animation:w3VelvetNebula 38s ease-in-out infinite alternate;
+}
+@keyframes w3VelvetStarDrift{to{background-position:120px 160px,-90px 130px,160px -80px,-110px 170px,80px -70px,-60px 90px}}
+@keyframes w3VelvetNebula{from{transform:translate3d(-1.2%,-.4%,0) scale(1)}to{transform:translate3d(1.3%,1.2%,0) scale(1.07)}}
+#thirdWorld .world-top,#thirdWorld .world-wrap{position:relative;z-index:1}
+#thirdWorld .world-top{max-width:1160px;margin:0 auto 12px;padding:12px 2px 4px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+#thirdWorld .world-top .world-kicker{font-size:9px;letter-spacing:.24em;color:#d8b8ff}
+#thirdWorld .world-close{border:1px solid rgba(223,194,255,.26);border-radius:999px;background:rgba(31,17,51,.68);color:#f1e3ff;padding:10px 16px;letter-spacing:.12em;box-shadow:0 8px 24px rgba(0,0,0,.2);transition:transform .25s,border-color .25s,background .25s}
+#thirdWorld .world-close:hover{transform:translateY(-2px);border-color:rgba(237,211,255,.62);background:rgba(76,43,103,.7)}
+#thirdWorld .world-wrap{max-width:1160px;padding:0 clamp(16px,3vw,38px) 70px}
+#thirdWorld .w3-nav{
+  position:sticky;top:10px;z-index:30;display:flex;align-items:center;gap:5px;
+  width:max-content;max-width:100%;margin:0 auto 32px;padding:8px;
+  overflow-x:auto;overscroll-behavior-x:contain;white-space:nowrap;scrollbar-width:none;
+  border:1px solid rgba(226,199,255,.25);border-radius:999px;
+  background:linear-gradient(115deg,rgba(23,12,40,.91),rgba(48,27,69,.88),rgba(21,12,39,.93));
+  box-shadow:0 14px 42px rgba(0,0,0,.3),0 0 32px rgba(176,125,226,.12),inset 0 1px rgba(255,255,255,.1);
+  backdrop-filter:blur(22px) saturate(145%);-webkit-backdrop-filter:blur(22px) saturate(145%);
+}
+#thirdWorld .w3-nav::-webkit-scrollbar{display:none}
+#thirdWorld .w3-nav:before{content:"✧";flex:0 0 auto;padding:0 9px;color:#f1d9ff;font-size:17px;text-shadow:0 0 14px #d7a8ff}
+#thirdWorld .w3-nav a{
+  position:relative;flex:0 0 auto;padding:10px 13px;border:1px solid transparent;border-radius:999px;
+  color:#d9c6ed;text-decoration:none;font:600 9px/1.1 'DM Sans',sans-serif;letter-spacing:.12em;
+  transition:color .22s,background .22s,border-color .22s,transform .22s,box-shadow .22s;
+}
+#thirdWorld .w3-nav a:hover,#thirdWorld .w3-nav a:focus-visible{color:#fff;background:rgba(192,143,239,.16);border-color:rgba(225,194,255,.28);transform:translateY(-1px);outline:none}
+#thirdWorld .w3-nav a.is-active,#thirdWorld .w3-nav a[aria-current="location"]{color:#fff7ff;background:linear-gradient(135deg,rgba(172,119,223,.34),rgba(112,71,157,.28));border-color:rgba(231,204,255,.4);box-shadow:inset 0 1px rgba(255,255,255,.12),0 0 20px rgba(184,132,233,.16)}
+#thirdWorld .world-hero{
+  isolation:isolate;position:relative;overflow:hidden;text-align:center;min-height:390px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:clamp(62px,9vw,112px) clamp(18px,5vw,64px);
+  border:1px solid rgba(226,196,255,.24);border-radius:34px;
+  background:radial-gradient(ellipse at 50% 105%,rgba(173,116,232,.26),transparent 58%),radial-gradient(ellipse at 14% 10%,rgba(224,166,230,.1),transparent 35%),linear-gradient(145deg,rgba(39,21,62,.72),rgba(13,8,28,.56));
+  box-shadow:inset 0 1px rgba(255,255,255,.1),0 28px 85px rgba(0,0,0,.28),0 0 55px rgba(160,104,218,.1);
+}
+#thirdWorld .world-hero:after{content:"✧       ·       ✦       ·       ✧";position:absolute;left:0;right:0;bottom:24px;color:rgba(235,211,255,.42);font:12px Georgia,serif;letter-spacing:1.1em;pointer-events:none;animation:w3HeroGlimmer 5s ease-in-out infinite alternate}
+@keyframes w3HeroGlimmer{from{opacity:.28;transform:translateY(2px)}to{opacity:.85;transform:translateY(-2px)}}
+#thirdWorld .world-hero .world-kicker{color:#e2c3ff;letter-spacing:.28em}
+#thirdWorld .world-hero h1{margin:18px 0 16px;color:#fff7ff;font-size:clamp(48px,8.5vw,94px);line-height:1.02;letter-spacing:-.035em;text-shadow:0 0 28px rgba(222,181,255,.45),0 0 72px rgba(167,109,223,.3)}
+#thirdWorld .world-hero p{max-width:650px;color:#e1d1ef;font-size:clamp(14px,1.5vw,17px);line-height:1.95}
+#thirdWorld .world-section{
+  position:relative;isolation:isolate;margin:24px 0;padding:clamp(30px,5vw,58px) clamp(18px,3.2vw,40px);
+  border:1px solid rgba(215,185,245,.17);border-radius:26px;
+  background:linear-gradient(135deg,rgba(37,21,59,.53),rgba(16,10,31,.45));
+  box-shadow:inset 0 1px rgba(255,255,255,.045),0 18px 48px rgba(0,0,0,.14);
+  backdrop-filter:blur(8px);
+  scroll-margin-top:112px;
+}
+#thirdWorld .world-section:before{content:"";position:absolute;left:clamp(18px,3.2vw,40px);top:0;width:76px;height:1px;background:linear-gradient(90deg,transparent,#e1baff,transparent);opacity:.8}
+#thirdWorld .world-section h2,#thirdWorld .world-hero h1{font-family:Georgia,'Times New Roman',serif;font-weight:400}
+#thirdWorld .world-section h2{color:#f8edff;font-size:clamp(27px,4vw,42px);letter-spacing:-.025em;margin:10px 0 14px;text-shadow:0 0 24px rgba(203,159,238,.12)}
+#thirdWorld .world-section>p{max-width:760px;color:var(--w3-muted);font-size:14px;line-height:1.9}
+#thirdWorld .world-kicker,#thirdWorld .w3-mini-kicker{color:#dcbcff;letter-spacing:.2em;font-size:9px}
+#thirdWorld .world-grid{gap:14px;margin-top:26px}
+#thirdWorld .world-tile,#thirdWorld .moon-room,#thirdWorld .future-note-room{
+  border:1px solid rgba(222,190,255,.2);border-radius:19px;
+  background:linear-gradient(145deg,rgba(65,39,88,.48),rgba(22,13,42,.62));
+  box-shadow:inset 0 1px rgba(255,255,255,.055),0 12px 30px rgba(0,0,0,.16);
+}
+#thirdWorld .world-tile{padding:22px;transition:transform .25s,border-color .25s,box-shadow .25s}
+#thirdWorld .world-tile:hover{transform:translateY(-4px);border-color:rgba(237,207,255,.5);box-shadow:0 16px 35px rgba(0,0,0,.2),0 0 25px rgba(183,128,230,.12)}
+#thirdWorld .world-tile strong{color:#fff2ff;font-family:Georgia,serif;font-size:18px}
+#thirdWorld .world-tile span{color:#d2c0e5;line-height:1.65}
+#thirdWorld .world-note{border:1px solid rgba(221,188,255,.2);border-radius:17px;background:linear-gradient(120deg,rgba(80,48,108,.34),rgba(31,18,53,.54));color:#f4e8ff;line-height:1.8;box-shadow:inset 0 1px rgba(255,255,255,.045),0 8px 24px rgba(0,0,0,.12)}
+#thirdWorld .world-button,#thirdWorld .w3-planet-destinations button,#thirdWorld .w3-mood-options button,#thirdWorld .w3-capsule-choices button,#thirdWorld .moon-phase{
+  border:1px solid rgba(229,199,255,.36);background:linear-gradient(135deg,rgba(129,83,169,.55),rgba(57,34,82,.72));color:#fff4ff;
+  box-shadow:inset 0 1px rgba(255,255,255,.1),0 8px 24px rgba(0,0,0,.15);
+  transition:transform .22s,border-color .22s,background .22s,box-shadow .22s;
+}
+#thirdWorld .world-button{border-radius:999px;padding:13px 22px;letter-spacing:.11em;font-size:10px}
+#thirdWorld .world-button:hover,#thirdWorld .w3-planet-destinations button:hover,#thirdWorld .w3-mood-options button:hover,#thirdWorld .w3-capsule-choices button:hover,#thirdWorld .moon-phase:hover{transform:translateY(-2px);border-color:rgba(246,224,255,.72);background:linear-gradient(135deg,rgba(165,111,208,.68),rgba(82,49,115,.78));box-shadow:0 12px 30px rgba(0,0,0,.2),0 0 24px rgba(198,148,241,.16)}
+#thirdWorld button:focus-visible,#thirdWorld a:focus-visible,#thirdWorld input:focus-visible{outline:2px solid #f0d7ff;outline-offset:4px}
+#thirdWorld .w3-planet-button{filter:saturate(.88);box-shadow:inset -25px -28px 48px rgba(25,8,42,.6),inset 12px 9px 25px rgba(255,240,255,.2),0 0 70px rgba(185,133,231,.28)}
+#thirdWorld .w3-planet-orbit{border-color:rgba(234,204,255,.68);box-shadow:0 0 18px rgba(206,158,245,.3)}
+#thirdWorld .w3-planet-orbit.orbit-b{border-color:rgba(245,191,231,.52)}
+#thirdWorld .w3-planet-core{color:#fff5ff;text-shadow:0 0 22px #fff,0 0 48px #d5a9ff}
+#thirdWorld .w3-planet-destinations button{border-radius:17px;min-height:112px}
+#thirdWorld .universe-sky{border:1px solid rgba(226,196,255,.24);background:radial-gradient(ellipse at 50% 55%,rgba(145,91,190,.34),transparent 48%),radial-gradient(ellipse at 78% 20%,rgba(220,150,211,.12),transparent 30%),linear-gradient(145deg,#10091e,#25133b 58%,#0d0719);box-shadow:inset 0 0 85px rgba(194,140,231,.13),0 18px 55px rgba(0,0,0,.25)}
+#thirdWorld .universe-lines path{stroke:rgba(225,190,255,.45);filter:drop-shadow(0 0 5px rgba(204,155,245,.45))}
+#thirdWorld .universe-star{color:#fff1ff;background:radial-gradient(circle,rgba(229,192,255,.3),rgba(53,31,78,.5));box-shadow:0 0 22px rgba(217,169,255,.2)}
+#thirdWorld .universe-star:hover,#thirdWorld .universe-star.star-found{color:#fff;box-shadow:0 0 30px rgba(240,203,255,.55),0 0 60px rgba(190,128,238,.25)}
+#thirdWorld .moon-phase{border-radius:50%;color:#f4ddff}
+#thirdWorld .moon-phase span{color:#d9c5ed}
+#thirdWorld .w3-meteor-button{border:1px solid rgba(235,198,255,.4);background:linear-gradient(135deg,rgba(132,80,170,.5),rgba(42,25,63,.8));color:#fff1ff;border-radius:999px;box-shadow:0 0 22px rgba(194,133,234,.12)}
+#thirdWorld .w3-meteor-button.meteor-ready{animation:w3MeteorPulse 1.2s ease-in-out infinite alternate}
+@keyframes w3MeteorPulse{to{box-shadow:0 0 32px rgba(237,190,255,.55),0 0 70px rgba(180,119,230,.28);transform:translateY(-2px)}}
+#thirdWorld .w3-secret-door{border:1px solid rgba(237,202,255,.7);background:radial-gradient(ellipse at 50% 20%,rgba(226,176,255,.22),transparent 50%),linear-gradient(145deg,rgba(93,54,124,.8),rgba(24,12,43,.98));color:#fff4ff;box-shadow:0 0 42px rgba(188,128,232,.25),inset 0 0 28px rgba(229,193,255,.14)}
+#thirdWorld .w3-secret-door:hover,#thirdWorld .w3-secret-door.unlocked{box-shadow:0 0 62px rgba(220,170,255,.48),inset 0 0 34px rgba(239,210,255,.2)}
+#thirdWorld .w3-capsule-choices button{border-radius:999px}
+#thirdWorld .w3-wish-row input{border:1px solid rgba(225,193,255,.34);border-radius:999px;background:rgba(22,12,38,.82);color:#fff4ff;padding:14px 18px}
+#thirdWorld .w3-wish-row input::placeholder{color:#bba7d0}
+#thirdWorld .w3-final-heart{color:#fff1ff;text-shadow:0 0 22px #fff,0 0 62px #d7a6ff,0 0 110px #9d6bd1}
+#thirdWorld .world-final{position:relative;margin-top:28px;padding:clamp(42px,7vw,76px) 22px;border:1px solid rgba(226,190,255,.25);border-radius:28px;background:radial-gradient(ellipse at 50% 0,rgba(170,111,215,.23),transparent 55%),linear-gradient(145deg,rgba(46,24,68,.68),rgba(13,8,25,.82));box-shadow:0 24px 75px rgba(0,0,0,.22)}
+#thirdWorld .world-final h2{color:#fff3ff;font-family:Georgia,serif;font-weight:400;line-height:1.35;text-shadow:0 0 24px rgba(206,160,244,.2)}
+#thirdWorld .world-final p{color:#dfcde9;line-height:1.9}
+#thirdWorld.w3-universe-complete{background-image:radial-gradient(ellipse at 50% 45%,rgba(174,117,219,.32),transparent 45%),radial-gradient(ellipse at 12% 12%,rgba(206,143,218,.18),transparent 38%),linear-gradient(145deg,#090511,#211132 55%,#0a0615)}
+#thirdWorld.show ~ #cursor{font-size:0!important;color:transparent!important;width:24px;height:24px;border:1px solid rgba(236,211,255,.78);border-radius:50%;background:radial-gradient(circle,rgba(255,246,255,.95) 0 2px,rgba(209,166,255,.34) 3px,rgba(164,105,218,.08) 10px,transparent 72%);box-shadow:0 0 13px rgba(231,195,255,.7),0 0 27px rgba(179,121,231,.3);transition:width .18s,height .18s,box-shadow .18s}
+#thirdWorld.show ~ #cursor:after{content:"✦";position:absolute;left:50%;top:50%;transform:translate(-50%,-53%);font:13px Georgia,serif;color:#fff6ff;text-shadow:0 0 10px #e1baff}
+#thirdWorld.show ~ #cursor.cursor-hover{width:34px;height:34px;box-shadow:0 0 17px rgba(245,218,255,.9),0 0 38px rgba(192,134,237,.55)}
+.w3-cursor-spark{color:#efd9ff!important;text-shadow:0 0 9px #dbaaff,0 0 18px #fff!important}
+@media(max-width:760px){
+ #thirdWorld .world-wrap{padding-left:12px;padding-right:12px}
+ #thirdWorld .world-top{padding-left:4px;padding-right:4px}
+ #thirdWorld .w3-nav{top:6px;width:100%;max-width:100%;border-radius:18px;margin-bottom:18px;justify-content:flex-start}
+ #thirdWorld .w3-nav:before{padding:0 5px}
+ #thirdWorld .w3-nav a{padding:10px 11px;font-size:8px}
+ #thirdWorld .world-hero{min-height:330px;border-radius:24px;padding-top:62px;padding-bottom:72px}
+ #thirdWorld .world-section{margin:16px 0;padding:30px 17px;border-radius:21px}
+ #thirdWorld .world-section>p{font-size:13px}
+ #thirdWorld .world-top .world-kicker{max-width:48%;line-height:1.6}
+}
+@media(hover:none){#thirdWorld.show ~ #cursor{display:none!important}}
+@media(prefers-reduced-motion:reduce){
+ #thirdWorld:before,#thirdWorld:after,#thirdWorld .world-hero:after,#thirdWorld .w3-meteor-button.meteor-ready{animation:none!important}
+ #thirdWorld .world-tile,#thirdWorld .world-button,#thirdWorld .w3-nav a{transition:none!important}
+}
+</style>
 </head>
 
 <body>
@@ -2244,7 +2403,7 @@ body.ghost-screen-hit::after{opacity:1!important;filter:brightness(.38) contrast
  <div class="world-wrap">
 
   <nav class="w3-nav" aria-label="Explore Beyond Forever">
-   <a href="#w3-home">✧ HOME</a><a href="#w3-truths">100 REASONS</a><a href="#w3-letters">LETTERS</a><a href="#w3-heart">HEART</a><a href="#w3-planet">OUR PLANET</a><a href="#w3-universe">STAR MAP</a><a href="#w3-timeline">OUR STORY</a><a href="#w3-capsule">LITTLE NOTES</a><a href="#w3-wish">WISHES</a><a href="#w3-promise">PROMISE</a><a href="#w3-secret">SECRET DOOR</a>
+   <a href="#w3-home">✧ HOME</a><a href="#w3-truths">REASONS</a><a href="#w3-letters">LETTERS</a><a href="#w3-heart">HEART</a><a href="#w3-planet">PLANET</a><a href="#w3-universe">STAR MAP</a><a href="#w3-timeline">OUR STORY</a><a href="#w3-capsule">LITTLE NOTES</a><a href="#w3-wish">WISHES</a><a href="#w3-promise">PROMISE</a><a href="#w3-secret">SECRET DOOR</a>
   </nav>
   <header class="world-hero" id="w3-home"><div class="world-kicker">WORLD 03 · BEYOND FOREVER</div><h1>Beyond Forever</h1><p>You sent a hundred kisses and a hundred hugs to find this place, kanna bangaram. This little world is ours — konchem silly, konchem dreamy, and full of you. ❤️</p></header>
   <section class="world-section" id="w3-truths"><div class="world-kicker">02 / A HUNDRED LITTLE TRUTHS</div><h2>100 reasons I love you</h2><p>One reason at a time, Hari. Open another whenever you need a reminder that you are loved, ra. ♡</p><div class="world-reason" id="worldReason">You make ordinary days feel special, ra. Even the smallest moments become memories with you.</div><div class="world-counter" id="worldReasonCount">REASON 01 / 100</div><button class="world-button" onclick="nextWorldReason()">OPEN ANOTHER REASON ♡</button></section>
@@ -2256,7 +2415,7 @@ body.ghost-screen-hit::after{opacity:1!important;filter:brightness(.38) contrast
   </div><div class="world-note" id="worldLetterNote"></div></section>
   <section class="world-section" id="w3-heart" style="text-align:center"><div class="world-kicker">04 / STILL BEATING FOR YOU</div><h2>The heartbeat room</h2><div class="world-heart">♥</div><p style="margin:15px auto;max-width:520px">A tiny reminder, kanna bangaram: somewhere in this noisy world, there’s a heart that is always rooting for you. Nenu ikkade unna. ❤️</p><button class="world-button" onclick="heartbeatMessage()">TOUCH MY HEART ♡</button><div class="world-note" id="heartbeatNote">If I could choose one place to be, it would always be wherever you are, kanna. Akkade my favourite place. ❤️</div></section>
    <section class="world-section w3-planet-section" id="w3-planet">
-    <div class="world-kicker">A PLACE OF OUR OWN</div><h2>Our little planet</h2>
+    <div class="world-kicker">05 / A PLACE OF OUR OWN</div><h2>Our little planet</h2>
     <p>Somewhere in all this endless space, there’s a little world that feels like us, Hari. Our own chinna universe. ♡</p>
     <button class="w3-planet-button" type="button" onclick="w3ExplorePlanet()" aria-label="Explore our planet">
      <span class="w3-planet-orbit orbit-a"></span><span class="w3-planet-orbit orbit-b"></span><span class="w3-planet-core">♡</span><span class="w3-planet-moon">✦</span>
@@ -2274,7 +2433,7 @@ body.ghost-screen-hit::after{opacity:1!important;filter:brightness(.38) contrast
     </div>
    </section>
   <section class="world-section universe-section" id="w3-universe">
-    <div class="world-kicker">05 / OUR LITTLE UNIVERSE</div>
+    <div class="world-kicker">06 / OUR LITTLE UNIVERSE</div>
     <h2>Every star is a memory</h2>
     <p>Tap a star, bangaram. Each one holds a little reminder of us — the silly, sweet and very real moments.</p>
     <div class="universe-sky" aria-label="Interactive memory stars">
@@ -2324,7 +2483,7 @@ body.ghost-screen-hit::after{opacity:1!important;filter:brightness(.38) contrast
     </section>
    </section>
    <section class="world-section" id="w3-timeline">
-    <div class="world-kicker">06 / OUR STORY IN TIME</div>
+    <div class="world-kicker">07 / OUR STORY IN TIME</div>
     <h2>A little timeline of us</h2>
     <p>One beginning, countless little moments, and a future waiting for us. Inka chala memories to make, Hari. ❤️</p>
     <div class="world-timeline">
@@ -2333,28 +2492,29 @@ body.ghost-screen-hit::after{opacity:1!important;filter:brightness(.38) contrast
      <div class="timeline-entry"><span class="timeline-date">STILL TO COME</span><strong>All the places we'll go</strong><span>More firsts, more adventures, more pictures, and more of us.</span></div>
     </div>
    </section>
-   <section class="world-section promise-section" id="w3-promise">
-    <div class="world-kicker">07 / A PROMISE BEYOND EVERY WORLD</div>
-    <h2>One last promise</h2>
-    <p>Press the little seal when you’re ready, kanna bangaram. This promise is ours to keep.</p>
-    <button class="world-button" id="worldPromiseButton" onclick="revealWorldPromise()">SEAL OUR PROMISE ♡</button>
-    <div class="world-note world-promise-reveal" id="worldPromiseReveal" aria-live="polite">No matter how many worlds there are, I'll keep finding my way back to you. Just us. Always. ❤️</div>
-   </section>
+
 
    <section class="world-section w3-capsule-section" id="w3-capsule">
-    <div class="world-kicker">OPEN WHEN THE MOMENT FINDS YOU</div><h2>A little time capsule</h2>
+    <div class="world-kicker">08 / OPEN WHEN THE MOMENT FINDS YOU</div><h2>A little time capsule</h2>
     <p>Choose what your heart needs right now.</p>
     <div class="w3-capsule-choices"><button type="button" onclick="w3OpenCapsule(0)">WHEN YOU MISS ME</button><button type="button" onclick="w3OpenCapsule(1)">WHEN IT'S A HARD DAY</button><button type="button" onclick="w3OpenCapsule(2)">WHEN YOU NEED A SMILE</button><button type="button" onclick="w3OpenCapsule(3)">WHEN YOU NEED COURAGE</button></div>
     <div class="world-note w3-capsule-note" id="w3CapsuleNote" aria-live="polite">A message will be waiting here, whenever you need it. ♡</div>
    </section>
    <section class="world-section w3-wish-section" id="w3-wish">
-    <div class="world-kicker">A WISH BETWEEN THE STARS</div><h2>Make a little wish</h2>
+    <div class="world-kicker">09 / A WISH BETWEEN THE STARS</div><h2>Make a little wish</h2>
     <p>Keep it close. Send it into our universe.</p>
     <div class="w3-wish-row"><input id="w3WishInput" maxlength="100" type="text" placeholder="A little wish..." aria-label="Write a wish"><button class="world-button" type="button" onclick="w3SendWish()">SEND IT INTO THE STARS ✦</button></div>
     <div class="w3-wish-result" id="w3WishResult" aria-live="polite"></div>
    </section>
+   <section class="world-section promise-section" id="w3-promise">
+    <div class="world-kicker">10 / A PROMISE BEYOND EVERY WORLD</div>
+    <h2>One last promise</h2>
+    <p>Press the little seal when you’re ready, kanna bangaram. This promise is ours to keep.</p>
+    <button class="world-button" id="worldPromiseButton" onclick="revealWorldPromise()">SEAL OUR PROMISE ♡</button>
+    <div class="world-note world-promise-reveal" id="worldPromiseReveal" aria-live="polite">No matter how many worlds there are, I'll keep finding my way back to you. Just us. Always. ❤️</div>
+   </section>
    <section class="world-section w3-secret-section" id="w3-secret">
-    <div class="world-kicker">ONLY THE CURIOUS WILL FIND THIS</div><h2>The hidden door</h2>
+    <div class="world-kicker">11 / ONLY THE CURIOUS WILL FIND THIS</div><h2>The hidden door</h2>
     <p>Keep exploring, Hari. Konni surprises take their own sweet time to find us. ✨</p>
     <div class="w3-secret-door-wrap"><button type="button" class="w3-secret-door" id="w3SecretDoor" onclick="w3OpenSecretDoor()" aria-label="Open the hidden door"><span>✧</span></button></div>
     <div class="world-note" id="w3SecretNote" aria-live="polite">A quiet little secret is waiting beyond the stars.</div>
