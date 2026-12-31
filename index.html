@@ -4756,6 +4756,12 @@ nav .nav-links a.love-actions-nav {
 
 <style id="first-horror-floating-navigation">
 /* Keep the navigation bar floating and usable while first-horror page scrolling is locked. */
+/* Filters on #main create a containing block and can make fixed nav scroll with the page.
+   Remove that containing block only during the locked first-horror sequence. */
+body.first-horror-scroll-lock #main{
+  filter:none!important;
+  transform:none!important;
+}
 body.first-horror-scroll-lock nav{
   position:fixed!important;
   top:0!important;
