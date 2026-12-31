@@ -2815,7 +2815,7 @@ function toggleGhostTheme(){
 /* MAGICAL PIN SYSTEM */
 
 let enteredPIN = "";
-const correctPIN = "2908";
+const correctPIN = "0829";
 let pinLocked = false;
 
 const pinScreen = document.getElementById("pinScreen");
@@ -2832,7 +2832,7 @@ function updateHeartDots() {
 const funnyMessages = [
     {emoji:"😭",text:"9.08 CGPA but still can't crack?"},
     {emoji:"💀",text:"Getting an A+ in maths but failing at 4 digits?"},
-    {emoji:"😂",text:"TOPPER HUH? THEN WHAT'S 2908?"},
+    {emoji:"😂",text:"TOPPER HUH? THEN WHAT'S 0829?"},
     {emoji:"🤨",text:"All that studying and you forgot OUR DAY?"},
     {emoji:"😭",text:"Maths topper, PIN flopper."},
     {emoji:"🧠",text:"Brain working at 100%, PIN working at 0%."},
@@ -2840,7 +2840,7 @@ const funnyMessages = [
     {emoji:"🎓",text:"Degree vachindi... PIN matram raledu!"},
     {emoji:"🤡",text:"Madam topper, please use your brain."},
     {emoji:"❤️",text:"Your boyfriend's heart is easier to unlock."},
-    {emoji:"😤",text:"2908! Not your exam hall ticket!"},
+    {emoji:"😤",text:"0829! Not your exam hall ticket!"},
     {emoji:"🥲",text:"OUR DAY AND YOU FORGOT? Seriously?"},
     {emoji:"😂",text:"Topper certificate cancel cheyyala?"},
     {emoji:"💗",text:"Try again, my little genius."},
@@ -2904,7 +2904,14 @@ function checkPIN() {
 
         setTimeout(() => {
             pinScreen.classList.add("hide");
-            document.getElementById("peeScreen").classList.add("active");
+            let peeBreakSeen = false;
+            try { peeBreakSeen = localStorage.getItem("ourLittleWorldPeeSeen_v1") === "yes"; } catch(e) {}
+            if(peeBreakSeen) {
+                document.getElementById("peeScreen").classList.remove("active");
+            } else {
+                try { localStorage.setItem("ourLittleWorldPeeSeen_v1", "yes"); } catch(e) {}
+                document.getElementById("peeScreen").classList.add("active");
+            }
         },1450);
     } else {
         showWrongPopup();
@@ -4128,8 +4135,10 @@ body.ghost-opening #main{filter:brightness(.72)}
 (function(){
  const curtain=document.getElementById('batEntryCurtain');
  const ghostButton=document.getElementById('ghostThemeToggle');
- // Keep the manual Ghost Mode switch hidden during the automatic first experience.
- if(ghostButton) ghostButton.style.display='none';
+ // Show the manual Ghost Mode switch on return visits; hide it during the first automatic experience.
+ let firstHorrorAlreadySeen=false;
+ try { firstHorrorAlreadySeen=localStorage.getItem('ourLittleWorldHorrorSeen_v1')==='yes'; } catch(e) {}
+ if(ghostButton) ghostButton.style.display=firstHorrorAlreadySeen?'':'none';
  let openingPlayed=false;
  let skipRequested=false;
  let automaticReturnTimer=null;
@@ -4185,6 +4194,13 @@ body.ghost-opening #main{filter:brightness(.72)}
   if(typeof previousEnter==='function') previousEnter();
   if(openingPlayed)return;
   openingPlayed=true;
+  let horrorAlreadySeen=false;
+  try { horrorAlreadySeen=localStorage.getItem('ourLittleWorldHorrorSeen_v1')==='yes'; } catch(e) {}
+  if(horrorAlreadySeen) {
+   if(ghostButton) ghostButton.style.display='';
+   return;
+  }
+  try { localStorage.setItem('ourLittleWorldHorrorSeen_v1','yes'); } catch(e) {}
   document.body.classList.add('ghost-opening');
   showRedBatEntry().then(()=>{
    if(skipRequested)return;
