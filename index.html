@@ -4339,6 +4339,11 @@ function showGhostFinale(){
 </style>
 <div id="baitikochiLyricPopups" aria-live="polite" aria-atomic="true" aria-hidden="true">
   <div class="lyric-pop"><span class="lyric-emoji" id="baitikochiLyricEmoji">📻</span><span class="lyric-words" id="baitikochiLyricWords">FM lo</span></div>
+  <div class="lyric-memory-wrap" id="baitikochiLyricMemoryWrap" aria-hidden="true">
+    <img id="baitikochiLyricMemory" alt="A memory from our little world">
+    <span id="baitikochiLyricMemoryCaption">a little piece of us ♡</span>
+  </div>
+  <span class="lyric-love-spark" id="baitikochiLyricLoveSpark" aria-hidden="true"></span>
 </div>
 <script id="baitikochi-lyric-popups-script">
 (function(){
@@ -4346,6 +4351,10 @@ function showGhostFinale(){
   const layer=document.getElementById('baitikochiLyricPopups');
   const emojiNode=document.getElementById('baitikochiLyricEmoji');
   const wordsNode=document.getElementById('baitikochiLyricWords');
+  const memoryWrap=document.getElementById('baitikochiLyricMemoryWrap');
+  const memoryNode=document.getElementById('baitikochiLyricMemory');
+  const memoryCaption=document.getElementById('baitikochiLyricMemoryCaption');
+  const loveSpark=document.getElementById('baitikochiLyricLoveSpark');
   if(!audio||!layer||!emojiNode||!wordsNode)return;
 
   // Cue points follow the published time-coded lyric track for Baitikochi Chuste.
@@ -4395,6 +4404,8 @@ function showGhostFinale(){
   function hide(){
     layer.classList.remove('visible');
     layer.setAttribute('aria-hidden','true');
+    if(memoryWrap)memoryWrap.classList.remove('show');
+    if(loveSpark){loveSpark.classList.remove('spark');loveSpark.textContent='';}
     activeCue=-1;
   }
   function update(){
@@ -4410,7 +4421,36 @@ function showGhostFinale(){
     if(next!==activeCue){
       activeCue=next;
       emojiNode.textContent=cues[next][1];
-      wordsNode.textContent=cues[next][2];
+      // Reveal each short lyric fragment in a tiny word-by-word cascade.
+      wordsNode.replaceChildren();
+      cues[next][2].split(' ').forEach((word,index)=>{
+        const part=document.createElement('span');
+        part.className='lyric-word';
+        part.textContent=word;
+        part.style.setProperty('--word-index',index);
+        wordsNode.appendChild(part);
+      });
+      // A few existing album photos surface on the matching story beats.
+      const memoryBeats={0:[1,'our beginning'],4:[2,'my favourite'],6:[3,'little moments'],10:[4,'my happiness'],16:[5,'my Bangaram'],19:[6,'just us'],22:[7,'my favourite day'],24:[8,'forever vibes'],30:[9,'my Kanna'],34:[10,'to many more']};
+      const memory=memoryBeats[next];
+      if(memory && memoryWrap && memoryNode){
+        memoryNode.onload=()=>memoryWrap.classList.add('show');
+        memoryNode.onerror=()=>memoryWrap.classList.remove('show');
+        memoryCaption.textContent=memory[1]+' ♡';
+        memoryNode.src='memory'+memory[0]+'.jpg';
+        memoryWrap.classList.remove('show');
+      }else if(memoryWrap){memoryWrap.classList.remove('show');}
+      // Tiny kiss/hug accents land on the softer, affectionate moments.
+      if(loveSpark){
+        loveSpark.textContent=next===23?'💋':(next===37?'🫂':'');
+        loveSpark.classList.remove('spark');
+        if(loveSpark.textContent){void loveSpark.offsetWidth;loveSpark.classList.add('spark');}
+      }
+      const bigBeat=[0,4,10,16,23,30,35].includes(next);
+      wordsNode.classList.toggle('lyric-big-beat',bigBeat);
+      layer.classList.remove('lyric-impact');
+      void layer.offsetWidth;
+      layer.classList.add('lyric-impact');
       // Wander through different spots across the left side instead of staying fixed.
       // Keep every lyric within the left-side visual rail, away from the hero copy.
       const spots=[
@@ -4437,7 +4477,23 @@ function showGhostFinale(){
 })();
 </script>
 
-
+<style id="baitikochi-lyric-sync-enhancements">
+#baitikochiLyricPopups .lyric-words{display:flex;justify-content:center;gap:.28em;flex-wrap:wrap;align-items:baseline}
+#baitikochiLyricPopups .lyric-word{display:inline-block;opacity:0;transform:translateY(9px) rotate(-2deg);animation:lyricWordIn .42s cubic-bezier(.2,.75,.25,1) forwards;animation-delay:calc(var(--word-index,0)*.13s);}
+#baitikochiLyricPopups .lyric-big-beat{font-size:clamp(25px,3vw,39px);letter-spacing:.025em;text-shadow:0 0 24px rgba(255,170,205,.9),0 3px 8px rgba(20,0,12,.95)}
+#baitikochiLyricPopups.lyric-impact .lyric-emoji{animation:lyricBeatPop .62s cubic-bezier(.18,.8,.22,1)}
+#baitikochiLyricPopups .lyric-memory-wrap{position:absolute;right:clamp(14px,5vw,76px);top:50%;width:clamp(118px,16vw,225px);padding:7px 7px 10px;background:rgba(255,244,248,.94);border:1px solid rgba(255,220,232,.9);box-shadow:0 14px 45px rgba(0,0,0,.34),0 0 30px rgba(255,160,195,.2);opacity:0;transform:translate3d(18px,-44%,0) rotate(5deg) scale(.88);transition:opacity .55s ease,transform .7s cubic-bezier(.2,.8,.2,1);}
+#baitikochiLyricPopups .lyric-memory-wrap.show{opacity:1;transform:translate3d(0,-50%,0) rotate(-2deg) scale(1)}
+#baitikochiLyricPopups .lyric-memory-wrap img{display:block;width:100%;height:clamp(112px,15vw,205px);object-fit:cover;background:#eadce2}
+#baitikochiLyricPopups .lyric-memory-wrap span{display:block;padding-top:7px;color:#6b4052;text-align:center;font:italic 600 13px 'Cormorant Garamond',Georgia,serif;letter-spacing:.04em}
+#baitikochiLyricPopups .lyric-love-spark{position:absolute;left:50%;top:50%;font:clamp(46px,7vw,88px) 'Apple Color Emoji','Segoe UI Emoji',sans-serif;opacity:0;pointer-events:none;filter:drop-shadow(0 5px 18px rgba(255,120,170,.55))}
+#baitikochiLyricPopups .lyric-love-spark.spark{animation:lyricLoveSpark 1.65s cubic-bezier(.16,.75,.25,1) both}
+@keyframes lyricWordIn{to{opacity:1;transform:translateY(0) rotate(0)}}
+@keyframes lyricBeatPop{0%{transform:scale(.72) rotate(-12deg)}55%{transform:scale(1.2) rotate(5deg)}100%{transform:scale(1) rotate(0)}}
+@keyframes lyricLoveSpark{0%{opacity:0;transform:translate(-50%,-40%) scale(.35) rotate(-18deg)}24%{opacity:1;transform:translate(-50%,-58%) scale(1.12) rotate(8deg)}72%{opacity:1;transform:translate(-50%,-70%) scale(1) rotate(-4deg)}100%{opacity:0;transform:translate(-50%,-95%) scale(.8) rotate(12deg)}}
+@media(max-width:700px){#baitikochiLyricPopups .lyric-memory-wrap{right:8px;top:78%;width:clamp(92px,27vw,135px);padding:5px 5px 7px}#baitikochiLyricPopups .lyric-memory-wrap img{height:clamp(90px,25vw,130px)}#baitikochiLyricPopups .lyric-memory-wrap span{font-size:10px}#baitikochiLyricPopups .lyric-big-beat{font-size:clamp(19px,5vw,25px)}}
+@media(prefers-reduced-motion:reduce){#baitikochiLyricPopups .lyric-word,#baitikochiLyricPopups .lyric-love-spark{animation:none;opacity:1}#baitikochiLyricPopups .lyric-memory-wrap{transition:none}}
+</style>
 
 <style id="love-actions-nav-romance">
 /* A gentle romantic highlight for the Kiss · Hug · Promise navigation link. */
