@@ -2185,12 +2185,12 @@ body.ghost-screen-hit::after{opacity:1!important;filter:brightness(.38) contrast
         <a href="#memories">MEMORIES</a>
         <a href="#places">PLACES</a>
         <a href="#bucket">BUCKET LIST</a>
-        <a href="#letter">LETTER</a>
         <a class="moojik-nav" href="#" onclick="openMoojik(); return false;" aria-label="Open Moojik music space">MOOJIK</a>
         <a href="#" onclick="openMovieNight(); return false;">MOVIE NIGHT ♡</a>
         <a class="love-actions-nav" href="#" onclick="openLoveActions(); return false;">KISS · HUG · PROMISE</a>
         <a class="heart-journal-nav suggestion-nav" href="#" onclick="openHeartJournal('suggestions'); return false;">✧ SUGGESTION BOX</a>
         <a class="heart-journal-nav disagreements-nav" href="#" onclick="openHeartJournal('disagreements'); return false;">♡ OUR DISAGREEMENTS</a>
+        <a href="#letter">LETTER</a>
     </div>
 </nav>
 
@@ -4189,7 +4189,7 @@ body.ghost-opening #main{filter:brightness(.72)}
   // Stop the first automatic horror sequence without touching saved progress.
   skipRequested=true;
   if(automaticReturnTimer!==null){clearTimeout(automaticReturnTimer);automaticReturnTimer=null;}
-  document.body.classList.remove('ghost-opening','ghost-freeze','ghost-glitching','horror-theme');
+  document.body.classList.remove('ghost-opening','ghost-freeze','ghost-glitching','horror-theme','first-horror-active','first-horror-scroll-lock');
   const curtain=document.getElementById('batEntryCurtain');
   if(curtain){curtain.classList.remove('active');curtain.setAttribute('aria-hidden','true');curtain.querySelectorAll('.flying-bat').forEach(x=>x.remove());}
   const finale=document.getElementById('ghostFinale');
@@ -4244,7 +4244,7 @@ body.ghost-opening #main{filter:brightness(.72)}
    return;
   }
   try { localStorage.setItem('ourLittleWorldHorrorSeen_v1','yes'); } catch(e) {}
-  document.body.classList.add('ghost-opening');
+  document.body.classList.add('ghost-opening','first-horror-active','first-horror-scroll-lock');
   showRedBatEntry().then(()=>{
    if(skipRequested)return;
    document.body.classList.remove('ghost-opening');
@@ -4254,6 +4254,7 @@ body.ghost-opening #main{filter:brightness(.72)}
     if(document.body.classList.contains('horror-theme')) {
      await showGhostFinale();
      if(document.body.classList.contains('horror-theme')) window.toggleGhostTheme();
+     document.body.classList.remove('first-horror-active','first-horror-scroll-lock');
      // Automatically resume romantic music after the horror finale.
      setTimeout(()=>{
       if(document.body.classList.contains('horror-theme')) return;
@@ -4671,43 +4672,99 @@ nav .nav-links a.love-actions-nav {
  const countNode=document.getElementById('ghostDoorCount');
  const message=document.getElementById('ghostDoorMessage');
  let appearanceTimer=null,countdownTimer=null,hideTimer=null,doorShownThisSession=false;
- function clearDoorTimers(){clearTimeout(appearanceTimer);clearInterval(countdownTimer);clearTimeout(hideTimer);appearanceTimer=countdownTimer=hideTimer=null;}
+ const autoMessages=[
+  'Some memories were never meant to be opened.',
+  'Something remembers you.',
+  'DO NOT LOOK BEHIND YOU.',
+  'A MEMORY IS TRYING TO GET OUT.',
+  'SIGNAL DESTABILISING...'
+ ];
+ function clearDoorTimers(){
+  clearTimeout(appearanceTimer);clearInterval(countdownTimer);clearTimeout(hideTimer);
+  appearanceTimer=countdownTimer=hideTimer=null;
+ }
+ function runDoorCountdown(){
+  if(!overlay)return;
+  overlay.classList.add('active');overlay.setAttribute('aria-hidden','false');
+  let n=13;if(countNode)countNode.textContent=n;
+  if(message)message.textContent=autoMessages[0];
+  clearInterval(countdownTimer);
+  countdownTimer=setInterval(()=>{
+   n--;
+   if(countNode)countNode.textContent=n;
+   if(message && n===10)message.textContent=autoMessages[1];
+   if(message && n===7)message.textContent=autoMessages[2];
+   if(message && n===4)message.textContent=autoMessages[3];
+   if(message && n===2)message.textContent=autoMessages[4];
+   if(n<=0){
+    clearInterval(countdownTimer);countdownTimer=null;
+    if(message)message.textContent='SIGNAL SEALED. SOME DOORS ARE BETTER LEFT UNOPENED.';
+    if(countNode)countNode.textContent='—';
+    hideTimer=setTimeout(()=>window.closeGhostForbiddenDoor(),2600);
+   }
+  },1000);
+ }
  function scheduleDoor(){
   clearTimeout(appearanceTimer);
   if(!document.body.classList.contains('horror-theme')||doorShownThisSession)return;
+  if(document.body.classList.contains('first-horror-active')){
+   appearanceTimer=setTimeout(()=>{
+    if(!document.body.classList.contains('horror-theme') ||
+       !document.body.classList.contains('first-horror-active'))return;
+    doorShownThisSession=true;
+    if(door)door.classList.remove('visible');
+    runDoorCountdown();
+   },20000+Math.random()*20000);
+   return;
+  }
   appearanceTimer=setTimeout(()=>{
    if(!document.body.classList.contains('horror-theme'))return;
-   doorShownThisSession=true;if(door)door.classList.add('visible');
+   if(door)door.classList.add('visible');
   },22000+Math.random()*9000);
  }
  window.closeGhostForbiddenDoor=function(){
-  clearInterval(countdownTimer);
+  clearInterval(countdownTimer);countdownTimer=null;
+  clearTimeout(hideTimer);hideTimer=null;
   if(overlay){overlay.classList.remove('active');overlay.setAttribute('aria-hidden','true');}
   if(door)door.classList.remove('visible');
  };
  if(door)door.addEventListener('click',()=>{
   if(!document.body.classList.contains('horror-theme'))return;
   door.classList.remove('visible');
-  if(message)message.textContent='A memory is trying to get out. Do not let it.';
-  if(overlay){overlay.classList.add('active');overlay.setAttribute('aria-hidden','false');}
-  let n=13;if(countNode)countNode.textContent=n;
-  clearInterval(countdownTimer);
-  countdownTimer=setInterval(()=>{
-   n--;if(countNode)countNode.textContent=n;
-   if(n<=0){clearInterval(countdownTimer);if(message)message.textContent='SIGNAL SEALED. SOME DOORS ARE BETTER LEFT UNOPENED.';if(countNode)countNode.textContent='—';hideTimer=setTimeout(()=>window.closeGhostForbiddenDoor(),2600);}
-  },1000);
+  runDoorCountdown();
  });
+ let lastHorrorActive=document.body.classList.contains('horror-theme');
  const observer=new MutationObserver(()=>{
   const active=document.body.classList.contains('horror-theme');
+  if(active===lastHorrorActive)return;
+  lastHorrorActive=active;
   if(active)scheduleDoor();
-  else{clearDoorTimers();if(door)door.classList.remove('visible');if(overlay){overlay.classList.remove('active');overlay.setAttribute('aria-hidden','true');}}
+  else{
+   clearDoorTimers();doorShownThisSession=false;
+   if(door)door.classList.remove('visible');
+   if(overlay){overlay.classList.remove('active');overlay.setAttribute('aria-hidden','true');}
+  }
  });
  observer.observe(document.body,{attributes:true,attributeFilter:['class']});
- // The first horror opening can already be active before this observer is attached.
- // Check the current theme once so the Forbidden Door is scheduled on that first visit too.
- if(document.body.classList.contains('horror-theme')) scheduleDoor();
+ if(lastHorrorActive)scheduleDoor();
 })();
 </script>
 
+
+<script id="first-horror-scroll-lock-script">
+(function(){
+ const blockedKeys=new Set(['ArrowUp','ArrowDown','PageUp','PageDown','Home','End',' ','Spacebar']);
+ function lockActive(){return document.body.classList.contains('first-horror-scroll-lock');}
+ function allowWithinControl(target){
+  return !!(target && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName)));
+ }
+ window.addEventListener('wheel',function(e){if(lockActive())e.preventDefault();},{passive:false,capture:true});
+ window.addEventListener('touchmove',function(e){if(lockActive())e.preventDefault();},{passive:false,capture:true});
+ window.addEventListener('keydown',function(e){
+  if(!lockActive() || allowWithinControl(e.target))return;
+  if(blockedKeys.has(e.key))e.preventDefault();
+ },{capture:true});
+})();
+</script>
 </body>
 </html>
