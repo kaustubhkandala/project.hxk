@@ -5836,6 +5836,14 @@ html{scroll-behavior:smooth;}
  const achievementDefs=[['first','✦','First Contact'],['stars','🌟','Star Collector'],['explorer','🚀','Galaxy Explorer'],['secret','🔐','Secret Keeper'],['forever','♡','Beyond Forever']];
  const renderProgress=()=>{if(statusLine)statusLine.textContent=progress.rooms.length+' / '+rooms.length+' ROOMS EXPLORED  ·  '+progress.stars.length+' / 5 STARS FOUND';if(achievementList)achievementList.innerHTML=achievementDefs.map(([id,icon,label])=>'<span class="w3-achievement '+(progress.achievements.includes(id)?'earned':'')+'">'+icon+' '+label+'</span>').join('');};
  let active=null,returnFocus=null;
+ let portal=null,backdrop=null,originParent=null,originNext=null,oldInlineStyle='';
+ const ensurePortal=()=>{
+  if(portal)return;
+  portal=document.createElement('div');portal.className='w3-popup-portal';portal.setAttribute('aria-live','off');
+  backdrop=document.createElement('div');backdrop.className='w3-popup-backdrop';backdrop.setAttribute('aria-hidden','true');
+  portal.appendChild(backdrop);document.body.appendChild(portal);
+  backdrop.addEventListener('click',()=>close());
+ };
  const close=()=>{
   if(!active)return;
   const old=active;
@@ -5843,9 +5851,11 @@ html{scroll-behavior:smooth;}
   const closeButton=old.querySelector(':scope > .w3-popup-close');
   if(closeButton)closeButton.remove();
   old.removeAttribute('role');old.removeAttribute('aria-modal');old.removeAttribute('aria-labelledby');
-  old.style.removeProperty('display');old.style.removeProperty('position');old.style.removeProperty('z-index');
-  active=null;world.classList.remove('w3-popup-active');
-  document.body.style.overflow='';
+  old.style.cssText=oldInlineStyle;
+  if(originParent){if(originNext&&originNext.parentNode===originParent)originParent.insertBefore(old,originNext);else originParent.appendChild(old);}
+  active=null;originParent=null;originNext=null;oldInlineStyle='';
+  if(portal){portal.remove();portal=null;backdrop=null;}
+  world.classList.remove('w3-popup-active');document.body.style.overflow='';
   const focus=returnFocus;returnFocus=null;
   if(focus&&focus.isConnected)focus.focus();
  };
@@ -5854,6 +5864,8 @@ html{scroll-behavior:smooth;}
   if(!section || !world.contains(section))return false;
   if(active===section){close();return true;}
   close();active=section;returnFocus=trigger||null;
+  originParent=section.parentNode;originNext=section.nextSibling;oldInlineStyle=section.getAttribute('style')||'';
+  ensurePortal();
   const button=document.createElement('button');
   button.type='button';button.className='w3-popup-close';button.textContent='✕  BACK TO GALAXY';
   button.setAttribute('aria-label','Close popup and return to the World 03 galaxy');
@@ -5861,6 +5873,7 @@ html{scroll-behavior:smooth;}
   section.prepend(button);
   section.classList.add('w3-popup-open');
   section.setAttribute('role','dialog');section.setAttribute('aria-modal','true');
+  portal.appendChild(section);
   const heading=section.querySelector('h1,h2,h3');
   if(heading){if(!heading.id)heading.id='w3-dialog-'+id;section.setAttribute('aria-labelledby',heading.id);}
   world.classList.add('w3-popup-active');document.body.style.overflow='hidden';
@@ -5896,11 +5909,7 @@ html{scroll-behavior:smooth;}
  const surprises=['A tiny moon says: even on quiet days, you are loved, Kanna. ♡','A little star saved this message: Bangaram, you make ordinary things feel magical. ✦','A tiny planet whispers: our next adventure is still waiting for us. Chalo, one day at a time. 🚀'];
  satellites.addEventListener('click',event=>{const button=event.target.closest('button[data-surprise]');if(!button)return;let toast=world.querySelector('.w3-galaxy-toast');if(!toast){toast=document.createElement('div');toast.className='w3-galaxy-toast';toast.setAttribute('role','status');world.appendChild(toast);}toast.textContent=surprises[Number(button.dataset.surprise)]||surprises[0];toast.classList.add('show');});
  world.querySelectorAll('.universe-star').forEach((star,index)=>{if(progress.stars.includes(index))star.classList.add('star-found');star.addEventListener('click',()=>{if(!progress.stars.includes(index))progress.stars.push(index);if(progress.stars.length>=5&&!progress.achievements.includes('stars'))progress.achievements.push('stars');saveProgress();renderProgress();});});
- // Backdrop clicks close only when the click lands outside the active room.
- world.addEventListener('click',event=>{
-  if(!active)return;
-  if(!active.contains(event.target))close();
- });
+ // The body-level backdrop handles outside clicks; clicks inside the portaled dialog do not close it.
  document.addEventListener('keydown',event=>{
   if(event.key==='Escape'&&active){event.preventDefault();close();}
  });
@@ -5950,6 +5959,52 @@ html{scroll-behavior:smooth;}
 #thirdWorld.w3-popup-active .world-hero{visibility:hidden!important;pointer-events:none!important;}
 @media(max-width:600px){#thirdWorld .world-section.w3-popup-open,#thirdWorld #w3-final.w3-popup-open{max-height:88vh!important;max-height:88dvh!important;padding:20px 17px!important;border-radius:18px!important;}#thirdWorld .w3-popup-close{font-size:10px!important;}}
 </style>
+
+
+<style id="world03-portal-final-fix">
+/* Body-level portal escapes every ancestor stacking context and overflow clip. */
+.w3-popup-portal{position:fixed!important;inset:0!important;z-index:2147483000!important;isolation:isolate!important;display:grid!important;place-items:center!important;padding:clamp(12px,3vw,28px)!important;pointer-events:none!important;overflow:hidden!important}
+.w3-popup-backdrop{position:absolute!important;inset:0!important;z-index:0!important;background:rgba(4,3,17,.78)!important;pointer-events:auto!important}
+.w3-popup-portal>.world-section,.w3-popup-portal>#w3-final{
+ position:relative!important;z-index:1!important;display:block!important;pointer-events:auto!important;
+ width:min(920px,calc(100vw - 28px))!important;max-width:920px!important;
+ max-height:calc(100dvh - 32px)!important;overflow:auto!important;overscroll-behavior:contain!important;
+ margin:0!important;padding:clamp(20px,3vw,34px)!important;
+ transform:none!important;opacity:1!important;visibility:visible!important;
+ border:1px solid rgba(208,190,255,.48)!important;border-radius:22px!important;
+ color:#f8f1ff!important;background:linear-gradient(145deg,#17102f,#100d29 65%,#211437)!important;
+ box-shadow:0 24px 90px rgba(0,0,0,.72),0 0 42px rgba(166,121,232,.15)!important;
+ animation:w3PortalIn .22s ease-out both!important;filter:none!important;backdrop-filter:none!important;
+}
+.w3-popup-portal .w3-popup-close{position:sticky!important;top:0!important;float:right!important;z-index:2!important;display:block!important;margin:0 0 16px 14px!important;padding:10px 14px!important;border:1px solid rgba(215,196,255,.5)!important;border-radius:999px!important;background:#292044!important;color:#fff!important;font:11px Georgia,serif!important;cursor:pointer!important}
+.w3-popup-portal h1,.w3-popup-portal h2,.w3-popup-portal h3{clear:both!important;line-height:1.28!important;overflow-wrap:anywhere!important}
+@keyframes w3PortalIn{from{opacity:0;transform:translateY(9px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+#thirdWorld.show{padding-top:max(22px,env(safe-area-inset-top))!important}
+#thirdWorld .world-hero{padding-top:clamp(34px,7vh,76px)!important;overflow:visible!important}
+#thirdWorld .world-hero h1{line-height:1.18!important;padding:.08em 0 .16em!important;overflow:visible!important}
+#thirdWorld.show,#thirdWorld.show *{cursor:none!important}
+#thirdWorld.show ~ #cursor{display:block!important;z-index:2147482999!important;width:22px!important;height:22px!important;margin:0!important;color:#f1d7ff!important;font-size:17px!important;line-height:22px!important;text-align:center!important;text-shadow:0 0 8px #e6c4ff,0 0 18px #a96de5!important;pointer-events:none!important}
+#thirdWorld .w3-home-launcher button{transition:transform .2s ease,border-color .2s ease,background .2s ease!important}
+#thirdWorld .w3-home-launcher button:hover{transform:translateY(-2px)!important;border-color:rgba(225,194,255,.58)!important}
+#thirdWorld .w3-discovery-satellites button{animation:w3SatelliteFloat 5s ease-in-out infinite!important}
+#thirdWorld .w3-discovery-satellites button:nth-child(2){animation-delay:-1.7s!important}
+#thirdWorld .w3-discovery-satellites button:nth-child(3){animation-delay:-3.1s!important}
+@keyframes w3SatelliteFloat{0%,100%{translate:0 0}50%{translate:0 -5px}}
+@media(max-width:600px){.w3-popup-portal>.world-section,.w3-popup-portal>#w3-final{max-height:calc(100dvh - 24px)!important;padding:20px 17px!important;border-radius:18px!important}}
+@media(prefers-reduced-motion:reduce){.w3-popup-portal>.world-section,.w3-popup-portal>#w3-final,#thirdWorld .w3-home-launcher button,#thirdWorld .w3-discovery-satellites button{animation:none!important;transition:none!important}}
+</style>
+<script id="world03-portal-cursor">
+(function(){
+ const world=document.getElementById('thirdWorld'),cursor=document.getElementById('cursor');
+ if(!world||!cursor||cursor.dataset.w3Bound)return;cursor.dataset.w3Bound='1';
+ document.addEventListener('mousemove',e=>{
+  if(!world.classList.contains('show'))return;
+  cursor.style.left=e.clientX+'px';cursor.style.top=e.clientY+'px';
+ });
+ document.addEventListener('mouseleave',()=>{if(world.classList.contains('show'))cursor.style.opacity='0';});
+ document.addEventListener('mouseenter',()=>{if(world.classList.contains('show'))cursor.style.opacity='1';});
+})();
+</script>
 
 </body>
 </html>
