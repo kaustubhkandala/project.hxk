@@ -2402,18 +2402,15 @@ body.ghost-screen-hit::after{opacity:1!important;filter:brightness(.38) contrast
  <div class="world-top"><span class="world-kicker">A PLACE THAT ONLY LOVE COULD UNLOCK</span><button class="world-close" onclick="closeThirdWorld()">← BACK TO OUR WORLD</button></div>
  <div class="world-wrap">
 
-  <nav class="w3-nav" aria-label="Explore Beyond Forever">
-   <a href="#w3-home">✧ HOME</a><a href="#w3-truths">REASONS</a><a href="#w3-letters">LETTERS</a><a href="#w3-heart">HEART</a><a href="#w3-planet">PLANET</a><a href="#w3-universe">STAR MAP</a><a href="#w3-timeline">OUR STORY</a><a href="#w3-capsule">LITTLE NOTES</a><a href="#w3-wish">WISHES</a><a href="#w3-promise">PROMISE</a><a href="#w3-secret">SECRET DOOR</a>
-  </nav>
-  <header class="world-hero" id="w3-home"><div class="world-kicker">WORLD 03 · BEYOND FOREVER</div><h1>Beyond Forever</h1><p>You sent a hundred kisses and a hundred hugs to find this place, kanna bangaram. This little world is ours — konchem silly, konchem dreamy, and full of you. ❤️</p></header>
+  <header class="world-hero" id="w3-home"><div class="world-kicker">WORLD 03 · BEYOND FOREVER</div><h1>Beyond Forever</h1><p>You sent a hundred kisses and a hundred hugs to find this place, kanna. This little world is ours — konchem silly, konchem dreamy, and full of you. ❤️</p></header>
   <section class="world-section" id="w3-truths"><div class="world-kicker">02 / A HUNDRED LITTLE TRUTHS</div><h2>100 reasons I love you</h2><p>One reason at a time, Hari. Open another whenever you need a reminder that you are loved, ra. ♡</p><div class="world-reason" id="worldReason">You make ordinary days feel special, ra. Even the smallest moments become memories with you.</div><div class="world-counter" id="worldReasonCount">REASON 01 / 100</div><button class="world-button" onclick="nextWorldReason()">OPEN ANOTHER REASON ♡</button></section>
   <section class="world-section" id="w3-letters"><div class="world-kicker">03 / READ WHEN YOU NEED ME</div><h2>Midnight letters</h2><p>Little letters for the moments when I can’t be right beside you. Read one whenever you miss me, kanna.</p><div class="world-grid">
    <div class="world-tile" onclick="openWorldLetter(0)"><strong>When you miss me</strong><span>For the days that feel a little too long.</span></div>
    <div class="world-tile" onclick="openWorldLetter(1)"><strong>When you're upset</strong><span>Even on the difficult days, it's still us.</span></div>
-   <div class="world-tile" onclick="openWorldLetter(2)"><strong>When you can't sleep</strong><span>A little piece of me to keep you company, kanna bangaram.</span></div>
+   <div class="world-tile" onclick="openWorldLetter(2)"><strong>When you can't sleep</strong><span>A little piece of me to keep you company, kanna.</span></div>
    <div class="world-tile" onclick="openWorldLetter(3)"><strong>When you need a hug</strong><span>Imagine the tightest one, delivered instantly. Big hug, Hari. 🫂</span></div>
   </div><div class="world-note" id="worldLetterNote"></div></section>
-  <section class="world-section" id="w3-heart" style="text-align:center"><div class="world-kicker">04 / STILL BEATING FOR YOU</div><h2>The heartbeat room</h2><div class="world-heart">♥</div><p style="margin:15px auto;max-width:520px">A tiny reminder, kanna bangaram: somewhere in this noisy world, there’s a heart that is always rooting for you. Nenu ikkade unna. ❤️</p><button class="world-button" onclick="heartbeatMessage()">TOUCH MY HEART ♡</button><div class="world-note" id="heartbeatNote">If I could choose one place to be, it would always be wherever you are, kanna. Akkade my favourite place. ❤️</div></section>
+  <section class="world-section" id="w3-heart" style="text-align:center"><div class="world-kicker">04 / STILL BEATING FOR YOU</div><h2>The heartbeat room</h2><div class="world-heart">♥</div><p style="margin:15px auto;max-width:520px">A tiny reminder, kanna: somewhere in this noisy world, there’s a heart that is always rooting for you. Nenu ikkade unna. ❤️</p><button class="world-button" onclick="heartbeatMessage()">TOUCH MY HEART ♡</button><div class="world-note" id="heartbeatNote">If I could choose one place to be, it would always be wherever you are, kanna. Akkade my favourite place. ❤️</div></section>
    <section class="world-section w3-planet-section" id="w3-planet">
     <div class="world-kicker">05 / A PLACE OF OUR OWN</div><h2>Our little planet</h2>
     <p>Somewhere in all this endless space, there’s a little world that feels like us, Hari. Our own chinna universe. ♡</p>
@@ -2509,7 +2506,7 @@ body.ghost-screen-hit::after{opacity:1!important;filter:brightness(.38) contrast
    <section class="world-section promise-section" id="w3-promise">
     <div class="world-kicker">10 / A PROMISE BEYOND EVERY WORLD</div>
     <h2>One last promise</h2>
-    <p>Press the little seal when you’re ready, kanna bangaram. This promise is ours to keep.</p>
+    <p>Press the little seal when you’re ready, kanna. This promise is ours to keep.</p>
     <button class="world-button" id="worldPromiseButton" onclick="revealWorldPromise()">SEAL OUR PROMISE ♡</button>
     <div class="world-note world-promise-reveal" id="worldPromiseReveal" aria-live="polite">No matter how many worlds there are, I'll keep finding my way back to you. Just us. Always. ❤️</div>
    </section>
@@ -2519,7 +2516,7 @@ body.ghost-screen-hit::after{opacity:1!important;filter:brightness(.38) contrast
     <div class="w3-secret-door-wrap"><button type="button" class="w3-secret-door" id="w3SecretDoor" onclick="w3OpenSecretDoor()" aria-label="Open the hidden door"><span>✧</span></button></div>
     <div class="world-note" id="w3SecretNote" aria-live="polite">A quiet little secret is waiting beyond the stars.</div>
    </section>
-  <footer class="world-final" id="w3-final"><div class="world-kicker">THE LAST LITTLE SECRET</div><h2>Even if there were a thousand worlds,<br>I’d still find you in every one, kanna bangaram.</h2><p>In this world, the next one, and every little world after.<br>Just us, ra. Always. ♡</p><button class="world-button" id="w3FinalButton" onclick="w3RevealFinal()">REVEAL OUR LAST LITTLE SECRET ✦</button><div class="w3-final-heart" id="w3FinalHeart" aria-live="polite">♡</div><button class="world-button" onclick="closeThirdWorld()">TAKE ME HOME ♡</button></footer>
+  <footer class="world-final" id="w3-final"><div class="world-kicker">THE LAST LITTLE SECRET</div><h2>Even if there were a thousand worlds,<br>I’d still find you in every one, kanna.</h2><p>In this world, the next one, and every little world after.<br>Just us, ra. Always. ♡</p><button class="world-button" id="w3FinalButton" onclick="w3RevealFinal()">REVEAL OUR LAST LITTLE SECRET ✦</button><div class="w3-final-heart" id="w3FinalHeart" aria-live="polite">♡</div><button class="world-button" onclick="closeThirdWorld()">TAKE ME HOME ♡</button></footer>
  </div>
 </section>
 
@@ -5782,13 +5779,40 @@ html{scroll-behavior:smooth;}
 @media(max-width:420px){#thirdWorld .w3-home-launcher{grid-template-columns:repeat(2,minmax(0,1fr))}#thirdWorld .w3-home-launcher button:last-child:nth-child(odd){grid-column:1/-1}}
 @media(prefers-reduced-motion:reduce){#thirdWorld .world-section.w3-popup-open,#thirdWorld #w3-final.w3-popup-open{animation:none!important}}
 </style>
+
+<style id="w3-galaxy-refinements">
+/* Cleaner command-centre: one navigation system, more room for the title and launcher. */
+#thirdWorld .w3-nav{display:none!important}
+#thirdWorld .world-wrap{height:calc(100dvh - 76px)!important;max-height:calc(100dvh - 76px)!important;gap:clamp(8px,1.4vh,16px)!important}
+#thirdWorld .world-top{flex:0 0 32px!important}
+#thirdWorld .world-hero{overflow:visible!important;padding:clamp(12px,2.2vh,24px) clamp(12px,3vw,38px)!important;justify-content:center!important}
+#thirdWorld .world-hero h1{display:block!important;width:100%!important;max-width:100%!important;white-space:normal!important;overflow:visible!important;clip-path:none!important;line-height:1.16!important;font-size:clamp(42px,7.2vw,82px)!important;padding:.08em .12em .16em!important;text-wrap:balance!important}
+#thirdWorld .world-hero .world-kicker{margin-bottom:5px!important}
+#thirdWorld .world-hero p{margin:0 auto clamp(10px,1.6vh,18px)!important}
+#thirdWorld .w3-home-launcher{margin-top:clamp(8px,1.2vh,14px)!important;gap:clamp(7px,1vw,11px)!important}
+#thirdWorld .w3-home-launcher button{min-height:clamp(57px,8.2vh,76px)!important}
+/* A little more living space: layered nebulae, distant stars and soft orbit glows. */
+#thirdWorld{background-color:#050b20!important;background-image:radial-gradient(ellipse at 16% 18%,rgba(75,106,205,.22),transparent 32%),radial-gradient(ellipse at 84% 78%,rgba(125,75,190,.2),transparent 34%),radial-gradient(ellipse at 52% 48%,rgba(25,55,112,.18),transparent 58%),linear-gradient(145deg,#050817,#0a1230 52%,#08091d)!important}
+#thirdWorld:after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.2;background-image:radial-gradient(#fff 1px,transparent 1.5px),radial-gradient(rgba(176,190,255,.9) 1px,transparent 1.6px);background-size:137px 131px,211px 197px;background-position:20px 30px,90px 75px;animation:w3DeepDrift 120s linear infinite}
+#thirdWorld .world-top,#thirdWorld .world-wrap{z-index:1}
+@keyframes w3DeepDrift{to{background-position:170px 220px,-130px 260px}}
+/* Give each room a slightly different nebula tint while keeping the shared galaxy language. */
+#thirdWorld #w3-truths.w3-popup-open{background:radial-gradient(ellipse at 15% 0%,rgba(221,170,255,.2),transparent 45%),linear-gradient(145deg,rgba(20,17,58,.99),rgba(4,10,30,.99))!important}
+#thirdWorld #w3-letters.w3-popup-open{background:radial-gradient(ellipse at 90% 0%,rgba(104,164,255,.2),transparent 45%),linear-gradient(145deg,rgba(9,27,59,.99),rgba(4,10,30,.99))!important}
+#thirdWorld #w3-heart.w3-popup-open{background:radial-gradient(ellipse at 50% 25%,rgba(255,130,190,.18),transparent 48%),linear-gradient(145deg,rgba(29,16,57,.99),rgba(4,10,30,.99))!important}
+#thirdWorld #w3-planet.w3-popup-open,#thirdWorld #w3-universe.w3-popup-open{background:radial-gradient(ellipse at 50% 0%,rgba(102,139,255,.22),transparent 48%),linear-gradient(145deg,rgba(9,24,58,.99),rgba(4,10,30,.99))!important}
+#thirdWorld #w3-wish.w3-popup-open,#thirdWorld #w3-final.w3-popup-open{background:radial-gradient(ellipse at 85% 10%,rgba(178,125,255,.22),transparent 48%),linear-gradient(145deg,rgba(24,16,61,.99),rgba(4,10,30,.99))!important}
+@media(max-width:760px){#thirdWorld .world-wrap{height:calc(100dvh - 64px)!important;max-height:calc(100dvh - 64px)!important}#thirdWorld .world-hero{padding:8px 5px!important}#thirdWorld .world-hero h1{font-size:clamp(38px,10vw,62px)!important}#thirdWorld .w3-home-launcher button{min-height:62px!important}}
+@media(max-height:700px){#thirdWorld .world-hero{padding-top:4px!important;padding-bottom:4px!important}#thirdWorld .w3-home-launcher button{min-height:54px!important;padding:7px 6px!important}#thirdWorld .w3-home-launcher button span{font-size:19px!important;margin-bottom:3px!important}}
+@media(prefers-reduced-motion:reduce){#thirdWorld:after{animation:none!important}}
+</style>
 <script id="w3-popup-sections-script">
 (()=>{
  const world=document.getElementById('thirdWorld');
  if(!world||world.dataset.popupRoomsReady==='2')return;
  world.dataset.popupRoomsReady='2';
  const wrap=world.querySelector('.world-wrap'),nav=world.querySelector('.w3-nav'),hero=world.querySelector('#w3-home');
- if(!wrap||!nav||!hero)return;
+ if(!wrap||!hero)return;
  let active=null,previousFocus=null;
  const entries=[
   ['w3-truths','✧','REASONS'],['w3-letters','✉','LETTERS'],['w3-heart','♥','HEARTBEAT'],['w3-planet','🪐','OUR PLANET'],['w3-universe','✦','STAR MAP'],['w3-timeline','⌁','OUR STORY'],['w3-capsule','☾','LITTLE NOTES'],['w3-wish','☄','WISHES'],['w3-promise','♡','PROMISE'],['w3-secret','✧','SECRET DOOR'],['w3-final','∞','LAST SECRET']
@@ -5816,12 +5840,12 @@ html{scroll-behavior:smooth;}
  entries.forEach(([id,glyph,label])=>{
   const room=getRoom(id);if(!room)return;
   const button=document.createElement('button');button.type='button';button.innerHTML='<span aria-hidden="true">'+glyph+'</span>'+label;button.addEventListener('click',()=>open(id,button));launcher.appendChild(button);
-  const link=nav.querySelector('a[href="#'+id+'"]');if(link){link.setAttribute('aria-haspopup','dialog');link.addEventListener('click',event=>{event.preventDefault();open(id,link)})}
+  const link=nav?.querySelector('a[href="#'+id+'"]');if(link){link.setAttribute('aria-haspopup','dialog');link.addEventListener('click',event=>{event.preventDefault();open(id,link)})}
  });
- nav.querySelectorAll('a[href="#w3-home"]').forEach(link=>link.addEventListener('click',event=>{event.preventDefault();close();hero.scrollIntoView({block:'center'})}));
+ nav?.querySelectorAll('a[href="#w3-home"]').forEach(link=>link.addEventListener('click',event=>{event.preventDefault();close();hero.scrollIntoView({block:'center'})}));
  document.addEventListener('keydown',event=>{if(event.key==='Escape'&&active){event.preventDefault();close()}});
  // Clicking the dimmed galaxy backdrop returns to the home screen.
- world.addEventListener('click',event=>{if(active&&event.target===world)close()});
+ world.addEventListener('click',event=>{if(active&&!active.contains(event.target))close()});
 })();
 </script>
 </body>
