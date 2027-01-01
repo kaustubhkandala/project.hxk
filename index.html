@@ -5756,55 +5756,73 @@ html{scroll-behavior:smooth;}
 </script>
 
 <style id="w3-popup-sections-style">
-/* World 03: keep the galaxy home compact; open the deeper rooms as elegant overlays. */
-#thirdWorld .w3-nav a[href^="#w3-"]:not([href="#w3-home"]){cursor:pointer}
-#thirdWorld .world-section.w3-popup-open{
- position:fixed!important;z-index:10020!important;left:50%!important;top:50%!important;
- width:min(900px,calc(100vw - 34px))!important;max-height:min(84vh,850px)!important;
- overflow-y:auto!important;overscroll-behavior:contain!important;
- margin:0!important;padding:clamp(24px,4vw,48px)!important;
- transform:translate(-50%,-50%)!important;border:1px solid rgba(222,190,255,.42)!important;
- border-radius:26px!important;background:linear-gradient(145deg,rgba(42,25,66,.98),rgba(20,13,39,.985))!important;
- box-shadow:0 0 0 100vmax rgba(7,4,17,.78),0 25px 100px rgba(0,0,0,.55),0 0 42px rgba(190,143,255,.22)!important;
- animation:w3PopupIn .32s cubic-bezier(.2,.8,.2,1) both;
-}
-#thirdWorld .world-section.w3-popup-open::before{content:"✦  A LITTLE ROOM IN OUR UNIVERSE";display:block;margin:0 0 22px;color:#d9b9ff;letter-spacing:.19em;font:10px/1.5 Georgia,serif;opacity:.8}
-#thirdWorld .w3-popup-close{position:sticky;top:0;float:right;z-index:2;margin:-8px -8px 16px 16px;padding:10px 15px;border:1px solid rgba(226,196,255,.35);border-radius:999px;background:rgba(92,62,122,.48);color:#f8edff;font:11px Georgia,serif;letter-spacing:.1em;cursor:pointer;backdrop-filter:blur(12px)}
-#thirdWorld .w3-popup-close:hover{background:rgba(155,111,194,.55);border-color:rgba(244,220,255,.7)}
-#thirdWorld.w3-popup-active{overflow:hidden}
+/* WORLD 03 — compact galaxy command centre + independent rooms */
+#thirdWorld{position:fixed!important;inset:0!important;z-index:9000!important;overflow:hidden!important;padding:clamp(14px,2.2vw,28px)!important;}
+#thirdWorld[aria-hidden="true"]{display:none!important}
+#thirdWorld .world-wrap{width:min(1180px,100%)!important;height:calc(100vh - 88px)!important;max-height:calc(100dvh - 88px)!important;margin:0 auto!important;overflow:hidden!important;display:flex!important;flex-direction:column!important;gap:clamp(12px,2vh,22px)!important;}
+#thirdWorld .world-top{height:32px!important;min-height:32px!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;}
+#thirdWorld .w3-nav{display:flex!important;flex-wrap:wrap!important;justify-content:center!important;gap:8px!important;max-height:76px!important;overflow:auto!important;padding:2px 2px 8px!important;}
+#thirdWorld .w3-nav a{border:1px solid rgba(160,185,255,.25)!important;border-radius:999px!important;padding:8px 12px!important;background:rgba(12,24,57,.76)!important;color:#e9edff!important;font-size:10px!important;letter-spacing:.09em!important;text-decoration:none!important;transition:transform .2s,border-color .2s,background .2s!important;}
+#thirdWorld .w3-nav a:hover{transform:translateY(-2px)!important;border-color:#c8baff!important;background:rgba(93,91,173,.36)!important;}
+#thirdWorld .world-hero{flex:1!important;min-height:0!important;margin:0!important;padding:clamp(18px,3vh,34px) clamp(12px,3vw,38px)!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;text-align:center!important;overflow:auto!important;}
+#thirdWorld .world-hero h1{margin:5px 0 10px!important;}
+#thirdWorld .world-hero p{max-width:660px!important;margin:0 auto 18px!important;}
+#thirdWorld .w3-home-launcher{width:min(900px,100%);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:clamp(12px,2vh,22px) auto 0;}
+#thirdWorld .w3-home-launcher button{min-height:76px;border:1px solid rgba(160,185,255,.26);border-radius:17px;padding:12px 8px;background:linear-gradient(145deg,rgba(29,48,98,.72),rgba(25,17,61,.78));color:#f1efff;box-shadow:inset 0 1px rgba(255,255,255,.06),0 8px 25px rgba(0,0,0,.18);font:600 11px 'DM Sans',sans-serif;letter-spacing:.06em;cursor:pointer;transition:transform .22s,border-color .22s,box-shadow .22s;}
+#thirdWorld .w3-home-launcher button:hover{transform:translateY(-4px);border-color:rgba(207,190,255,.75);box-shadow:0 10px 28px rgba(106,111,220,.2),inset 0 1px rgba(255,255,255,.1)}
+#thirdWorld .w3-home-launcher button span{display:block;font-size:23px;margin-bottom:7px;filter:drop-shadow(0 0 8px rgba(173,180,255,.7));}
+#thirdWorld .world-wrap>.world-section:not(.w3-popup-open),#thirdWorld .world-wrap>#w3-final:not(.w3-popup-open){display:none!important}
+#thirdWorld .world-section.w3-popup-open,#thirdWorld .world-wrap>#w3-final.w3-popup-open{display:block!important;position:fixed!important;z-index:10020!important;left:50%!important;top:50%!important;width:min(900px,calc(100vw - 34px))!important;max-height:min(84vh,850px)!important;overflow-y:auto!important;overscroll-behavior:contain!important;margin:0!important;padding:clamp(24px,4vw,48px)!important;transform:translate(-50%,-50%)!important;border:1px solid rgba(175,184,255,.48)!important;border-radius:26px!important;background:radial-gradient(ellipse at 12% 0%,rgba(83,112,220,.2),transparent 42%),radial-gradient(ellipse at 92% 100%,rgba(137,77,194,.17),transparent 42%),linear-gradient(145deg,rgba(10,22,55,.985),rgba(3,9,27,.99))!important;box-shadow:0 0 0 100vmax rgba(1,4,14,.84),0 25px 100px rgba(0,0,0,.68),0 0 55px rgba(110,133,255,.24)!important;animation:w3PopupIn .32s cubic-bezier(.2,.8,.2,1) both!important;}
+#thirdWorld .world-section.w3-popup-open:before,#thirdWorld #w3-final.w3-popup-open:before{content:'✦  A LITTLE ROOM IN OUR UNIVERSE';display:block;margin:0 0 22px;color:#d9c7ff;letter-spacing:.19em;font:10px/1.5 Georgia,serif;opacity:.85}
+#thirdWorld .w3-popup-close{position:sticky;top:0;float:right;z-index:5;margin:-8px -8px 16px 16px;padding:10px 15px;border:1px solid rgba(190,198,255,.48);border-radius:999px;background:rgba(35,55,105,.86);color:#f8edff;font:11px Georgia,serif;letter-spacing:.1em;cursor:pointer;backdrop-filter:blur(12px)}
+#thirdWorld .w3-popup-close:hover{background:rgba(101,91,174,.8);border-color:#e5d8ff}
+#thirdWorld.w3-popup-active .world-hero,#thirdWorld.w3-popup-active .w3-nav{visibility:hidden;pointer-events:none}
 @keyframes w3PopupIn{from{opacity:0;transform:translate(-50%,-47%) scale(.965)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
-@media(max-width:600px){#thirdWorld .world-section.w3-popup-open{width:calc(100vw - 20px)!important;max-height:88vh!important;padding:24px 18px!important;border-radius:20px!important}#thirdWorld .w3-popup-close{font-size:10px}}
-@media(prefers-reduced-motion:reduce){#thirdWorld .world-section.w3-popup-open{animation:none}}
+@media(max-width:760px){#thirdWorld .w3-home-launcher{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}#thirdWorld .w3-home-launcher button{min-height:66px;font-size:10px}#thirdWorld .w3-nav{max-height:92px}#thirdWorld .world-wrap{height:calc(100dvh - 76px)!important;max-height:calc(100dvh - 76px)!important}}
+@media(max-width:420px){#thirdWorld .w3-home-launcher{grid-template-columns:repeat(2,minmax(0,1fr))}#thirdWorld .w3-home-launcher button:last-child:nth-child(odd){grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){#thirdWorld .world-section.w3-popup-open,#thirdWorld #w3-final.w3-popup-open{animation:none!important}}
 </style>
 <script id="w3-popup-sections-script">
 (()=>{
  const world=document.getElementById('thirdWorld');
- if(!world||world.dataset.popupRoomsReady==='1')return;
- world.dataset.popupRoomsReady='1';
+ if(!world||world.dataset.popupRoomsReady==='2')return;
+ world.dataset.popupRoomsReady='2';
+ const wrap=world.querySelector('.world-wrap'),nav=world.querySelector('.w3-nav'),hero=world.querySelector('#w3-home');
+ if(!wrap||!nav||!hero)return;
  let active=null,previousFocus=null;
+ const entries=[
+  ['w3-truths','✧','REASONS'],['w3-letters','✉','LETTERS'],['w3-heart','♥','HEARTBEAT'],['w3-planet','🪐','OUR PLANET'],['w3-universe','✦','STAR MAP'],['w3-timeline','⌁','OUR STORY'],['w3-capsule','☾','LITTLE NOTES'],['w3-wish','☄','WISHES'],['w3-promise','♡','PROMISE'],['w3-secret','✧','SECRET DOOR'],['w3-final','∞','LAST SECRET']
+ ];
+ const getRoom=id=>id==='w3-final'?wrap.querySelector('#w3-final'):wrap.querySelector('#'+CSS.escape(id));
  const close=()=>{
   if(!active)return;
   active.classList.remove('w3-popup-open');
-  const button=active.querySelector('.w3-popup-close');if(button)button.remove();
+  const button=active.querySelector(':scope > .w3-popup-close');if(button)button.remove();
   active.removeAttribute('role');active.removeAttribute('aria-modal');active.removeAttribute('aria-labelledby');
   active=null;world.classList.remove('w3-popup-active');document.body.style.overflow='';
   if(previousFocus&&previousFocus.isConnected)previousFocus.focus();previousFocus=null;
  };
- world.querySelectorAll('.w3-nav a[href^="#"]').forEach(link=>{
-  const id=link.getAttribute('href').slice(1),section=world.querySelector('#'+CSS.escape(id));
-  if(!section||id==='w3-home')return;
-  link.setAttribute('aria-haspopup','dialog');
-  link.addEventListener('click',event=>{
-   event.preventDefault();close();active=section;previousFocus=link;
-   const button=document.createElement('button');button.type='button';button.className='w3-popup-close';button.textContent='✕  CLOSE ROOM';button.setAttribute('aria-label','Close this World 03 section');button.addEventListener('click',close);
-   section.prepend(button);section.classList.add('w3-popup-open');section.setAttribute('role','dialog');section.setAttribute('aria-modal','true');
-   const heading=section.querySelector('h1,h2,h3');if(heading){if(!heading.id)heading.id='w3-popup-heading-'+id;section.setAttribute('aria-labelledby',heading.id)}
-   world.classList.add('w3-popup-active');document.body.style.overflow='hidden';button.focus();
-  });
+ const open=(id,trigger)=>{
+  const section=getRoom(id);if(!section)return;
+  close();active=section;previousFocus=trigger||null;
+  const button=document.createElement('button');button.type='button';button.className='w3-popup-close';button.textContent='✕  BACK TO GALAXY';button.setAttribute('aria-label','Close room and return to World 03 home');button.addEventListener('click',close);
+  section.prepend(button);section.classList.add('w3-popup-open');section.setAttribute('role','dialog');section.setAttribute('aria-modal','true');
+  const heading=section.querySelector('h1,h2,h3');if(heading){if(!heading.id)heading.id='w3-popup-heading-'+id;section.setAttribute('aria-labelledby',heading.id)}
+  world.classList.add('w3-popup-active');document.body.style.overflow='hidden';button.focus();
+ };
+ // Build the home-screen command deck from the actual existing rooms.
+ let launcher=hero.querySelector('.w3-home-launcher');
+ if(!launcher){launcher=document.createElement('div');launcher.className='w3-home-launcher';launcher.setAttribute('aria-label','World 03 rooms');hero.appendChild(launcher);}
+ entries.forEach(([id,glyph,label])=>{
+  const room=getRoom(id);if(!room)return;
+  const button=document.createElement('button');button.type='button';button.innerHTML='<span aria-hidden="true">'+glyph+'</span>'+label;button.addEventListener('click',()=>open(id,button));launcher.appendChild(button);
+  const link=nav.querySelector('a[href="#'+id+'"]');if(link){link.setAttribute('aria-haspopup','dialog');link.addEventListener('click',event=>{event.preventDefault();open(id,link)})}
  });
+ nav.querySelectorAll('a[href="#w3-home"]').forEach(link=>link.addEventListener('click',event=>{event.preventDefault();close();hero.scrollIntoView({block:'center'})}));
  document.addEventListener('keydown',event=>{if(event.key==='Escape'&&active){event.preventDefault();close()}});
+ // Clicking the dimmed galaxy backdrop returns to the home screen.
+ world.addEventListener('click',event=>{if(active&&event.target===world)close()});
 })();
 </script>
-
 </body>
 </html>
