@@ -3800,6 +3800,8 @@ document.addEventListener("keydown",(event) => {
 const particles = document.getElementById("particles");
 
 function createParticle() {
+    const world3 = document.getElementById("thirdWorld");
+    if (world3 && world3.classList.contains("show")) return;
     const p = document.createElement("div");
     p.className = "particle";
 
@@ -3846,6 +3848,8 @@ function createBurst() {
 const cursor = document.getElementById("cursor");
 
 document.addEventListener("mousemove",(e) => {
+    const world3 = document.getElementById("thirdWorld");
+    if (world3 && world3.classList.contains("show")) return;
     cursor.style.left = e.clientX+"px";
     cursor.style.top = e.clientY+"px";
 });
@@ -3860,6 +3864,8 @@ document.addEventListener("mouseup",() => {
 
 /* CLICK HEART EFFECT */
 document.addEventListener("click",(e) => {
+    const world3 = document.getElementById("thirdWorld");
+    if (world3 && world3.classList.contains("show")) return;
     if(e.target.closest("button") ||
        e.target.closest("a") ||
        e.target.closest("#photoViewer") ||
@@ -5554,15 +5560,9 @@ nav .nav-links a.love-actions-nav {
   const panel=document.getElementById('w3PlanetExplorer');if(panel)panel.classList.add('show');
   const note=document.getElementById('w3PlanetNote');if(note)note.textContent='Planet unlocked. Choose a place below and explore a little piece of our world. ♡';
  };
- // Meteors arrive occasionally while World 03 is open, then disappear if missed.
- let nextMeteorAt=Date.now()+18000,meteorVisibleUntil=0,meteorWasReady=false;
- setInterval(()=>{
-  const world=document.getElementById('thirdWorld'),button=document.getElementById('w3MeteorButton');
-  if(!world||!world.classList.contains('show')||!button)return;
-  const now=Date.now();
-  if(!meteorWasReady&&now>=nextMeteorAt){meteorWasReady=true;meteorVisibleUntil=now+11000;button.disabled=false;button.classList.add('meteor-ready');button.innerHTML='<span aria-hidden="true">☄</span> A METEOR! CATCH IT';}
-  if(meteorWasReady&&now>meteorVisibleUntil){meteorWasReady=false;button.disabled=true;button.classList.remove('meteor-ready');button.innerHTML='<span aria-hidden="true">☄</span> WAIT FOR THE NEXT METEOR';nextMeteorAt=now+28000+Math.random()*22000;}
- },1000);
+ // Lightweight meteor challenge: available on demand, with no permanent timer or animation loop.
+ const meteorButton=document.getElementById('w3MeteorButton');
+ if(meteorButton){meteorButton.disabled=false;meteorButton.innerHTML='<span aria-hidden="true">☄</span> CATCH A METEOR';}
  // Restore the last mood selection on this device without auto-opening its message.
  try{const lastMood=localStorage.getItem('w3LastMood');if(lastMood){document.querySelectorAll('#thirdWorld .w3-mood-options button').forEach(b=>b.classList.toggle('selected',b.getAttribute('onclick')===`w3ChooseMood('${lastMood}')`));}}catch(e){}
 
@@ -5714,43 +5714,7 @@ html{scroll-behavior:smooth;}
  },{capture:true});
 })();
 </script>
-<script id="world03-lavender-cursor-trail">
-(function(){
- const world=document.getElementById('thirdWorld');
- const cursor=document.getElementById('cursor');
- if(!world||!cursor)return;
- let last=0;
- document.addEventListener('mousemove',function(e){
-  if(!world.classList.contains('show')){cursor.classList.remove('cursor-hover');return;}
-  const target=e.target;
-  cursor.classList.toggle('cursor-hover',!!target.closest('#thirdWorld a,#thirdWorld button'));
-  const now=Date.now();if(now-last<48)return;last=now;
-  const spark=document.createElement('span');
-  spark.className='w3-cursor-spark';
-  spark.textContent=Math.random()>.5?'✦':'·';
-  spark.style.left=e.clientX+'px';spark.style.top=e.clientY+'px';
-  document.body.appendChild(spark);
-  setTimeout(()=>spark.remove(),650);
- },{passive:true});
- const css=document.createElement('style');
- css.textContent='.w3-cursor-spark{position:fixed;z-index:10079;pointer-events:none;color:#e8caff;font:10px Georgia,serif;text-shadow:0 0 8px #d39bff,0 0 15px #fff;animation:w3CursorSpark .65s ease-out forwards}@keyframes w3CursorSpark{0%{opacity:.95;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-17px) scale(.25)}}@media(prefers-reduced-motion:reduce){.w3-cursor-spark{display:none}}';
- document.head.appendChild(css);
- const links=[...world.querySelectorAll('.w3-nav a[href^="#"]')];
- const sections=links.map(a=>world.querySelector(a.getAttribute('href'))).filter(Boolean);
- if('IntersectionObserver' in window){
-  const observer=new IntersectionObserver(entries=>{
-   const visible=entries.filter(entry=>entry.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];
-   if(!visible)return;
-   links.forEach(link=>{
-    const active=link.getAttribute('href')==='#'+visible.target.id;
-    link.classList.toggle('is-active',active);
-    if(active)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current');
-   });
-  },{root:world,rootMargin:'-105px 0px -58% 0px',threshold:[0,.15,.35,.6]});
-  sections.forEach(section=>observer.observe(section));
- }
-})();
-</script>
+<script id="world03-lavender-cursor-trail">/* Removed: World 03 now uses the browser’s simple native cursor. */</script>
 
 <style id="w3-popup-sections-style">
 /* WORLD 03 — compact galaxy command centre + independent rooms */
@@ -5848,90 +5812,144 @@ html{scroll-behavior:smooth;}
 @media(prefers-reduced-motion:reduce){#thirdWorld:before,#thirdWorld .w3-discovery-satellites button{animation:none!important}#thirdWorld .w3-event-transmission,#thirdWorld .w3-galaxy-toast{transition:none!important}}
 </style>
 <script id="w3-popup-sections-script">
-(()=>{
+(function(){
+ 'use strict';
  const world=document.getElementById('thirdWorld');
- if(!world||world.dataset.popupRoomsReady==='hybrid-v1')return;
- world.dataset.popupRoomsReady='hybrid-v1';
- const wrap=world.querySelector('.world-wrap'),nav=world.querySelector('.w3-nav'),hero=world.querySelector('#w3-home');
- if(!wrap||!hero)return;
- const entries=[
+ if(!world || world.dataset.popupController==='stable-light-v2') return;
+ const wrap=world.querySelector('.world-wrap');
+ const hero=world.querySelector('#w3-home');
+ if(!wrap || !hero) return;
+ world.dataset.popupController='stable-light-v2';
+ const rooms=[
   ['w3-truths','✧','REASONS'],['w3-letters','✉','LETTERS'],['w3-heart','♥','HEARTBEAT'],
   ['w3-planet','🪐','OUR PLANET'],['w3-universe','✦','STAR MAP'],['w3-timeline','⌁','OUR STORY'],
   ['w3-capsule','☾','LITTLE NOTES'],['w3-wish','☄','WISHES'],['w3-promise','♡','PROMISE'],
   ['w3-secret','✧','SECRET DOOR'],['w3-final','∞','LAST SECRET']
  ];
- const room=id=>wrap.querySelector('#'+CSS.escape(id));
- const key='ourLittleWorldW3HybridProgress';
+ const getRoom=id=>document.getElementById(id);
+ const progressKey='ourLittleWorldW3HybridProgress';
  let progress={rooms:[],stars:[],achievements:[]};
- try{const old=JSON.parse(localStorage.getItem(key)||'{}');if(old&&typeof old==='object')progress={...progress,...old}}catch(e){}
- for(const field of ['rooms','stars','achievements'])if(!Array.isArray(progress[field]))progress[field]=[];
- const save=()=>{try{localStorage.setItem(key,JSON.stringify(progress))}catch(e){}};
- let active=null,focusReturn=null,eventTimer=null,ambientTimer=null;
- const toast=(message,achievement=false)=>{
-  let el=world.querySelector('.w3-galaxy-toast');if(!el){el=document.createElement('div');el.className='w3-galaxy-toast';el.setAttribute('role','status');el.setAttribute('aria-live','polite');world.appendChild(el)}
-  el.textContent=message;el.dataset.kind=achievement?'achievement':'normal';el.classList.add('show');clearTimeout(el._timer);el._timer=setTimeout(()=>el.classList.remove('show'),3600);
- };
+ try{const saved=JSON.parse(localStorage.getItem(progressKey)||'{}');if(saved&&typeof saved==='object')progress=Object.assign(progress,saved);}catch(e){}
+ ['rooms','stars','achievements'].forEach(k=>{if(!Array.isArray(progress[k]))progress[k]=[];});
+ const saveProgress=()=>{try{localStorage.setItem(progressKey,JSON.stringify(progress));}catch(e){}};
  let statusLine=null,achievementList=null;
- const achievements=[['first','✦','First Contact','Open your first room'],['stars','🌟','Star Collector','Find all five memory stars'],['explorer','🚀','Galaxy Explorer','Visit every room'],['secret','🔐','Secret Keeper','Discover the hidden door'],['forever','♡','Beyond Forever','Reveal the final secret']];
- const render=()=>{
-  if(statusLine)statusLine.textContent=progress.rooms.length+' / '+entries.length+' ROOMS EXPLORED  ·  '+progress.stars.length+' / 5 STARS FOUND';
-  if(achievementList)achievementList.innerHTML=achievements.map(([id,icon,title,desc])=>'<div class="w3-achievement '+(progress.achievements.includes(id)?'earned':'')+'"><span>'+icon+'</span><div><b>'+title+'</b><small>'+desc+'</small></div><i>'+(progress.achievements.includes(id)?'UNLOCKED':'LOCKED')+'</i></div>').join('');
- };
- const unlock=(id,title,desc)=>{if(progress.achievements.includes(id))return;progress.achievements.push(id);save();render();toast('ACHIEVEMENT UNLOCKED · '+title+' — '+desc,true)};
+ const achievementDefs=[['first','✦','First Contact'],['stars','🌟','Star Collector'],['explorer','🚀','Galaxy Explorer'],['secret','🔐','Secret Keeper'],['forever','♡','Beyond Forever']];
+ const renderProgress=()=>{if(statusLine)statusLine.textContent=progress.rooms.length+' / '+rooms.length+' ROOMS EXPLORED  ·  '+progress.stars.length+' / 5 STARS FOUND';if(achievementList)achievementList.innerHTML=achievementDefs.map(([id,icon,label])=>'<span class="w3-achievement '+(progress.achievements.includes(id)?'earned':'')+'">'+icon+' '+label+'</span>').join('');};
+ let active=null,returnFocus=null;
  const close=()=>{
   if(!active)return;
-  const old=active;old.classList.remove('w3-popup-open');old.querySelector(':scope > .w3-popup-close')?.remove();
+  const old=active;
+  old.classList.remove('w3-popup-open');
+  const closeButton=old.querySelector(':scope > .w3-popup-close');
+  if(closeButton)closeButton.remove();
   old.removeAttribute('role');old.removeAttribute('aria-modal');old.removeAttribute('aria-labelledby');
-  active=null;world.classList.remove('w3-popup-active');document.body.style.overflow='';
-  if(focusReturn?.isConnected)focusReturn.focus();focusReturn=null;
+  old.style.removeProperty('display');old.style.removeProperty('position');old.style.removeProperty('z-index');
+  active=null;world.classList.remove('w3-popup-active');
+  document.body.style.overflow='';
+  const focus=returnFocus;returnFocus=null;
+  if(focus&&focus.isConnected)focus.focus();
  };
  const open=(id,trigger)=>{
-  const section=room(id);if(!section)return;
-  close();active=section;focusReturn=trigger||null;
-  const closeButton=document.createElement('button');closeButton.type='button';closeButton.className='w3-popup-close';closeButton.textContent='✕  BACK TO GALAXY';closeButton.setAttribute('aria-label','Close this room and return to the galaxy');closeButton.addEventListener('click',close);
-  section.prepend(closeButton);section.classList.add('w3-popup-open');section.setAttribute('role','dialog');section.setAttribute('aria-modal','true');
-  const heading=section.querySelector('h1,h2,h3');if(heading){if(!heading.id)heading.id='w3-dialog-'+id;section.setAttribute('aria-labelledby',heading.id)}
+  const section=getRoom(id);
+  if(!section || !world.contains(section))return false;
+  if(active===section){close();return true;}
+  close();active=section;returnFocus=trigger||null;
+  const button=document.createElement('button');
+  button.type='button';button.className='w3-popup-close';button.textContent='✕  BACK TO GALAXY';
+  button.setAttribute('aria-label','Close popup and return to the World 03 galaxy');
+  button.addEventListener('click',event=>{event.stopPropagation();close();});
+  section.prepend(button);
+  section.classList.add('w3-popup-open');
+  section.setAttribute('role','dialog');section.setAttribute('aria-modal','true');
+  const heading=section.querySelector('h1,h2,h3');
+  if(heading){if(!heading.id)heading.id='w3-dialog-'+id;section.setAttribute('aria-labelledby',heading.id);}
   world.classList.add('w3-popup-active');document.body.style.overflow='hidden';
-  if(!progress.rooms.includes(id)){progress.rooms.push(id);save()}
-  if(!progress.achievements.includes('first'))unlock('first','First Contact','Your galaxy has opened');
-  if(progress.rooms.length>=entries.length)unlock('explorer','Galaxy Explorer','Every room has been explored');
-  render();closeButton.focus();
+  button.focus({preventScroll:true});
+  if(!progress.rooms.includes(id))progress.rooms.push(id);
+  if(!progress.achievements.includes('first'))progress.achievements.push('first');
+  if(progress.rooms.length>=rooms.length&&!progress.achievements.includes('explorer'))progress.achievements.push('explorer');
+  saveProgress();renderProgress();
+  return true;
  };
- // The first navigation strip is redundant: the command deck below is the only room navigation.
- if(nav)nav.setAttribute('aria-hidden','true');
- let launcher=hero.querySelector('.w3-home-launcher');if(!launcher){launcher=document.createElement('div');launcher.className='w3-home-launcher';hero.appendChild(launcher)}
- launcher.innerHTML='';
- entries.forEach(([id,glyph,label])=>{
-  if(!room(id))return;const button=document.createElement('button');button.type='button';button.innerHTML='<span aria-hidden="true">'+glyph+'</span>'+label;button.setAttribute('aria-haspopup','dialog');button.addEventListener('click',()=>open(id,button));launcher.appendChild(button);
+ // The old horizontal navigation is redundant; the command-deck buttons are the single navigation.
+ const oldNav=world.querySelector('.w3-nav');if(oldNav)oldNav.remove();
+ let launcher=hero.querySelector('.w3-home-launcher');
+ if(!launcher){launcher=document.createElement('div');launcher.className='w3-home-launcher';hero.appendChild(launcher);}
+ launcher.replaceChildren();
+ rooms.forEach(([id,glyph,label])=>{
+  if(!getRoom(id))return;
+  const button=document.createElement('button');button.type='button';button.dataset.w3Open=id;
+  button.setAttribute('aria-haspopup','dialog');
+  const icon=document.createElement('span');icon.setAttribute('aria-hidden','true');icon.textContent=glyph;
+  button.append(icon,document.createTextNode(label));launcher.appendChild(button);
  });
- let status=hero.querySelector('.w3-command-status');if(!status){status=document.createElement('div');status.className='w3-command-status';status.innerHTML='<div class="w3-status-head"><span>GALAXY STATUS</span><b>✦ LIVE SIGNAL</b></div><p class="w3-status-line"></p><div class="w3-achievement-list" aria-label="Galaxy achievements"></div>';hero.appendChild(status)}
- statusLine=status.querySelector('.w3-status-line');achievementList=status.querySelector('.w3-achievement-list');render();
- let satellites=hero.querySelector('.w3-discovery-satellites');if(!satellites){satellites=document.createElement('div');satellites.className='w3-discovery-satellites';satellites.innerHTML='<button type="button" data-surprise="0" aria-label="Discover a moon">☾</button><button type="button" data-surprise="1" aria-label="Discover a star">✧</button><button type="button" data-surprise="2" aria-label="Discover a planet">🪐</button>';hero.appendChild(satellites)}
+ launcher.addEventListener('click',event=>{
+  const button=event.target.closest('button[data-w3-open]');
+  if(!button || !launcher.contains(button))return;
+  event.preventDefault();event.stopPropagation();open(button.dataset.w3Open,button);
+ });
+ let status=hero.querySelector('.w3-command-status');
+ if(!status){status=document.createElement('div');status.className='w3-command-status';status.innerHTML='<div class="w3-status-head"><span>GALAXY STATUS</span><b>✦ SYSTEM READY</b></div><p class="w3-status-line"></p><div class="w3-achievement-list" aria-label="Galaxy achievements"></div>';hero.appendChild(status);}
+ statusLine=status.querySelector('.w3-status-line');achievementList=status.querySelector('.w3-achievement-list');renderProgress();
+ let satellites=hero.querySelector('.w3-discovery-satellites');
+ if(!satellites){satellites=document.createElement('div');satellites.className='w3-discovery-satellites';satellites.innerHTML='<button type="button" data-surprise="0" aria-label="Discover a moon">☾</button><button type="button" data-surprise="1" aria-label="Discover a star">✧</button><button type="button" data-surprise="2" aria-label="Discover a planet">🪐</button>';hero.appendChild(satellites);}
  const surprises=['A tiny moon says: even on quiet days, you are loved, Kanna. ♡','A little star saved this message: Bangaram, you make ordinary things feel magical. ✦','A tiny planet whispers: our next adventure is still waiting for us. Chalo, one day at a time. 🚀'];
- satellites.querySelectorAll('button').forEach(button=>button.addEventListener('click',()=>{toast(surprises[Number(button.dataset.surprise)]||surprises[0]);button.classList.add('discovered');setTimeout(()=>button.classList.remove('discovered'),900)}));
- // Count each real constellation star when it is opened; preserve the site's original memory action.
- world.querySelectorAll('.universe-star').forEach((star,index)=>{
-  if(progress.stars.includes(index))star.classList.add('star-found');
-  star.addEventListener('click',()=>{if(!progress.stars.includes(index)){progress.stars.push(index);save();render()}if(progress.stars.length>=5)unlock('stars','Star Collector','Your constellation is complete')});
+ satellites.addEventListener('click',event=>{const button=event.target.closest('button[data-surprise]');if(!button)return;let toast=world.querySelector('.w3-galaxy-toast');if(!toast){toast=document.createElement('div');toast.className='w3-galaxy-toast';toast.setAttribute('role','status');world.appendChild(toast);}toast.textContent=surprises[Number(button.dataset.surprise)]||surprises[0];toast.classList.add('show');});
+ world.querySelectorAll('.universe-star').forEach((star,index)=>{if(progress.stars.includes(index))star.classList.add('star-found');star.addEventListener('click',()=>{if(!progress.stars.includes(index))progress.stars.push(index);if(progress.stars.length>=5&&!progress.achievements.includes('stars'))progress.achievements.push('stars');saveProgress();renderProgress();});});
+ // Backdrop clicks close only when the click lands outside the active room.
+ world.addEventListener('click',event=>{
+  if(!active)return;
+  if(!active.contains(event.target))close();
  });
- // Rare, brief transmissions make the galaxy feel alive without interrupting an open room.
- const transmissions=[['METEOR SHOWER DETECTED','Make a tiny wish, Kanna. ☄'],['INCOMING TRANSMISSION','Bangaram, you are somebody’s favourite universe. ♡'],['NEBULA BLOOM DETECTED','The whole galaxy looks softer when you are here. ✨'],['A STAR REMEMBERS YOU','There is always a little love waiting in this universe.']];
- const transmit=()=>{
-  if(!world.classList.contains('show')||world.getAttribute('aria-hidden')==='true'||active)return;
-  const item=transmissions[Math.floor(Math.random()*transmissions.length)];let panel=world.querySelector('.w3-event-transmission');
-  if(!panel){panel=document.createElement('div');panel.className='w3-event-transmission';panel.setAttribute('aria-live','polite');world.appendChild(panel)}
-  panel.innerHTML='<span>✦ GALAXY TRANSMISSION</span><b>'+item[0]+'</b><p>'+item[1]+'</p>';panel.classList.add('show');clearTimeout(panel._timer);panel._timer=setTimeout(()=>panel.classList.remove('show'),4800);
- };
- const startAmbient=()=>{clearInterval(eventTimer);clearInterval(ambientTimer);eventTimer=setInterval(transmit,58000);ambientTimer=setInterval(()=>{if(world.classList.contains('show')&&!active)world.classList.toggle('w3-nebula-shift')},19000)};
- const stopAmbient=()=>{clearInterval(eventTimer);clearInterval(ambientTimer)};
- const visibility=new MutationObserver(()=>{if(world.classList.contains('show')&&world.getAttribute('aria-hidden')==='false')startAmbient();else stopAmbient()});
- visibility.observe(world,{attributes:true,attributeFilter:['class','aria-hidden']});if(world.classList.contains('show'))startAmbient();
- // Clicking anywhere on the dimmed area closes the popup; clicks inside the popup do not.
- world.addEventListener('click',event=>{if(active&&!active.contains(event.target))close()});
- document.addEventListener('keydown',event=>{if(event.key==='Escape'&&active){event.preventDefault();close()}});
- room('w3-secret')?.querySelector('#w3SecretDoor')?.addEventListener('click',()=>unlock('secret','Secret Keeper','You found the hidden doorway'));
- room('w3-final')?.querySelector('#w3FinalButton')?.addEventListener('click',()=>unlock('forever','Beyond Forever','You reached the heart of this galaxy'));
+ document.addEventListener('keydown',event=>{
+  if(event.key==='Escape'&&active){event.preventDefault();close();}
+ });
+ const secret=getRoom('w3SecretDoor');
+ if(secret)secret.addEventListener('click',()=>{if(!progress.achievements.includes('secret'))progress.achievements.push('secret');saveProgress();renderProgress();});
+ const finalButton=getRoom('w3FinalButton');
+ if(finalButton)finalButton.addEventListener('click',()=>{if(!progress.achievements.includes('forever'))progress.achievements.push('forever');saveProgress();renderProgress();});
+ renderProgress();
 })();
 </script>
+
+<style id="w3-stability-performance-fix">
+/* World 03 stability pass: preserve the galaxy palette, remove expensive motion and custom cursor work. */
+#thirdWorld.show{animation:none!important;filter:none!important;transform:none!important;}
+#thirdWorld,#thirdWorld *{scroll-behavior:auto!important;animation:none!important;transition:none!important;filter:none!important;backdrop-filter:none!important;}
+#thirdWorld:before,#thirdWorld:after{animation:none!important;filter:none!important;}
+#thirdWorld .w3-nav{display:none!important;}
+#thirdWorld .w3-planet-button,#thirdWorld .w3-planet-button:before,#thirdWorld .w3-planet-button:after,
+#thirdWorld .w3-planet-orbit,#thirdWorld .w3-planet-core,#thirdWorld .w3-planet-moon,
+#thirdWorld .w3-discovery-satellites button,#thirdWorld .w3-meteor-button.meteor-ready,
+#thirdWorld .universe-star,#thirdWorld .world-tile,#thirdWorld .world-button,#thirdWorld .world-close,
+#thirdWorld .w3-capsule-choices button,#thirdWorld .w3-mood-options button,#thirdWorld .moon-phase,
+#thirdWorld .w3-event-transmission,#thirdWorld .w3-galaxy-toast{animation:none!important;transition:none!important;filter:none!important;backdrop-filter:none!important;}
+#thirdWorld .w3-home-launcher button{transition:none!important;backdrop-filter:none!important;box-shadow:inset 0 1px rgba(255,255,255,.06),0 5px 14px rgba(0,0,0,.16)!important;}
+#thirdWorld .w3-home-launcher button:hover,#thirdWorld .w3-home-launcher button:focus-visible{transform:none!important;}
+#thirdWorld .w3-discovery-satellites button{box-shadow:none!important;}
+#thirdWorld .w3-command-status{backdrop-filter:none!important;box-shadow:inset 0 1px rgba(255,255,255,.04)!important;}
+#thirdWorld .w3-galaxy-toast,#thirdWorld .w3-event-transmission{backdrop-filter:none!important;box-shadow:0 8px 24px rgba(0,0,0,.3)!important;}
+/* Native cursor only: no custom heart, ring, hover scaling or mouse-following sparkles. */
+#thirdWorld.show ~ #cursor{display:none!important;}
+#thirdWorld,#thirdWorld *{cursor:auto!important;}
+#thirdWorld button,#thirdWorld a,[role="button"]{cursor:pointer!important;}
+#thirdWorld input,#thirdWorld textarea{cursor:text!important;}
+/* Reliable popup layer and a real dimmed backdrop. */
+#thirdWorld.w3-popup-active:after{content:""!important;position:fixed!important;inset:0!important;z-index:10010!important;display:block!important;pointer-events:none!important;opacity:1!important;background:rgba(2,4,15,.78)!important;animation:none!important;}
+#thirdWorld .world-section.w3-popup-open,#thirdWorld #w3-final.w3-popup-open{
+ display:block!important;position:fixed!important;z-index:10030!important;left:50%!important;top:50%!important;
+ width:min(920px,calc(100vw - 28px))!important;max-width:920px!important;max-height:86vh!important;max-height:86dvh!important;
+ overflow:auto!important;overscroll-behavior:contain!important;margin:0!important;
+ transform:translate(-50%,-50%)!important;opacity:1!important;visibility:visible!important;
+ border:1px solid rgba(208,190,255,.42)!important;border-radius:22px!important;
+ background-color:#100d29!important;box-shadow:0 22px 70px rgba(0,0,0,.58)!important;
+ animation:none!important;filter:none!important;backdrop-filter:none!important;
+}
+#thirdWorld .w3-popup-close{position:sticky!important;top:0!important;z-index:10031!important;display:block!important;float:right!important;margin:0 0 16px 14px!important;padding:10px 14px!important;border:1px solid rgba(215,196,255,.5)!important;border-radius:999px!important;background:#292044!important;color:#fff!important;box-shadow:none!important;cursor:pointer!important;}
+#thirdWorld .world-section.w3-popup-open h2,#thirdWorld #w3-final.w3-popup-open h2{clear:both!important;line-height:1.25!important;}
+#thirdWorld.w3-popup-active .world-hero{visibility:hidden!important;pointer-events:none!important;}
+@media(max-width:600px){#thirdWorld .world-section.w3-popup-open,#thirdWorld #w3-final.w3-popup-open{max-height:88vh!important;max-height:88dvh!important;padding:20px 17px!important;border-radius:18px!important;}#thirdWorld .w3-popup-close{font-size:10px!important;}}
+</style>
+
 </body>
 </html>
