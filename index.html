@@ -2647,6 +2647,7 @@ body.ghost-screen-hit::after{opacity:1!important;filter:brightness(.38) contrast
         <a class="love-actions-nav" href="#" onclick="openLoveActions(); return false;">KISS · HUG · PROMISE</a>
         <a class="heart-journal-nav suggestion-nav" href="#" onclick="openHeartJournal('suggestions'); return false;">✧ SUGGESTION BOX</a>
         <a class="heart-journal-nav disagreements-nav" href="#" onclick="openHeartJournal('disagreements'); return false;">♡ OUR DISAGREEMENTS</a>
+        <a class="protection-nav" href="#" onclick="openProtection(); return false;">A LITTLE PROTECTION ❤️</a>
         <a href="#letter">LETTER</a>
     </div>
 </nav>
@@ -3294,6 +3295,36 @@ function toggleGhostTheme(){
 <button class="baby-memory-btn" type="button" onclick="openBabyMemories()">
     ♡ Baby Memories
 </button>
+
+<!-- A LITTLE PROTECTION: separate temple and dhishti cards -->
+<div class="protection-overlay" id="protectionOverlay" aria-hidden="true" onclick="closeProtection(event)">
+  <section class="protection-panel" role="dialog" aria-modal="true" aria-labelledby="protectionTitle" onclick="event.stopPropagation()">
+    <button class="protection-close" type="button" onclick="closeProtection()" aria-label="Close protection popup">×</button>
+    <div class="protection-kicker">A LITTLE LOVE, A LITTLE PRAYER ♡</div>
+    <h2 id="protectionTitle">A Little Protection ❤️</h2>
+    <p class="protection-intro">For the things I love most, and the person I want safe always.</p>
+    <div class="protection-cards">
+      <article class="protection-card temple-card">
+        <div class="protection-card-kicker">A LITTLE PRAYER FOR US</div>
+        <h3>Mana Chinna Mandiram 🛕</h3>
+        <div class="temple-shelf" aria-label="A tiny home temple with devotional pictures">
+          <div class="deity-frame"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Lord_Venkateswara_Swamy.jpg" alt="Lord Venkateswara Swamy" loading="lazy"><span>Venkateswara Swamy</span></div>
+          <div class="deity-frame"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Lord_Ganesha.jpg" alt="Lord Ganesha" loading="lazy"><span>Lord Ganesha</span></div>
+          <div class="deity-frame"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Lord_Shiva_3.jpg" alt="Lord Shiva" loading="lazy"><span>Lord Shiva</span></div>
+        </div>
+        <div class="temple-base"><span class="temple-diya" aria-hidden="true">🪔</span><button class="temple-bell" type="button" onclick="ringTempleBell(event)" aria-label="Ring the temple bell">🔔 <span>Ring the bell</span></button></div>
+        <p class="temple-blessing">“Aa devudi aashirvadam eppudu manatho undali. ❤️”</p>
+      </article>
+      <article class="protection-card dhishti-card">
+        <div class="protection-card-kicker">ONLY GOOD THINGS FOR YOU</div>
+        <h3>Dhishti Vaadu 🧿</h3>
+        <div class="nazar-art" role="img" aria-label="A blue evil-eye charm"> <span class="nazar-ring"><span class="nazar-white"><span class="nazar-blue"><span class="nazar-pupil"></span></span></span></span><i>✦</i><b>♡</b></div>
+        <p class="dhishti-message">“Naa bangaram ni ye dhishti taakakunda nene choosukunta. ❤️”</p>
+        <div class="dhishti-foot">A tiny nazar for my favourite person.</div>
+      </article>
+    </div>
+  </section>
+</div>
 
 <!-- BABY MEMORIES POPUP -->
 <div class="baby-overlay" id="babyOverlay" onclick="closeBabyMemories(event)">
@@ -5841,7 +5872,10 @@ html{scroll-behavior:smooth;}
   if(portal)return;
   portal=document.createElement('div');portal.className='w3-popup-portal';portal.setAttribute('aria-live','off');
   backdrop=document.createElement('div');backdrop.className='w3-popup-backdrop';backdrop.setAttribute('aria-hidden','true');
-  portal.appendChild(backdrop);document.body.appendChild(portal);
+  const tabs=document.createElement('nav');tabs.className='w3-room-tabs';tabs.setAttribute('aria-label','Beyond Forever rooms');
+  rooms.forEach(([id,glyph,label])=>{if(!getRoom(id))return;const b=document.createElement('button');b.type='button';b.dataset.room=id;b.textContent=glyph+'  '+label;tabs.appendChild(b);});
+  tabs.addEventListener('click',event=>{const b=event.target.closest('button[data-room]');if(!b)return;const target=getRoom(b.dataset.room);if(target&&target!==active){const trigger=world.querySelector('[data-w3-open="'+b.dataset.room+'"]');open(b.dataset.room,trigger);}});
+  portal.appendChild(backdrop);portal.appendChild(tabs);document.body.appendChild(portal);
   backdrop.addEventListener('click',()=>close());
  };
  const close=()=>{
@@ -5874,6 +5908,7 @@ html{scroll-behavior:smooth;}
   section.classList.add('w3-popup-open');
   section.setAttribute('role','dialog');section.setAttribute('aria-modal','true');
   portal.appendChild(section);
+  const tabs=portal.querySelector('.w3-room-tabs');if(tabs)tabs.querySelectorAll('button[data-room]').forEach(b=>{const selected=b.dataset.room===id;b.classList.toggle('active',selected);if(selected)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});
   const heading=section.querySelector('h1,h2,h3');
   if(heading){if(!heading.id)heading.id='w3-dialog-'+id;section.setAttribute('aria-labelledby',heading.id);}
   world.classList.add('w3-popup-active');document.body.style.overflow='hidden';
@@ -5901,9 +5936,7 @@ html{scroll-behavior:smooth;}
   if(!button || !launcher.contains(button))return;
   event.preventDefault();event.stopPropagation();open(button.dataset.w3Open,button);
  });
- let status=hero.querySelector('.w3-command-status');
- if(!status){status=document.createElement('div');status.className='w3-command-status';status.innerHTML='<div class="w3-status-head"><span>GALAXY STATUS</span><b>✦ SYSTEM READY</b></div><p class="w3-status-line"></p><div class="w3-achievement-list" aria-label="Galaxy achievements"></div>';hero.appendChild(status);}
- statusLine=status.querySelector('.w3-status-line');achievementList=status.querySelector('.w3-achievement-list');renderProgress();
+ const status=hero.querySelector('.w3-command-status');if(status)status.remove();statusLine=null;achievementList=null;
  let satellites=hero.querySelector('.w3-discovery-satellites');
  if(!satellites){satellites=document.createElement('div');satellites.className='w3-discovery-satellites';satellites.innerHTML='<button type="button" data-surprise="0" aria-label="Discover a moon">☾</button><button type="button" data-surprise="1" aria-label="Discover a star">✧</button><button type="button" data-surprise="2" aria-label="Discover a planet">🪐</button>';hero.appendChild(satellites);}
  const surprises=['A tiny moon says: even on quiet days, you are loved, Kanna. ♡','A little star saved this message: Bangaram, you make ordinary things feel magical. ✦','A tiny planet whispers: our next adventure is still waiting for us. Chalo, one day at a time. 🚀'];
@@ -6008,3 +6041,73 @@ html{scroll-behavior:smooth;}
 
 </body>
 </html>
+
+
+<style id="little-protection-styles">
+.protection-overlay{position:fixed;inset:0;z-index:2147482000;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(12,5,17,.78);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .28s ease,visibility .28s ease;backdrop-filter:blur(8px)}
+.protection-overlay.active{opacity:1;visibility:visible;pointer-events:auto}
+.protection-panel{position:relative;width:min(850px,96vw);max-height:min(88vh,850px);overflow:auto;padding:clamp(22px,3.2vw,34px);border:1px solid rgba(255,204,224,.32);border-radius:25px;background:linear-gradient(145deg,rgba(54,25,49,.98),rgba(25,13,31,.99));box-shadow:0 28px 90px rgba(0,0,0,.48),0 0 45px rgba(255,160,202,.1);transform:translateY(18px) scale(.98);transition:transform .32s cubic-bezier(.2,.8,.2,1);color:#fff4f8}
+.protection-overlay.active .protection-panel{transform:translateY(0) scale(1)}
+.protection-close{position:sticky;float:right;top:0;z-index:3;width:38px;height:38px;border:1px solid rgba(255,220,235,.28);border-radius:50%;background:rgba(255,255,255,.1);color:#fff;font-size:25px;line-height:1}
+.protection-kicker,.protection-card-kicker{font-size:9px;letter-spacing:.2em;color:#e9b8d0;font-weight:700}
+.protection-panel h2{margin:8px 0 5px;font:clamp(27px,4vw,38px) 'Playfair Display',serif;color:#ffe1ed}
+.protection-intro{margin:0 0 20px;color:#d9c3d0;font-size:13px}
+.protection-cards{display:grid;grid-template-columns:1.15fr .85fr;gap:15px;align-items:stretch}
+.protection-card{min-width:0;border:1px solid rgba(255,218,229,.18);border-radius:19px;padding:20px;background:rgba(255,255,255,.045);text-align:center;overflow:hidden}
+.temple-card{background:linear-gradient(160deg,rgba(110,68,36,.28),rgba(255,220,157,.055));border-color:rgba(255,211,143,.28)}
+.dhishti-card{display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(155deg,rgba(24,79,105,.25),rgba(255,255,255,.035));border-color:rgba(132,210,226,.25)}
+.protection-card h3{margin:7px 0 16px;font:600 21px 'Playfair Display',serif;color:#fff0db}
+.temple-shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;align-items:end;padding:13px 10px 10px;border-radius:15px;background:linear-gradient(180deg,rgba(255,210,145,.11),rgba(40,20,17,.35));border:1px solid rgba(255,218,158,.17)}
+.deity-frame{min-width:0;display:flex;flex-direction:column;align-items:center;gap:7px;color:#f5d9b5;font-size:9px;line-height:1.25}
+.deity-frame img{width:100%;height:112px;object-fit:cover;border-radius:10px;border:2px solid rgba(255,218,158,.55);background:#34231e;box-shadow:0 0 18px rgba(255,188,105,.16)}
+.temple-base{display:flex;align-items:center;justify-content:center;gap:18px;margin:12px 0 8px}
+.temple-diya{font-size:34px;filter:drop-shadow(0 0 10px #ffb54f);animation:diyaGlow 2.4s ease-in-out infinite alternate}
+@keyframes diyaGlow{from{filter:drop-shadow(0 0 5px #ff9b38)}to{filter:drop-shadow(0 0 16px #ffd16a)}}
+.temple-bell{display:inline-flex;align-items:center;gap:7px;padding:9px 13px;border:1px solid rgba(255,214,153,.38);border-radius:999px;background:rgba(255,211,151,.1);color:#ffe8c5;font-size:11px}
+.temple-bell span{font-family:'DM Sans',sans-serif}.temple-bell:active{transform:scale(.96)}
+.temple-blessing{margin:8px 0 0;color:#ffe0b0;font:italic 14px/1.6 'Playfair Display',serif}
+.nazar-art{position:relative;display:grid;place-items:center;width:150px;height:150px;margin:5px auto 18px;border-radius:50%;background:radial-gradient(circle,rgba(94,202,226,.15),transparent 68%);animation:nazarFloat 3.4s ease-in-out infinite}
+.nazar-ring{display:grid;place-items:center;width:112px;height:112px;border:7px solid #167fa4;border-radius:50%;background:#e8faff;box-shadow:0 0 0 5px #69c9dc,0 0 30px rgba(65,194,224,.38)}
+.nazar-white{display:grid;place-items:center;width:74px;height:74px;border-radius:50%;background:#fff}
+.nazar-blue{display:grid;place-items:center;width:47px;height:47px;border-radius:50%;background:#278eb8}
+.nazar-pupil{width:22px;height:22px;border-radius:50%;background:#102c50;box-shadow:inset 0 0 0 4px #153f65}
+.nazar-art i,.nazar-art b{position:absolute;color:#a8e7f1;font-style:normal}.nazar-art i{top:4px;right:13px}.nazar-art b{bottom:9px;left:12px;font-size:20px}
+@keyframes nazarFloat{50%{transform:translateY(-7px) rotate(2deg);filter:drop-shadow(0 0 13px rgba(87,205,230,.35))}}
+.dhishti-message{max-width:300px;margin:0 auto;color:#e2f8ff;font:italic 15px/1.75 'Playfair Display',serif}
+.dhishti-foot{margin-top:18px;color:#9ccbd5;font-size:10px;letter-spacing:.06em}
+@media(max-width:650px){.protection-panel{padding:20px 15px;border-radius:20px}.protection-cards{grid-template-columns:1fr}.protection-card{padding:17px}.deity-frame img{height:105px}.nazar-art{width:125px;height:125px}.nazar-ring{transform:scale(.88)}}
+@media(prefers-reduced-motion:reduce){.protection-overlay,.protection-panel,.temple-diya,.nazar-art{transition:none;animation:none}}
+</style>
+<script id="little-protection-script">
+(function(){
+ let previousFocus=null;
+ window.openProtection=function(){const overlay=document.getElementById('protectionOverlay');if(!overlay)return;previousFocus=document.activeElement;overlay.classList.add('active');overlay.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';const close=overlay.querySelector('.protection-close');if(close)close.focus({preventScroll:true});};
+ window.closeProtection=function(event){const overlay=document.getElementById('protectionOverlay');if(!overlay)return;if(event&&event.target!==overlay)return;overlay.classList.remove('active');overlay.setAttribute('aria-hidden','true');document.body.style.overflow='';if(previousFocus&&previousFocus.isConnected)previousFocus.focus();};
+ window.ringTempleBell=function(event){if(event){event.stopPropagation();const b=event.currentTarget;b.animate([{transform:'rotate(0)'},{transform:'rotate(16deg)'},{transform:'rotate(-13deg)'},{transform:'rotate(0)'}],{duration:480});}try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const ctx=new C();const now=ctx.currentTime;[880,1320,1760].forEach((f,i)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,now);g.gain.exponentialRampToValueAtTime(.12/(i+1),now+.015);g.gain.exponentialRampToValueAtTime(.0001,now+1.7+i*.18);o.connect(g);g.connect(ctx.destination);o.start(now);o.stop(now+1.9);});setTimeout(()=>ctx.close(),2200);}catch(e){}};
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'){const o=document.getElementById('protectionOverlay');if(o&&o.classList.contains('active'))window.closeProtection();}});
+})();
+</script>
+
+<style id="world03-lived-in-layout">
+/* Beyond Forever: less dashboard, more like a little place made by two people. */
+#thirdWorld{background:#17131b!important;background-image:radial-gradient(ellipse at 20% 0%,rgba(155,102,126,.16),transparent 42%),linear-gradient(145deg,#17131b,#211722 58%,#15151b)!important;color:#f8eee9!important}
+#thirdWorld:before{opacity:.18!important;background:radial-gradient(ellipse at 70% 20%,rgba(255,196,210,.13),transparent 45%)!important}
+#thirdWorld .world-hero h1{font-family:'Great Vibes','Playfair Display',serif!important;font-weight:400!important;letter-spacing:0!important;text-shadow:0 5px 28px rgba(238,166,190,.2)!important}
+#thirdWorld .world-hero p{font-family:'Playfair Display',serif!important;font-size:clamp(13px,1.4vw,16px)!important;line-height:1.8!important;color:#e7d5d9!important}
+#thirdWorld .w3-home-launcher{display:flex!important;flex-direction:column!important;gap:7px!important;width:min(270px,24vw)!important;margin:20px 0 0!important;align-items:stretch!important}
+#thirdWorld .w3-home-launcher button{display:flex!important;align-items:center!important;gap:12px!important;min-height:48px!important;padding:10px 14px!important;text-align:left!important;border-radius:12px!important;background:rgba(255,244,242,.055)!important;border:1px solid rgba(255,220,225,.13)!important;color:#f8e9ec!important;font-size:10px!important;letter-spacing:.07em!important;box-shadow:none!important}
+#thirdWorld .w3-home-launcher button span{font-size:17px!important;margin:0!important;width:23px!important;text-align:center!important}
+#thirdWorld .w3-home-launcher button:hover,#thirdWorld .w3-home-launcher button:focus-visible{background:rgba(255,211,222,.12)!important;border-color:rgba(255,208,220,.4)!important;transform:translateX(3px)!important}
+#thirdWorld .w3-command-status{display:none!important}
+#thirdWorld .w3-discovery-satellites{display:none!important}
+#thirdWorld .w3-galaxy-toast{background:#2c2028!important;border-color:rgba(255,218,225,.2)!important;box-shadow:0 12px 35px rgba(0,0,0,.35)!important}
+.w3-popup-portal{display:grid!important;place-items:stretch!important;grid-template-columns:minmax(155px,20%) minmax(0,1fr)!important;gap:12px!important;align-items:stretch!important;padding:clamp(10px,2vw,22px)!important}
+.w3-popup-portal .w3-room-tabs{position:relative;z-index:2;pointer-events:auto;display:flex;flex-direction:column;gap:6px;align-self:stretch;max-height:calc(100dvh - 40px);overflow:auto;padding:12px;border:1px solid rgba(255,221,227,.14);border-radius:17px;background:rgba(36,25,34,.96)}
+.w3-popup-portal .w3-room-tabs button{padding:11px 10px;text-align:left;border:1px solid rgba(255,225,230,.1);border-radius:10px;background:rgba(255,255,255,.035);color:#f4e5e8;font:10px 'DM Sans',sans-serif;letter-spacing:.035em}
+.w3-popup-portal .w3-room-tabs button.active{background:rgba(227,167,187,.16);border-color:rgba(242,190,207,.38);color:#ffe3eb}
+.w3-popup-portal>.world-section,.w3-popup-portal>#w3-final{width:auto!important;max-width:none!important;max-height:calc(100dvh - 40px)!important;min-width:0!important;padding:clamp(20px,3vw,38px)!important;border:1px solid rgba(255,222,229,.17)!important;border-radius:19px!important;background:linear-gradient(150deg,rgba(45,31,42,.99),rgba(25,21,28,.99))!important;box-shadow:0 22px 75px rgba(0,0,0,.4)!important;color:#f8edf0!important}
+.w3-popup-portal .w3-popup-close{background:#3a2934!important;border-color:rgba(255,218,226,.25)!important;color:#ffeaf0!important}
+.w3-popup-portal .world-section h2,.w3-popup-portal #w3-final h2{font-family:'Playfair Display',serif!important;color:#ffe1e9!important}
+.w3-popup-portal .world-section p,.w3-popup-portal .world-section small{color:#e3d3d8!important}
+@media(max-width:650px){#thirdWorld .w3-home-launcher{width:100%!important;max-width:340px!important;margin:14px auto 0!important}.w3-popup-portal{grid-template-columns:1fr!important;grid-template-rows:auto minmax(0,1fr)!important;gap:8px!important}.w3-popup-portal .w3-room-tabs{flex-direction:row;max-height:none;overflow-x:auto;overflow-y:hidden;white-space:nowrap;padding:7px}.w3-popup-portal .w3-room-tabs button{flex:0 0 auto;padding:9px 11px}.w3-popup-portal>.world-section,.w3-popup-portal>#w3-final{max-height:calc(100dvh - 110px)!important}}
+</style>
